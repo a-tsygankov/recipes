@@ -1,0 +1,1192 @@
+[
+  {
+    "id": 1,
+    "slug": "mandarin",
+    "name": {
+      "ru": "Мандариновая",
+      "en": "Mandarin"
+    },
+    "icon": "🍊",
+    "color": "#e99135",
+    "temp": 50,
+    "hours": [
+      2,
+      3
+    ],
+    "regular": {
+      "ru": "5–7 дней",
+      "en": "5–7 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "3–4 мандарина",
+        "40–70 г сахара"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "3–4 mandarins",
+        "40–70 g sugar"
+      ]
+    },
+    "prep": {
+      "ru": "Нарежьте мандарины дольками с кожурой, удалите косточки. Добавьте сахар и водку. Не передерживайте: белая часть кожуры даёт горечь.",
+      "en": "Cut mandarins into wedges with peel; remove seeds. Add sugar and vodka. Avoid over-extraction of the bitter white pith."
+    },
+    "photoQuery": "mandarin orange fruit"
+  },
+  {
+    "id": 2,
+    "slug": "limoncello",
+    "name": {
+      "ru": "Лимончелло",
+      "en": "Limoncello"
+    },
+    "icon": "🍋",
+    "color": "#e4bd35",
+    "temp": 57,
+    "hours": [
+      2,
+      2
+    ],
+    "regular": {
+      "ru": "10–14 дней",
+      "en": "10–14 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "Цедра 5 лимонов",
+        "150–200 г сахара",
+        "150–200 мл воды"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "Zest of 5 lemons",
+        "150–200 g sugar",
+        "150–200 ml water"
+      ]
+    },
+    "prep": {
+      "ru": "Снимите только жёлтую цедру, залейте водкой. После экстракции сварите сироп из сахара и воды, остудите и смешайте с фильтратом.",
+      "en": "Remove only the yellow zest and cover with vodka. After infusion, make syrup from sugar and water, cool, and mix with the filtered spirit."
+    },
+    "photoQuery": "limoncello liqueur"
+  },
+  {
+    "id": 3,
+    "slug": "cranberry",
+    "name": {
+      "ru": "Клюковка",
+      "en": "Cranberry"
+    },
+    "icon": "🔴",
+    "color": "#b52f43",
+    "temp": 55,
+    "hours": [
+      3,
+      4
+    ],
+    "regular": {
+      "ru": "10–14 дней",
+      "en": "10–14 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "250 г клюквы",
+        "50–100 г сахара"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "250 g cranberries",
+        "50–100 g sugar"
+      ]
+    },
+    "prep": {
+      "ru": "Слегка разомните ягоды, добавьте сахар и водку. Процедите через мелкое сито.",
+      "en": "Lightly crush berries, add sugar and vodka. Strain through a fine sieve."
+    },
+    "photoQuery": "cranberries fruit"
+  },
+  {
+    "id": 4,
+    "slug": "cherry",
+    "name": {
+      "ru": "Вишнёвка",
+      "en": "Cherry"
+    },
+    "icon": "🍒",
+    "color": "#9c293e",
+    "temp": 55,
+    "hours": [
+      3,
+      4
+    ],
+    "regular": {
+      "ru": "2–3 недели",
+      "en": "2–3 weeks"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "300 г вишни без косточек",
+        "70–120 г сахара"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "300 g pitted cherries",
+        "70–120 g sugar"
+      ]
+    },
+    "prep": {
+      "ru": "Удалите косточки, при необходимости разморозьте ягоды. Добавьте сахар и водку.",
+      "en": "Pit cherries and thaw if necessary. Add sugar and vodka."
+    },
+    "photoQuery": "cherries fruit"
+  },
+  {
+    "id": 5,
+    "slug": "horseradish",
+    "name": {
+      "ru": "Хреновуха",
+      "en": "Horseradish"
+    },
+    "icon": "🌿",
+    "color": "#a4a260",
+    "temp": 45,
+    "hours": [
+      1,
+      2
+    ],
+    "regular": {
+      "ru": "3–5 дней",
+      "en": "3–5 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "30–40 г свежего хрена",
+        "15 г мёда",
+        "1 ч. л. лимонного сока"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "30–40 g fresh horseradish",
+        "15 g honey",
+        "1 tsp lemon juice"
+      ]
+    },
+    "prep": {
+      "ru": "Очистите и нарежьте хрен, смешайте с водкой, мёдом и соком. Контролируйте остроту.",
+      "en": "Peel and slice horseradish; combine with vodka, honey and juice. Monitor pungency."
+    },
+    "photoQuery": "horseradish root"
+  },
+  {
+    "id": 6,
+    "slug": "pepper",
+    "name": {
+      "ru": "Медовая перцовка",
+      "en": "Honey chili"
+    },
+    "icon": "🌶️",
+    "color": "#bd4a26",
+    "temp": 50,
+    "hours": [
+      1,
+      2
+    ],
+    "regular": {
+      "ru": "3–5 дней",
+      "en": "3–5 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "1 небольшой чили",
+        "20–30 г мёда",
+        "3 горошины чёрного перца"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "1 small chili",
+        "20–30 g honey",
+        "3 black peppercorns"
+      ]
+    },
+    "prep": {
+      "ru": "Добавьте перец и мёд к водке. Начните с части чили, удалите его при достаточной остроте.",
+      "en": "Combine pepper and honey with vodka. Start with part of the chili and remove once sufficiently hot."
+    },
+    "photoQuery": "red chili peppers"
+  },
+  {
+    "id": 7,
+    "slug": "pine-nut",
+    "name": {
+      "ru": "Кедровка",
+      "en": "Pine nut"
+    },
+    "icon": "🌰",
+    "color": "#98663c",
+    "temp": 55,
+    "hours": [
+      4,
+      5
+    ],
+    "regular": {
+      "ru": "2–3 недели",
+      "en": "2–3 weeks"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "40–50 г кедровых орехов в скорлупе",
+        "10–20 г сахара",
+        "кусочек апельсиновой цедры"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "40–50 g in-shell Siberian pine nuts",
+        "10–20 g sugar",
+        "small piece of orange zest"
+      ]
+    },
+    "prep": {
+      "ru": "Промойте орехи горячей водой, остудите, добавьте цедру, сахар и водку.",
+      "en": "Rinse nuts in hot water, cool, add zest, sugar and vodka."
+    },
+    "photoQuery": "pine nuts in shell"
+  },
+  {
+    "id": 8,
+    "slug": "ginger-lemon",
+    "name": {
+      "ru": "Имбирно-лимонная",
+      "en": "Ginger lemon"
+    },
+    "icon": "🫚",
+    "color": "#c99b51",
+    "temp": 50,
+    "hours": [
+      2,
+      3
+    ],
+    "regular": {
+      "ru": "3–7 дней",
+      "en": "3–7 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "40–50 г имбиря",
+        "цедра 1 лимона",
+        "20–30 г мёда"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "40–50 g ginger",
+        "zest of 1 lemon",
+        "20–30 g honey"
+      ]
+    },
+    "prep": {
+      "ru": "Нарежьте имбирь тонко, снимите цедру без белой части, добавьте мёд и водку.",
+      "en": "Thinly slice ginger, remove zest without pith, add honey and vodka."
+    },
+    "photoQuery": "ginger lemon"
+  },
+  {
+    "id": 9,
+    "slug": "coffee-vanilla",
+    "name": {
+      "ru": "Кофейно-ванильная",
+      "en": "Coffee vanilla"
+    },
+    "icon": "☕",
+    "color": "#6d4430",
+    "temp": 55,
+    "hours": [
+      2,
+      2
+    ],
+    "regular": {
+      "ru": "5–10 дней",
+      "en": "5–10 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "25–30 г кофейных зёрен",
+        "½ стручка ванили",
+        "50–100 г сахара"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "25–30 g coffee beans",
+        "½ vanilla pod",
+        "50–100 g sugar"
+      ]
+    },
+    "prep": {
+      "ru": "Грубо раздробите кофе, разрежьте ваниль, залейте водкой. Добавьте сахар и профильтруйте.",
+      "en": "Coarsely crack coffee beans, split vanilla, cover with vodka. Add sugar and filter."
+    },
+    "photoQuery": "coffee beans vanilla"
+  },
+  {
+    "id": 10,
+    "slug": "blackcurrant",
+    "name": {
+      "ru": "Черносмородиновая",
+      "en": "Blackcurrant (cassis)"
+    },
+    "icon": "🫐",
+    "color": "#512d59",
+    "temp": 55,
+    "hours": [
+      3,
+      4
+    ],
+    "regular": {
+      "ru": "2–3 недели",
+      "en": "2–3 weeks"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "250–300 г чёрной смородины",
+        "80–120 г сахара"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "250–300 g blackcurrants",
+        "80–120 g sugar"
+      ]
+    },
+    "prep": {
+      "ru": "Слегка разомните ягоды, смешайте с сахаром и водкой.",
+      "en": "Lightly crush berries and mix with sugar and vodka."
+    },
+    "photoQuery": "blackcurrant fruit"
+  },
+  {
+    "id": 11,
+    "slug": "pineapple",
+    "name": {
+      "ru": "Ананасовая",
+      "en": "Pineapple"
+    },
+    "icon": "🍍",
+    "color": "#cbb83c",
+    "temp": 55,
+    "hours": [
+      3,
+      3
+    ],
+    "regular": {
+      "ru": "7–10 дней",
+      "en": "7–10 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "300 г ананаса",
+        "30 г тростникового сахара",
+        "½ стручка ванили (опционально)"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "300 g pineapple",
+        "30 g cane sugar",
+        "½ vanilla pod (optional)"
+      ]
+    },
+    "prep": {
+      "ru": "Очистите ананас и нарежьте кубиками. Смешайте ингредиенты с водкой.",
+      "en": "Peel and cube pineapple. Combine ingredients with vodka."
+    },
+    "photoQuery": "pineapple fruit"
+  },
+  {
+    "id": 12,
+    "slug": "apple-cinnamon",
+    "name": {
+      "ru": "Яблочная с корицей",
+      "en": "Apple cinnamon"
+    },
+    "icon": "🍎",
+    "color": "#b45c33",
+    "temp": 55,
+    "hours": [
+      3,
+      4
+    ],
+    "regular": {
+      "ru": "10–14 дней",
+      "en": "10–14 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "2–3 яблока",
+        "1 палочка корицы",
+        "30–50 г коричневого сахара",
+        "½ стручка ванили"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "2–3 apples",
+        "1 cinnamon stick",
+        "30–50 g brown sugar",
+        "½ vanilla pod"
+      ]
+    },
+    "prep": {
+      "ru": "Удалите сердцевины яблок, нарежьте, добавьте специи, сахар и водку. Уберите корицу при достаточном аромате.",
+      "en": "Core and slice apples, add spices, sugar and vodka. Remove cinnamon when flavor is sufficient."
+    },
+    "photoQuery": "apple cinnamon"
+  },
+  {
+    "id": 13,
+    "slug": "plum",
+    "name": {
+      "ru": "Сливовая",
+      "en": "Plum"
+    },
+    "icon": "🟣",
+    "color": "#74486e",
+    "temp": 55,
+    "hours": [
+      4,
+      4
+    ],
+    "regular": {
+      "ru": "14–21 день",
+      "en": "14–21 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "300 г слив",
+        "50–80 г сахара",
+        "1 бутон гвоздики (опционально)"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "300 g plums",
+        "50–80 g sugar",
+        "1 clove (optional)"
+      ]
+    },
+    "prep": {
+      "ru": "Разрежьте сливы и удалите косточки. Добавьте сахар, специи и водку.",
+      "en": "Halve and pit plums. Add sugar, spices and vodka."
+    },
+    "photoQuery": "plum fruit"
+  },
+  {
+    "id": 14,
+    "slug": "prune",
+    "name": {
+      "ru": "На черносливе",
+      "en": "Prune"
+    },
+    "icon": "🟤",
+    "color": "#684334",
+    "temp": 55,
+    "hours": [
+      3,
+      4
+    ],
+    "regular": {
+      "ru": "7–14 дней",
+      "en": "7–14 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "60–80 г чернослива без косточек",
+        "3 горошины душистого перца",
+        "1 бутон гвоздики",
+        "10 г коричневого сахара"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "60–80 g pitted prunes",
+        "3 allspice berries",
+        "1 clove",
+        "10 g brown sugar"
+      ]
+    },
+    "prep": {
+      "ru": "Разрежьте чернослив, добавьте пряности и сахар, залейте водкой.",
+      "en": "Halve prunes, add spices and sugar, cover with vodka."
+    },
+    "photoQuery": "dried prunes"
+  },
+  {
+    "id": 15,
+    "slug": "strawberry-basil",
+    "name": {
+      "ru": "Клубнично-базиликовая",
+      "en": "Strawberry basil"
+    },
+    "icon": "🍓",
+    "color": "#d65462",
+    "temp": 50,
+    "hours": [
+      2,
+      3
+    ],
+    "regular": {
+      "ru": "5–7 дней",
+      "en": "5–7 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "250–300 г клубники",
+        "5–7 листьев базилика",
+        "40–60 г сахара",
+        "немного цедры лайма"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "250–300 g strawberries",
+        "5–7 basil leaves",
+        "40–60 g sugar",
+        "small amount of lime zest"
+      ]
+    },
+    "prep": {
+      "ru": "Разрежьте клубнику, добавьте водку, сахар и цедру. Базилик лучше экстрагировать отдельно и добавить по вкусу после охлаждения.",
+      "en": "Slice strawberries; add vodka, sugar and zest. Infuse basil separately and blend to taste after cooling."
+    },
+    "photoQuery": "strawberry basil"
+  },
+  {
+    "id": 16,
+    "slug": "mint-lime",
+    "name": {
+      "ru": "Мятно-лаймовая",
+      "en": "Mint lime (mojito style)"
+    },
+    "icon": "🍃",
+    "color": "#729d4f",
+    "temp": 45,
+    "hours": [
+      1,
+      1.5
+    ],
+    "regular": {
+      "ru": "2–4 дня",
+      "en": "2–4 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "Цедра 2 лаймов",
+        "15–20 листьев мяты",
+        "30–50 г тростникового сахара",
+        "20 мл сока лайма"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "Zest of 2 limes",
+        "15–20 mint leaves",
+        "30–50 g cane sugar",
+        "20 ml lime juice"
+      ]
+    },
+    "prep": {
+      "ru": "Снимите цедру без белой части, добавьте мяту и водку. Не передерживайте мяту. Сок и сахар добавьте по вкусу.",
+      "en": "Remove zest without pith, add mint and vodka. Avoid over-infusing mint. Add juice and sugar to taste."
+    },
+    "photoQuery": "mint lime"
+  },
+  {
+    "id": 17,
+    "slug": "coconut",
+    "name": {
+      "ru": "Кокосовая",
+      "en": "Coconut (Malibu style)"
+    },
+    "icon": "🥥",
+    "color": "#b89b73",
+    "temp": 57,
+    "hours": [
+      3,
+      4
+    ],
+    "regular": {
+      "ru": "10–14 дней",
+      "en": "10–14 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "100 г несладкой кокосовой стружки",
+        "60–100 г сахара",
+        "½ стручка ванили",
+        "50 мл воды для сиропа"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "100 g unsweetened coconut flakes",
+        "60–100 g sugar",
+        "½ vanilla pod",
+        "50 ml water for syrup"
+      ]
+    },
+    "prep": {
+      "ru": "Залейте кокос и ваниль водкой. После охлаждения удалите застывший жир, профильтруйте и добавьте охлаждённый сироп. Можно взять белый ром вместо водки.",
+      "en": "Cover coconut and vanilla with vodka. Chill, remove solidified fat, filter, then add cooled syrup. White rum can replace vodka."
+    },
+    "photoQuery": "coconut flakes coconut"
+  },
+  {
+    "id": 18,
+    "slug": "oak",
+    "name": {
+      "ru": "На дубовой щепе",
+      "en": "Toasted oak"
+    },
+    "icon": "🪵",
+    "color": "#a8692f",
+    "temp": 60,
+    "hours": [
+      4,
+      6
+    ],
+    "regular": {
+      "ru": "2–6 недель",
+      "en": "2–6 weeks"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "3–5 г пищевой дубовой щепы средней обжарки",
+        "15 г чернослива",
+        "5–10 г карамелизированного сахара",
+        "кусочек ванили"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "3–5 g food-grade medium-toast oak chips",
+        "15 g prunes",
+        "5–10 g caramelized sugar",
+        "small piece of vanilla"
+      ]
+    },
+    "prep": {
+      "ru": "Используйте только пищевую щепу. Смешайте с остальными ингредиентами. Контролируйте терпкость; это не бочковая выдержка.",
+      "en": "Use only food-grade oak chips. Combine with remaining ingredients. Monitor astringency; this is not barrel aging."
+    },
+    "photoQuery": "toasted oak chips"
+  },
+  {
+    "id": 19,
+    "slug": "juniper",
+    "name": {
+      "ru": "Можжевеловая",
+      "en": "Juniper (compound gin)"
+    },
+    "icon": "🌿",
+    "color": "#68826a",
+    "temp": 55,
+    "hours": [
+      1.5,
+      2
+    ],
+    "regular": {
+      "ru": "2–3 дня",
+      "en": "2–3 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "10–12 г пищевых ягод Juniperus communis",
+        "2 г кориандра",
+        "цедра ½ лимона",
+        "цедра ½ апельсина",
+        "1 коробочка кардамона",
+        "2 горошины чёрного перца"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "10–12 g food-grade Juniperus communis berries",
+        "2 g coriander seeds",
+        "zest of ½ lemon",
+        "zest of ½ orange",
+        "1 cardamom pod",
+        "2 black peppercorns"
+      ]
+    },
+    "prep": {
+      "ru": "Слегка раздавите ягоды и специи, добавьте цедру и водку. Сахар не нужен. Не используйте неизвестные виды можжевельника.",
+      "en": "Lightly crush berries and spices, add zest and vodka. No sugar needed. Do not use unidentified juniper species."
+    },
+    "photoQuery": "Juniperus communis berries"
+  },
+  {
+    "id": 20,
+    "slug": "herbal",
+    "name": {
+      "ru": "Пряная травяная",
+      "en": "Spiced herbal (Jägermeister style)"
+    },
+    "icon": "🌱",
+    "color": "#6c5536",
+    "temp": 55,
+    "hours": [
+      2,
+      3
+    ],
+    "regular": {
+      "ru": "10–14 дней",
+      "en": "10–14 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "Цедра ½ апельсина",
+        "цедра ½ лимона",
+        "5 г сушёного имбиря",
+        "½ палочки корицы",
+        "½ звёздочки пищевого бадьяна",
+        "2 коробочки кардамона",
+        "2 бутона гвоздики",
+        "½ ч. л. кориандра",
+        "½ ч. л. фенхеля",
+        "30–50 г карамелизированного сахара"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "Zest of ½ orange",
+        "zest of ½ lemon",
+        "5 g dried ginger",
+        "½ cinnamon stick",
+        "½ food-grade star anise",
+        "2 cardamom pods",
+        "2 cloves",
+        "½ tsp coriander",
+        "½ tsp fennel",
+        "30–50 g caramelized sugar"
+      ]
+    },
+    "prep": {
+      "ru": "Смешайте цедру и пищевые пряности с водкой. После фильтрации добавьте карамель. Авторская версия, не оригинальный рецепт.",
+      "en": "Combine zest and culinary spices with vodka. After filtering, add caramel. An original adaptation, not the commercial formula."
+    },
+    "photoQuery": "star anise cinnamon cardamom spices"
+  },
+  {
+    "id": 21,
+    "slug": "pear-cardamom",
+    "name": {
+      "ru": "Грушевая с кардамоном",
+      "en": "Pear cardamom"
+    },
+    "icon": "🍐",
+    "color": "#b8a44a",
+    "temp": 55,
+    "hours": [
+      3,
+      4
+    ],
+    "regular": {
+      "ru": "10–14 дней",
+      "en": "10–14 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "300 г груш",
+        "3 коробочки кардамона",
+        "½ стручка ванили",
+        "30–50 г сахара"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "300 g pears",
+        "3 cardamom pods",
+        "½ vanilla pod",
+        "30–50 g sugar"
+      ]
+    },
+    "prep": {
+      "ru": "Нарежьте груши с кожурой, удалите сердцевину. Раздавите кардамон, добавьте ваниль, сахар и водку.",
+      "en": "Slice unpeeled pears, remove cores. Crack cardamom and add vanilla, sugar and vodka."
+    },
+    "photoQuery": "pear fruit cardamom"
+  },
+  {
+    "id": 22,
+    "slug": "apricot",
+    "name": {
+      "ru": "Абрикосовая",
+      "en": "Apricot"
+    },
+    "icon": "🍑",
+    "color": "#dd9053",
+    "temp": 55,
+    "hours": [
+      4,
+      4
+    ],
+    "regular": {
+      "ru": "14–21 день",
+      "en": "14–21 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "300 г свежих абрикосов или 100 г кураги",
+        "40–60 г сахара",
+        "½ стручка ванили",
+        "цедра ¼ апельсина"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "300 g fresh apricots or 100 g dried apricots",
+        "40–60 g sugar",
+        "½ vanilla pod",
+        "zest of ¼ orange"
+      ]
+    },
+    "prep": {
+      "ru": "Удалите косточки и нарежьте абрикосы. Добавьте сахар, ваниль, цедру и водку. Часть водки можно заменить бренди.",
+      "en": "Pit and slice apricots. Add sugar, vanilla, zest and vodka. Brandy may replace part of the vodka."
+    },
+    "photoQuery": "apricot fruit"
+  },
+  {
+    "id": 23,
+    "slug": "raspberry",
+    "name": {
+      "ru": "Малиновая",
+      "en": "Raspberry (Chambord style)"
+    },
+    "icon": "🔴",
+    "color": "#b92d64",
+    "temp": 50,
+    "hours": [
+      3,
+      3
+    ],
+    "regular": {
+      "ru": "7–14 дней",
+      "en": "7–14 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "250 г малины",
+        "50 г ежевики",
+        "60–100 г мёда или сахара",
+        "½ стручка ванили",
+        "немного апельсиновой цедры"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "250 g raspberries",
+        "50 g blackberries",
+        "60–100 g honey or sugar",
+        "½ vanilla pod",
+        "small amount of orange zest"
+      ]
+    },
+    "prep": {
+      "ru": "Смешайте ягоды, подсластитель, ваниль, цедру и водку. Можно заменить 100 мл водки коньяком.",
+      "en": "Combine berries, sweetener, vanilla, zest and vodka. Optionally replace 100 ml vodka with cognac."
+    },
+    "photoQuery": "raspberries blackberries"
+  },
+  {
+    "id": 24,
+    "slug": "blueberry-earl-grey",
+    "name": {
+      "ru": "Черничная с Earl Grey",
+      "en": "Blueberry Earl Grey"
+    },
+    "icon": "🫐",
+    "color": "#50598e",
+    "temp": 50,
+    "hours": [
+      3,
+      3
+    ],
+    "regular": {
+      "ru": "7–10 дней",
+      "en": "7–10 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "250 г черники",
+        "2–3 г Earl Grey",
+        "30–50 г сахара",
+        "цедра ¼ лимона"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "250 g blueberries",
+        "2–3 g Earl Grey tea",
+        "30–50 g sugar",
+        "zest of ¼ lemon"
+      ]
+    },
+    "prep": {
+      "ru": "Слегка разомните ягоды, смешайте с водкой, сахаром и цедрой. Чай отдельно экстрагируйте 15–30 минут, процедите и добавьте по вкусу.",
+      "en": "Lightly crush berries; mix with vodka, sugar and zest. Infuse tea separately for 15–30 minutes, strain, and blend to taste."
+    },
+    "photoQuery": "blueberries fruit"
+  },
+  {
+    "id": 25,
+    "slug": "pomegranate",
+    "name": {
+      "ru": "Гранатовая",
+      "en": "Pomegranate"
+    },
+    "icon": "🔴",
+    "color": "#ad384a",
+    "temp": 50,
+    "hours": [
+      3,
+      3
+    ],
+    "regular": {
+      "ru": "7–14 дней",
+      "en": "7–14 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "250–300 г зёрен граната",
+        "40–60 г сахара",
+        "½ палочки корицы",
+        "цедра ¼ лимона"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "250–300 g pomegranate arils",
+        "40–60 g sugar",
+        "½ cinnamon stick",
+        "zest of ¼ lemon"
+      ]
+    },
+    "prep": {
+      "ru": "Удалите белые перегородки, слегка разомните зёрна, добавьте сахар, корицу, цедру и водку.",
+      "en": "Remove white membranes, lightly crush arils, add sugar, cinnamon, zest and vodka."
+    },
+    "photoQuery": "pomegranate arils"
+  },
+  {
+    "id": 26,
+    "slug": "quince",
+    "name": {
+      "ru": "Айвовая",
+      "en": "Quince"
+    },
+    "icon": "🍏",
+    "color": "#c8af51",
+    "temp": 55,
+    "hours": [
+      5,
+      6
+    ],
+    "regular": {
+      "ru": "1–3 месяца",
+      "en": "1–3 months"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "250–300 г айвы",
+        "50–80 г сахара",
+        "1–2 г пищевых лепестков розы (опционально)",
+        "½ стручка ванили"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "250–300 g quince",
+        "50–80 g sugar",
+        "1–2 g edible dried rose petals (optional)",
+        "½ vanilla pod"
+      ]
+    },
+    "prep": {
+      "ru": "Удалите семена и сердцевину, натрите айву. Добавьте остальные ингредиенты. После фильтрации дайте созреть несколько дней в холодильнике.",
+      "en": "Remove seeds and core, grate quince. Add remaining ingredients. After straining, rest several days in the refrigerator."
+    },
+    "photoQuery": "quince fruit"
+  },
+  {
+    "id": 27,
+    "slug": "cacao",
+    "name": {
+      "ru": "Шоколадная",
+      "en": "Chocolate (crème de cacao)"
+    },
+    "icon": "🍫",
+    "color": "#664538",
+    "temp": 55,
+    "hours": [
+      4,
+      4
+    ],
+    "regular": {
+      "ru": "10–14 дней",
+      "en": "10–14 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "50–60 г cacao nibs",
+        "½–1 стручок ванили",
+        "70–100 г сахара",
+        "50 мл воды",
+        "щепотка соли"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "50–60 g cacao nibs",
+        "½–1 vanilla pod",
+        "70–100 g sugar",
+        "50 ml water",
+        "pinch of salt"
+      ]
+    },
+    "prep": {
+      "ru": "Залейте дроблёные какао-бобы и ваниль водкой. После фильтрации добавьте охлаждённый сахарный сироп и соль.",
+      "en": "Cover cacao nibs and vanilla with vodka. After filtering add cooled sugar syrup and salt."
+    },
+    "photoQuery": "cacao nibs"
+  },
+  {
+    "id": 28,
+    "slug": "grapefruit-rosemary",
+    "name": {
+      "ru": "Грейпфрутовая с розмарином",
+      "en": "Grapefruit rosemary"
+    },
+    "icon": "🍊",
+    "color": "#d98273",
+    "temp": 50,
+    "hours": [
+      2,
+      2
+    ],
+    "regular": {
+      "ru": "3–5 дней",
+      "en": "3–5 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "Цедра 1 розового грейпфрута",
+        "100 г мякоти",
+        "1 маленькая веточка розмарина",
+        "10–30 г сахара"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "Zest of 1 pink grapefruit",
+        "100 g peeled pulp",
+        "1 small rosemary sprig",
+        "10–30 g sugar"
+      ]
+    },
+    "prep": {
+      "ru": "Снимите цедру, очистите мякоть от белой части. Добавьте водку и сахар. Розмарин экстрагируйте отдельно и добавьте по вкусу.",
+      "en": "Remove zest and white pith from pulp. Add vodka and sugar. Infuse rosemary separately and blend to taste."
+    },
+    "photoQuery": "pink grapefruit rosemary"
+  },
+  {
+    "id": 29,
+    "slug": "cucumber-dill",
+    "name": {
+      "ru": "Огуречно-укропная",
+      "en": "Cucumber dill"
+    },
+    "icon": "🥒",
+    "color": "#77a65d",
+    "temp": 45,
+    "hours": [
+      1,
+      1
+    ],
+    "regular": {
+      "ru": "1–3 дня в холодильнике",
+      "en": "1–3 days refrigerated"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "150–200 г огурцов",
+        "5 г укропа",
+        "5 горошин чёрного перца",
+        "½ ч. л. кориандра",
+        "щепотка соли"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "150–200 g cucumbers",
+        "5 g dill",
+        "5 black peppercorns",
+        "½ tsp coriander",
+        "pinch of salt"
+      ]
+    },
+    "prep": {
+      "ru": "Нарежьте огурец, добавьте укроп, специи, соль и водку. Предпочтительно холодное настаивание в холодильнике для свежего аромата.",
+      "en": "Slice cucumber, add dill, spices, salt and vodka. Refrigerated cold infusion is preferred to preserve freshness."
+    },
+    "photoQuery": "cucumber dill"
+  },
+  {
+    "id": 30,
+    "slug": "mango-chili",
+    "name": {
+      "ru": "Манговая с чили",
+      "en": "Mango chili"
+    },
+    "icon": "🥭",
+    "color": "#e8a440",
+    "temp": 50,
+    "hours": [
+      3,
+      3
+    ],
+    "regular": {
+      "ru": "5–10 дней",
+      "en": "5–10 days"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "250–300 г манго",
+        "¼–½ небольшого чили",
+        "цедра ½ лайма",
+        "20–40 г тростникового сахара"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "250–300 g mango",
+        "¼–½ small chili",
+        "zest of ½ lime",
+        "20–40 g cane sugar"
+      ]
+    },
+    "prep": {
+      "ru": "Очистите манго, удалите косточку, нарежьте. Добавьте цедру, сахар и водку. Чили экстрагируйте отдельно и дозируйте по вкусу.",
+      "en": "Peel and pit mango, then cube. Add zest, sugar and vodka. Infuse chili separately and dose to taste."
+    },
+    "photoQuery": "mango fruit chili"
+  }
+]
