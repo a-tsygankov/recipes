@@ -27,5 +27,14 @@ class StyleTests(unittest.TestCase):
                        'aria-describedby="vegan-status"','class="recipe-safety"','class="calculator-help"'):
             self.assertIn(marker,app)
         self.assertNotIn("volume-presets",app)
+    def test_bilingual_labels_reflow(self):
+        css=(SITE/"style.css").read_text()
+        app=(SITE/"app.js").read_text()
+        self.assertIn("word-break:normal;overflow-wrap:normal;hyphens:none",css)
+        self.assertIn(".ingredients-heading{display:grid;grid-template-columns:minmax(0,1fr)",css)
+        self.assertIn(".vegan-label strong,#vegan-status{white-space:nowrap",css)
+        self.assertIn('vegan:"Веганский режим",veganOn:"Вкл.",veganOff:"Выкл."',app)
+        self.assertIn('vegan:"Vegan mode",veganOn:"On",veganOff:"Off"',app)
+        self.assertIn('alternativeNames[lang][o.id]',app)
 if __name__=="__main__":
     unittest.main()

@@ -3,10 +3,33 @@ import assert from "node:assert/strict";
 import {mkdir} from "node:fs/promises";
 const base=process.env.TEST_BASE_URL||"http://127.0.0.1:8000";
 await mkdir("ui-test-artifacts",{recursive:true});
+
+async function assertWholeLabels(page){
+ const failures=await page.evaluate(()=>{
+   const selectors=[".ingredients-heading h2",".vegan-label strong","#vegan-status",".volume-heading label",".volume-heading output",".volume-marks span","#volume-reset",".recipe-heading h1",".stat strong",".stat span",".calculator-help summary",".compatible summary",".method-option h3",".recipe-page .ingredient-check span"];
+   const errors=[];
+   for(const el of document.querySelectorAll(selectors.join(","))){
+     if(!el.getClientRects().length)continue;
+     const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+     let node;
+     while(node=walker.nextNode()){
+       for(const m of node.textContent.matchAll(/[\p{L}\p{N}]+/gu)){
+         const range=document.createRange();range.setStart(node,m.index);range.setEnd(node,m.index+m[0].length);
+         const rects=[...range.getClientRects()].filter(r=>r.width>0);
+         if(rects.length>1)errors.push("Split word: "+m[0]+" in "+el.textContent);
+         if(rects.some(r=>r.left< -1||r.right>document.documentElement.clientWidth+1))errors.push("Clipped word: "+m[0]);
+       }
+     }
+   }
+   return errors;
+ });
+ assert.deepEqual(failures,[]);
+}
+
 for(const engine of [chromium,webkit]){
  const browser=await engine.launch({headless:true});
  try{
-  for(const width of [320,390,430,768,1280]){
+  for(const width of [320,375,390,430,480,768,1280]){
    const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
    const errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.goto(base+"/?recipe=horseradish&lang=ru");
@@ -19,11 +42,13 @@ for(const engine of [chromium,webkit]){
    assert.ok(geometry.trackWidth>=44&&geometry.trackHeight>=24,JSON.stringify(geometry));
    assert.ok(geometry.labelHeight>=44&&geometry.within,JSON.stringify(geometry));
    assert.equal(geometry.opacity,"0");assert.equal(geometry.position,"absolute");
+   await assertWholeLabels(page);
    assert.equal(geometry.checked,false);assert.ok(geometry.scroll<=geometry.client+1,JSON.stringify(geometry));
    assert.equal(await page.locator("#vegan-guidance").isVisible(),false);
    assert.equal(await page.locator(".recipe-safety").getAttribute("open"),null);
    if(width===430){await page.locator(".ingredients-heading").scrollIntoViewIfNeeded();await page.screenshot({path:"ui-test-artifacts/"+engine.name()+"-430-off.png"});}
    await page.locator("#vegan-toggle").check();
+   await assertWholeLabels(page);
    assert.match(await page.locator("[data-ingredient-index='2']").innerText(),/15 г сиропа агавы/);
    await page.locator("#vegan-option-2").selectOption("maple");
    assert.match(await page.locator("[data-ingredient-index='2']").innerText(),/15 г кленового/);
@@ -32,8 +57,10 @@ for(const engine of [chromium,webkit]){
    assert.match(await page.locator("[data-ingredient-index='2']").innerText(),/52,5 г кленового/);
    if(width===430){await page.locator(".ingredients-heading").scrollIntoViewIfNeeded();await page.screenshot({path:"ui-test-artifacts/"+engine.name()+"-430-on.png"});}
    await page.locator("#en").click();
+   await assertWholeLabels(page);
    assert.match(await page.locator("[data-ingredient-index='2']").innerText(),/52.5 g maple syrup/);
    await page.locator("#vegan-toggle").uncheck();
+   await assertWholeLabels(page);
    assert.match(await page.locator("[data-ingredient-index='2']").innerText(),/52.5 g honey/);
    assert.equal(await page.locator("#vegan-guidance").isVisible(),false);
    assert.deepEqual(errors,[]);
@@ -41,4 +68,4 @@ for(const engine of [chromium,webkit]){
   }
  }finally{await browser.close()}
 }
-console.log("Responsive recipe UI passed in Chromium and WebKit at 320, 390, 430, 768 and 1280px.");
+console.log("Responsive recipe UI passed in Chromium and WebKit at 320, 375, 390, 430, 480, 768 and 1280px.");

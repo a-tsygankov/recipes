@@ -9,12 +9,12 @@ if(!["ru","en"].includes(lang)){try{lang=localStorage.getItem("infusion-lang")}c
 if(!["ru","en"].includes(lang))lang=navigator.language.startsWith("ru")?"ru":"en";
 let recipes=[],photos={},query=params.get("q")||"",filter=params.get("temp")||"";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-Object.assign(strings.ru,{calculator:"Калькулятор пропорций",liquorVolume:"Объём алкоголя",ml:"мл",reset:"Сбросить до 500 мл",scaleNote:"Количество ингредиентов пересчитывается автоматически. Дробные плоды и специи отмеряйте приблизительно; ненормированные добавки — по вкусу. Температура и время экстракции не масштабируются.",scaleMultiplier:"От исходного рецепта"});
-Object.assign(strings.en,{calculator:"Proportion calculator",liquorVolume:"Liquor volume",ml:"ml",reset:"Reset to 500 ml",scaleNote:"Ingredient quantities update automatically. Estimate fractional fruits and spices; adjust unmeasured seasonings to taste. Extraction temperature and time do not scale.",scaleMultiplier:"Of the original recipe"});
-Object.assign(strings.ru,{vegan:"Веган",veganOn:"Веганские ингредиенты",veganOff:"Исходный рецепт",veganHelp:"Мёд заменяется растительным подсластителем; сахар и алкоголь — подтверждённо веганскими аналогами. Используйте фрукты без пчелиного воска и шеллака, особенно если нужна кожура. Проверяйте добавки и обработку покупных продуктов.",veganChoose:"Выберите замену",veganRecommended:"Рекомендуем",veganNote:"Количество сиропа — ориентир: сладость различается, добавляйте по вкусу.",veganSource:"Подробнее о проверке сахара и осветлителей"});
-Object.assign(strings.en,{vegan:"Vegan",veganOn:"Vegan ingredients",veganOff:"Original recipe",veganHelp:"Honey is replaced with plant-based sweeteners; sugar and liquor with verified vegan equivalents. Choose fruit without beeswax or shellac, especially when using peel. Check additives and processing of packaged ingredients.",veganChoose:"Choose an alternative",veganRecommended:"Recommended",veganNote:"Syrup amounts are starting estimates: sweetness varies, adjust to taste.",veganSource:"More about sugar and clarifying agents"});
-Object.assign(strings.ru,{veganInfo:"О веганских заменах",scaleShort:"Как пересчитываются пропорции",safetyShort:"Нагрев алкоголя: только подходящая ёмкость, без герметичной крышки и источников воспламенения.",methodChoice:"Выберите способ",prepLabel:"Подготовка",finishLabel:"Завершение"});
-Object.assign(strings.en,{veganInfo:"About vegan substitutions",scaleShort:"How proportions are calculated",safetyShort:"Heating alcohol: use compatible equipment, never seal tightly, and keep away from ignition sources.",methodChoice:"Choose a method",prepLabel:"Preparation",finishLabel:"Finishing"});
+Object.assign(strings.ru,{calculator:"Калькулятор пропорций",liquorVolume:"Объём алкоголя",ml:"мл",reset:"Сбросить",scaleNote:"Количество ингредиентов пересчитывается автоматически. Дробные плоды и специи отмеряйте приблизительно; ненормированные добавки — по вкусу. Температура и время экстракции не масштабируются.",scaleMultiplier:"от рецепта"});
+Object.assign(strings.en,{calculator:"Proportion calculator",liquorVolume:"Liquor volume",ml:"ml",reset:"Reset",scaleNote:"Ingredient quantities update automatically. Estimate fractional fruits and spices; adjust unmeasured seasonings to taste. Extraction temperature and time do not scale.",scaleMultiplier:"original recipe"});
+Object.assign(strings.ru,{vegan:"Веганский режим",veganOn:"Вкл.",veganOff:"Выкл.",veganHelp:"Мёд заменяется растительным подсластителем; сахар и алкоголь — подтверждённо веганскими аналогами. Используйте фрукты без пчелиного воска и шеллака, особенно если нужна кожура. Проверяйте добавки и обработку покупных продуктов.",veganChoose:"Выберите замену",veganRecommended:"Рекомендуем",veganNote:"Количество сиропа — ориентир: сладость различается, добавляйте по вкусу.",veganSource:"Подробнее о проверке сахара и осветлителей"});
+Object.assign(strings.en,{vegan:"Vegan mode",veganOn:"On",veganOff:"Off",veganHelp:"Honey is replaced with plant-based sweeteners; sugar and liquor with verified vegan equivalents. Choose fruit without beeswax or shellac, especially when using peel. Check additives and processing of packaged ingredients.",veganChoose:"Choose an alternative",veganRecommended:"Recommended",veganNote:"Syrup amounts are starting estimates: sweetness varies, adjust to taste.",veganSource:"More about sugar and clarifying agents"});
+Object.assign(strings.ru,{veganInfo:"О веганских заменах",scaleShort:"Расчёт пропорций",safetyShort:"Нагрев алкоголя: только подходящая ёмкость, без герметичной крышки и источников воспламенения.",methodChoice:"Выберите способ",prepLabel:"Подготовка",finishLabel:"Завершение"});
+Object.assign(strings.en,{veganInfo:"About vegan substitutions",scaleShort:"About scaling",safetyShort:"Heating alcohol: use compatible equipment, never seal tightly, and keep away from ignition sources.",methodChoice:"Choose a method",prepLabel:"Preparation",finishLabel:"Finishing"});
 let veganMode=params.get("vegan")==="1", veganChoices=decodeChoices(params.get("vopts"));
 let volume=normalizeVolume(params.get("ml"));
 const t=k=>strings[lang][k];
@@ -44,6 +44,10 @@ function recipeSafety(){
 function ingredientRows(r){
   return r.ingredients[lang].map((s,i)=>'<li class="ingredient-row"><label class="ingredient-check"><input type="checkbox"> <span data-ingredient-index="'+i+'">'+esc(ingredientText(r,i,lang,volume,veganMode,veganChoices))+'</span></label><div data-vegan-options="'+i+'" class="vegan-options" hidden></div></li>').join("");
 }
+const alternativeNames={
+ ru:{agave:"Сироп агавы",maple:"Кленовый сироп",sugar:"Веганский сахар",beet:"Свекловичный сахар",verified:"Веганский аналог"},
+ en:{agave:"Agave syrup",maple:"Maple syrup",sugar:"Vegan sugar",beet:"Beet sugar",verified:"Vegan equivalent"}
+};
 function refreshVegan(r,resetChanged=false){
   $("#vegan-status").textContent=t(veganMode?"veganOn":"veganOff");
   $("#vegan-guidance").hidden=!veganMode;
@@ -58,7 +62,7 @@ function refreshVegan(r,resetChanged=false){
     el.hidden=!opts.length;
     if(!opts.length){el.innerHTML="";return}
     const chosen=chosenAlternative(r,i,lang,veganChoices);
-    el.innerHTML=(opts.length>1?'<label class="alternative-label" for="vegan-option-'+i+'">'+t("veganChoose")+'</label><select id="vegan-option-'+i+'" data-vegan-choice="'+i+'">'+opts.map((o,j)=>'<option value="'+o.id+'" '+(o.id===chosen.id?'selected':'')+'>'+esc(scaleIngredient(o.text,volume,lang))+(j===0?' · '+t("veganRecommended"):'')+'</option>').join("")+'</select>':'')+'<p>'+esc(chosen.note)+'</p>';
+    el.innerHTML=(opts.length>1?'<label class="alternative-label" for="vegan-option-'+i+'">'+t("veganChoose")+'</label><select id="vegan-option-'+i+'" data-vegan-choice="'+i+'">'+opts.map((o,j)=>'<option value="'+o.id+'" '+(o.id===chosen.id?'selected':'')+'>'+esc(alternativeNames[lang][o.id]||o.id)+'</option>').join("")+'</select>':'')+'<p>'+(opts.length>1&&chosen.id===opts[0].id?'<strong>'+t("veganRecommended")+' · </strong>':'')+esc(chosen.note)+'</p>';
   });
 }
 function syncVeganUrl(){
@@ -82,7 +86,7 @@ function wireVegan(r){
 }
 
 function calculator(){
-  return '<div class="calculator" role="group" aria-label="'+t("calculator")+'"><div class="volume-heading"><label for="liquor-volume">'+t("liquorVolume")+'</label><output id="volume-display" for="liquor-volume">'+volumeLabel(volume,lang)+'</output></div><input id="liquor-volume" type="range" min="0" max="'+(VOLUMES.length-1)+'" step="1" value="'+volumeIndex(volume)+'" aria-valuetext="'+volumeLabel(volume,lang)+'"><div class="volume-marks" aria-hidden="true">'+VOLUMES.map((n,i)=>'<span style="left:'+(i/(VOLUMES.length-1)*100)+'%" class="'+(i===0?"first":i===VOLUMES.length-1?"last":"")+(n===volume?" active":"")+'" data-volume-mark="'+n+'">'+volumeLabel(n,lang)+'</span>').join("")+'</div><div class="volume-foot"><span id="volume-factor"></span><button type="button" id="volume-reset">'+t("reset")+'</button></div><details class="calculator-help"><summary>'+t("scaleShort")+'</summary><p>'+t("scaleNote")+'</p></details></div>';
+  return '<div class="calculator" role="group" aria-label="'+t("calculator")+'"><div class="volume-heading"><label for="liquor-volume">'+t("liquorVolume")+'</label><output id="volume-display" for="liquor-volume">'+volumeLabel(volume,lang)+'</output></div><input id="liquor-volume" type="range" min="0" max="'+(VOLUMES.length-1)+'" step="1" value="'+volumeIndex(volume)+'" aria-valuetext="'+volumeLabel(volume,lang)+'"><div class="volume-marks" aria-hidden="true">'+VOLUMES.map((n,i)=>'<span style="left:'+(i/(VOLUMES.length-1)*100)+'%" class="'+(i===0?"first":i===VOLUMES.length-1?"last":"")+(n===volume?" active":"")+'" data-volume-mark="'+n+'">'+volumeLabel(n,lang)+'</span>').join("")+'</div><div class="volume-foot"><span id="volume-factor"></span><button type="button" id="volume-reset" title="500 ml" aria-label="'+t("reset")+' · '+volumeLabel(BASE_ML,lang)+'">'+t("reset")+'</button></div><details class="calculator-help"><summary>'+t("scaleShort")+'</summary><p>'+t("scaleNote")+'</p></details></div>';
 }
 function wireCalculator(r){
   const slider=$("#liquor-volume");

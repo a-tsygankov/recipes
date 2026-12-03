@@ -30,3 +30,5 @@ Each recipe has an opt-in Vegan switch in the ingredients panel. Honey-containin
 
 ## Responsive recipe UI
 The Vegan switch lives alongside the Ingredients heading with a 44px minimum touch target; alternatives, safety details and calculator explanations use progressive disclosure. The recipe shows preparation, a choice of infusion method, and finishing separately. Pages builds version CSS/JS/data URLs to avoid mixed cached releases. A separate, non-blocking CI job checks Chromium and WebKit at 320, 390, 430, 768 and 1280px, exercises switching, scaling and language changes, and uploads mobile screenshots. The publishing build separately checks CSS brace balance, global switch styles and accessible markup before deploying.
+
+Bilingual labels use normal word wrapping with no automatic hyphenation. At widths up to 480px, the Vegan mode control occupies a full row below the Ingredients heading, preventing competition for space. Browser regression tests check individual word rectangles in both languages and both switch states; the main build also checks the relevant CSS and strings.
