@@ -23,6 +23,7 @@ jobs:
         run: |
           python3 scripts/test_catalogue.py
           node --input-type=module --check < site/app.js
+          node --test scripts/test_proportions.mjs
       - name: Retrieve licensed ingredient photos
         continue-on-error: true
         run: python3 scripts/fetch_photos.py

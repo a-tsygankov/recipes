@@ -21,3 +21,6 @@ Select **Settings → Pages → Build and deployment → Source: GitHub Actions*
 
 ## Recipe provenance / safety
 The 30 recipes and suggested times were transcribed and translated from our conversation. Times are experimental extraction estimates, not validated pasteurization or safety schedules. No claim is made that a particular vessel or sous vide appliance is approved for heating alcohol. The website includes a prominent safety note and traditional alternatives. Brands mentioned are style references only.
+
+## Proportion calculator
+Each recipe has a labelled liquor volume slider (100–2000 ml, step 50 ml, default 500 ml) and quick presets. All explicit ingredient amounts scale in both languages; ABV, unmeasured seasonings and infusion times remain unchanged. The `ml` query parameter preserves a non-default volume in shared links, and compatible recipe links carry it forward. Run `node --test scripts/test_proportions.mjs` to validate scaling.

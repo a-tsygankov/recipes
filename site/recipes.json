@@ -900,8 +900,8 @@
       ]
     },
     "prep": {
-      "ru": "Смешайте ягоды, подсластитель, ваниль, цедру и водку. Можно заменить 100 мл водки коньяком.",
-      "en": "Combine berries, sweetener, vanilla, zest and vodka. Optionally replace 100 ml vodka with cognac."
+      "ru": "Смешайте ягоды, подсластитель, ваниль, цедру и водку. Можно заменить 20% объёма водки коньяком.",
+      "en": "Combine berries, sweetener, vanilla, zest and vodka. Optionally replace 20% of the vodka with cognac."
     },
     "photoQuery": "raspberries blackberries"
   },
