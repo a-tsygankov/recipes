@@ -1,1 +1,23 @@
-# recipes
+# Infusion Lab / Лаборатория настоек
+
+Bilingual static website containing all 30 recipes from the original conversation. No npm packages, server or API keys are needed for browsing.
+
+- Catalogue: `?lang=ru` / `?lang=en`; search both languages and ingredients.
+- Recipe: `?recipe=mandarin&lang=en` (stable, shareable links).
+- Temperature overview: `?view=temperatures&lang=en`.
+- Exact-temperature matching on each recipe page; expandable tables with individual durations.
+- Each recipe has an original illustration fallback. A build-time optional Wikimedia Commons ingredient-photo retrieval script will only select photos with explicit CC BY, CC BY-SA, CC0 or public-domain licensing and record author/source/license. Photos illustrate ingredients, not necessarily finished beverages.
+
+## Local preview
+```sh
+python3 -m http.server 8000 --directory site
+```
+Open http://localhost:8000. Edit `site/recipes.json` to extend the catalogue.
+
+## Publishing
+Target: https://a-tsygankov.github.io/recipes/
+
+Select **Settings → Pages → Build and deployment → Source: GitHub Actions** once, then use the Pages workflow. GitHub's built-in workflow token cannot enable Pages on a new repository; this setting requires an authorized administrator. The workflow publishes on pushes to main and manual runs.
+
+## Recipe provenance / safety
+The 30 recipes and suggested times were transcribed and translated from our conversation. Times are experimental extraction estimates, not validated pasteurization or safety schedules. No claim is made that a particular vessel or sous vide appliance is approved for heating alcohol. The website includes a prominent safety note and traditional alternatives. Brands mentioned are style references only.
