@@ -1,14 +1,26 @@
 // Base recipes use 500 ml of 40% liquor. Keep percentages and non-numeric
 // seasonings intact; scale every explicit amount, including alternatives.
 export const BASE_ML = 500;
-export const MIN_ML = 100;
-export const MAX_ML = 2000;
-export const STEP_ML = 50;
+export const VOLUMES = Object.freeze([250,500,750,1000,1750]);
 export function normalizeVolume(value) {
   if (value === null || value === undefined || String(value).trim() === "") return BASE_ML;
   const n = Number(value);
   if (!Number.isFinite(n)) return BASE_ML;
-  return Math.min(MAX_ML, Math.max(MIN_ML, Math.round(n / STEP_ML) * STEP_ML));
+  return VOLUMES.reduce((best, candidate) =>
+    Math.abs(candidate-n)<Math.abs(best-n)?candidate:best, VOLUMES[0]);
+}
+export function volumeFromIndex(index) {
+  const n=Number(index);
+  if (!Number.isInteger(n)||n<0||n>=VOLUMES.length) return BASE_ML;
+  return VOLUMES[n];
+}
+export function volumeIndex(ml) {
+  return VOLUMES.indexOf(normalizeVolume(ml));
+}
+export function volumeLabel(ml, lang="en") {
+  const volume=normalizeVolume(ml);
+  return volume<1000?volume+(lang==="ru"?" мл":" ml"):
+    new Intl.NumberFormat(lang==="ru"?"ru-RU":"en-US",{maximumFractionDigits:2}).format(volume/1000)+(lang==="ru"?" л":" L");
 }
 const fractions = {"¼":.25,"½":.5,"¾":.75,"⅓":1/3,"⅔":2/3};
 const amount = /\d+(?:[.,]\d+)?|[¼½¾⅓⅔]/g;

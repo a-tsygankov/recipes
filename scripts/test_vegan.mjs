@@ -27,7 +27,7 @@ test("selectable options scale, sugar and liquor verification is explicit",()=>{
 test("all 30 recipes in both languages and all amounts remain valid",()=>{
  assert.equal(recipes.length,30);
  for(const r of recipes)for(const l of ["ru","en"])for(const [i,s] of r.ingredients[l].entries()){
-  for(const ml of [100,500,750,2000]){
+  for(const ml of [250,500,750,1000,1750]){
    const result=ingredientText(r,i,l,ml,true);
    assert.ok(result&&!/NaN|undefined|Infinity/.test(result));
    if(/sugar|сахар/i.test(s))assert.ok(alternatives(r,i,l).length);

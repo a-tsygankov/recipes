@@ -1,5 +1,5 @@
 import {alternatives,chosenAlternative,ingredientText,preparation,decodeChoices,encodeChoices} from "./vegan.mjs";
-import {BASE_ML, MIN_ML, MAX_ML, STEP_ML, normalizeVolume, scaleIngredient} from "./proportions.mjs";
+import {BASE_ML, VOLUMES, normalizeVolume, volumeFromIndex, volumeIndex, volumeLabel, scaleIngredient} from "./proportions.mjs";
 const strings={
 ru:{catalog:"Рецепты",temps:"Температуры",eyebrow:"ДОМАШНИЕ НАСТОЙКИ / 30 РЕЦЕПТОВ",title:"Лаборатория настоек",intro:"Фрукты, ягоды, специи и травы. Выберите рецепт, сравните температуры sous vide и готовьте несколько настоек одновременно.",search:"Поиск по названию или ингредиентам…",all:"Все температуры",found:"Найдено",empty:"Ничего не найдено. Измените поиск или температуру.",back:"← Все рецепты",ingredients:"Ингредиенты",instructions:"Приготовление",traditional:"Обычное настаивание",sv:"Sous vide",duration:"Время",temperature:"Температура",recipe:"Рецепт",hours:"ч",compatible:"Настойки при той же температуре",noMatches:"Других рецептов при этой температуре нет.",tableTitle:"Температуры и время",tableIntro:"Выберите группу, чтобы приготовить несколько настоек в одной водяной бане. Время индивидуально для каждого рецепта.",safetyTitle:"Важно: экспериментальные режимы",safety:"Время и температура — ориентиры экстракции из нашей подборки, а не проверенные режимы безопасности или пастеризации. Нагревайте алкоголь только при допустимости по инструкции оборудования и ёмкости, без герметичной укупорки, при вентиляции, вдали от пламени, искр и источников воспламенения. При отсутствии подтверждения используйте холодное настаивание. Не открывайте горячие ёмкости. Храните фруктовые настойки в холодильнике.",coldStep:"Для обычного способа: выдержите подготовленную смесь в закрытой чистой банке в прохладном тёмном месте (свежие фрукты и травы — в холодильнике) указанное время.",warmStep:"Для sous vide: только при безопасной совместимости оборудования и ёмкости выдержите смесь при указанной температуре. Отсчёт после прогрева содержимого; не затягивайте крышку герметично. Оцените вкус после охлаждения; не открывайте горячую банку.",finish:"Процедите, при необходимости добавьте охлаждённый сахарный сироп по рецепту. Перелейте в чистую бутылку и дайте постоять 24–48 часов в холодильнике.",illustration:"Авторская иллюстрация (не фотография)",ingredientPhoto:"Фото ингредиента / Wikimedia Commons",imageCredit:"Источник изображения",notFound:"Рецепт не найден",failed:"Не удалось загрузить рецепты. Обновите страницу.",count:"рецептов"},
 en:{catalog:"Recipes",temps:"Temperatures",eyebrow:"HOMEMADE INFUSIONS / 30 RECIPES",title:"The infusion lab",intro:"Fruit, berries, herbs and spices. Discover recipes, compare sous vide temperatures, and prepare multiple infusions in one bath.",search:"Search recipes or ingredients…",all:"All temperatures",found:"Found",empty:"No matches. Try another search or temperature.",back:"← All recipes",ingredients:"Ingredients",instructions:"Instructions",traditional:"Traditional infusion",sv:"Sous vide",duration:"Time",temperature:"Temperature",recipe:"Recipe",hours:"h",compatible:"Infusions at the same temperature",noMatches:"No other recipes at this temperature.",tableTitle:"Temperatures & timing",tableIntro:"Choose a group to prepare multiple infusions in one bath. Each recipe has its own duration.",safetyTitle:"Important: experimental timings",safety:"Temperatures and times are extraction estimates from our recipe collection, not validated safety or pasteurization schedules. Heat alcohol only if permitted by the equipment and container instructions, never tightly sealed, with ventilation and away from flames, sparks and ignition sources. If compatibility is uncertain, use cold infusion instead. Do not open hot containers. Refrigerate fruit infusions.",coldStep:"Traditional method: steep the prepared mixture in a clean closed jar in a cool dark place (refrigerate fresh fruit and herb infusions) for the indicated time.",warmStep:"Sous vide method: only with safely compatible equipment and containers, steep at the listed temperature. Start timing once the contents reach temperature; never tighten the lid to an airtight seal. Evaluate flavor after cooling; do not open a hot jar.",finish:"Strain, add cooled sugar syrup if specified, bottle in a clean container and rest in the refrigerator for 24–48 hours.",illustration:"Original illustration (not a photograph)",ingredientPhoto:"Ingredient photo / Wikimedia Commons",imageCredit:"Image source",notFound:"Recipe not found",failed:"Unable to load recipes. Refresh this page.",count:"recipes"}};
@@ -74,19 +74,17 @@ function wireVegan(r){
 }
 
 function calculator(){
-  const marks=[100,500,1000,1500,2000], presets=[250,500,750,1000];
-  return '<div class="calculator"><h3>'+t("calculator")+'</h3><div class="volume-heading"><label for="liquor-volume">'+t("liquorVolume")+'</label><output id="volume-display" for="liquor-volume">'+volume+' '+t("ml")+'</output></div><input id="liquor-volume" type="range" min="'+MIN_ML+'" max="'+MAX_ML+'" step="'+STEP_ML+'" value="'+volume+'" aria-valuetext="'+volume+' '+t("ml")+'"><div class="volume-marks" aria-hidden="true">'+marks.map((n,i)=>'<span style="left:'+((n-MIN_ML)/(MAX_ML-MIN_ML)*100)+'%" class="'+(i===0?"first":i===marks.length-1?"last":"")+'">'+n+'</span>').join("")+'</div><div class="volume-presets">'+presets.map(n=>'<button type="button" data-volume="'+n+'" aria-pressed="'+(volume===n)+'">'+n+' '+t("ml")+'</button>').join("")+'</div><div class="volume-foot"><span id="volume-factor"></span><button type="button" id="volume-reset">'+t("reset")+'</button></div><p class="small">'+t("scaleNote")+'</p></div>';
+  return '<div class="calculator"><h3>'+t("calculator")+'</h3><div class="volume-heading"><label for="liquor-volume">'+t("liquorVolume")+'</label><output id="volume-display" for="liquor-volume">'+volumeLabel(volume,lang)+'</output></div><input id="liquor-volume" type="range" min="0" max="'+(VOLUMES.length-1)+'" step="1" value="'+volumeIndex(volume)+'" aria-valuetext="'+volumeLabel(volume,lang)+'"><div class="volume-marks" aria-hidden="true">'+VOLUMES.map((n,i)=>'<span style="left:'+(i/(VOLUMES.length-1)*100)+'%" class="'+(i===0?"first":i===VOLUMES.length-1?"last":"")+'">'+volumeLabel(n,lang)+'</span>').join("")+'</div><div class="volume-foot"><span id="volume-factor"></span><button type="button" id="volume-reset">'+t("reset")+'</button></div><p class="small">'+t("scaleNote")+'</p></div>';
 }
 function wireCalculator(r){
   const slider=$("#liquor-volume");
   function update(value, writeUrl=true){
     volume=normalizeVolume(value);
-    slider.value=String(volume);
-    slider.style.setProperty("--fill",((volume-MIN_ML)/(MAX_ML-MIN_ML)*100)+"%");
-    slider.setAttribute("aria-valuetext",volume+" "+t("ml"));
-    $("#volume-display").textContent=volume+" "+t("ml");
+    slider.value=String(volumeIndex(volume));
+    slider.style.setProperty("--fill",(volumeIndex(volume)/(VOLUMES.length-1)*100)+"%");
+    slider.setAttribute("aria-valuetext",volumeLabel(volume,lang));
+    $("#volume-display").textContent=volumeLabel(volume,lang);
     $("#volume-factor").textContent=new Intl.NumberFormat(lang,{maximumFractionDigits:2}).format(volume/BASE_ML)+"× · "+t("scaleMultiplier");
-    root.querySelectorAll("[data-volume]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.volume)===volume)));
     refreshVegan(r);
     root.querySelectorAll("details a[href]").forEach(link=>{
       const p=new URLSearchParams(link.search);
@@ -94,8 +92,7 @@ function wireCalculator(r){
     });
     if(writeUrl){const p=new URLSearchParams(location.search);if(volume===BASE_ML)p.delete("ml");else p.set("ml",String(volume));history.replaceState(null,"","?"+p)}
   }
-  slider.addEventListener("input",e=>update(e.target.value));
-  root.querySelectorAll("[data-volume]").forEach(b=>b.addEventListener("click",()=>update(b.dataset.volume)));
+  slider.addEventListener("input",e=>update(volumeFromIndex(e.target.value)));
   $("#volume-reset").addEventListener("click",()=>update(BASE_ML));
   update(volume,false);
 }

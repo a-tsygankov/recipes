@@ -6,18 +6,14 @@
 .volume-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
 .volume-heading output{font-size:25px;font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--green)}
 #liquor-volume{display:block;width:100%;height:32px;margin:8px 0 0;accent-color:var(--green);cursor:pointer}
-.volume-marks{position:relative;height:25px;margin:0 8px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.volume-marks{position:relative;height:25px;margin:0 10px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .volume-marks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
-.volume-marks span.first{transform:none}.volume-marks span.last{transform:translateX(-100%)}
-.volume-presets{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
-.volume-presets button{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:36px;font-size:12px}
-.volume-presets button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+.volume-marks span.first{transform:translateX(-10%)}.volume-marks span.last{transform:translateX(-90%)}
 .volume-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 #volume-reset{background:none;border:0;padding:5px 0;color:var(--green);text-decoration:underline;text-underline-offset:3px}
 .calculator .small{margin:10px 0 0}
 .ingredients-panel ul{padding-left:0}
-@media(max-width:400px){.calculator{padding:12px}.volume-heading output{font-size:21px}.volume-presets button{padding:8px}}
-
+@media(max-width:400px){.calculator{padding:12px}.volume-heading output{font-size:21px}
 /* Vegan switch and contextual ingredient alternatives */
 .vegan-control{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;margin:0 0 10px;border:1px solid var(--line);border-radius:12px;background:#e9eee7}
 .vegan-control strong{display:block;color:var(--green);font-size:16px}
