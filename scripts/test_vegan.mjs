@@ -40,3 +40,8 @@ test("invalid saved choices fall back, valid choices roundtrip",()=>{
  const r=recipes.find(r=>r.slug==="horseradish");
  assert.equal(ingredientText(r,2,"en",500,true,{2:"bad"}),"15 g agave syrup");
 });
+
+test("Russian preparation preserves correct inflection",()=>{
+ const r=recipes.find(r=>r.slug==="horseradish");
+ assert.match(preparation(r,"ru",true),/с водкой, выбранным подсластителем и соком/);
+});

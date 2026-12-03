@@ -34,7 +34,7 @@ export function ingredientText(recipe,index,lang,ml,enabled,choices={}){
 export function preparation(recipe,lang,enabled){
   const original=recipe.prep[lang];
   if(!enabled)return original;
-  return lang==="ru"?original.replace(/мёд|мед(?!ов)|мёдом|медом|мёда|меда/gi,word=>/ом$/i.test(word)?"выбранным подсластителем":"выбранный подсластитель"):original.replace(/\bhoney\b/gi,"your chosen plant-based sweetener");
+  return lang==="ru"?original.replace(/м[ёе]дом|м[ёе]да|м[ёе]д/gi,word=>/ом$/i.test(word)?"выбранным подсластителем":"выбранный подсластитель"):original.replace(/\bhoney\b/gi,"your chosen plant-based sweetener");
 }
 export function decodeChoices(value){
   const out={};
