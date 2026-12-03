@@ -17,3 +17,22 @@
 .calculator .small{margin:10px 0 0}
 .ingredients-panel ul{padding-left:0}
 @media(max-width:400px){.calculator{padding:12px}.volume-heading output{font-size:21px}.volume-presets button{padding:8px}}
+
+/* Vegan switch and contextual ingredient alternatives */
+.vegan-control{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;margin:0 0 10px;border:1px solid var(--line);border-radius:12px;background:#e9eee7}
+.vegan-control strong{display:block;color:var(--green);font-size:16px}
+#vegan-status{display:block;color:var(--muted);font-size:12px}
+.vegan-switch{position:relative;display:inline-flex!important;width:52px;height:30px;flex:none;cursor:pointer}
+.vegan-switch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0!important;cursor:pointer;z-index:1}
+.vegan-switch span{width:52px;height:30px;border-radius:20px;background:#777b70;position:relative;transition:background .15s}
+.vegan-switch span:after{content:"";position:absolute;width:24px;height:24px;top:3px;left:3px;border-radius:50%;background:white;transition:transform .15s}
+.vegan-switch input:checked+span{background:var(--green)}
+.vegan-switch input:checked+span:after{transform:translateX(22px)}
+.vegan-switch input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+.vegan-guidance{font-size:12px;color:var(--muted);padding:0 4px 12px}.vegan-guidance p{margin-bottom:6px}
+.panel li.ingredient-row{display:block;padding:7px 0}
+.vegan-options{margin:6px 0 4px 24px;padding:9px 10px;border-left:2px solid #78947e;background:#eff2eb;border-radius:0 8px 8px 0}
+.vegan-options p{margin:5px 0 0;font-size:12px;color:var(--muted)}
+.vegan-options select{width:100%;max-width:100%;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:7px;font-size:13px}
+.vegan-options .alternative-label{display:block;font-size:12px;color:var(--green);margin-bottom:5px}
+.vegan-guidance[hidden],.vegan-options[hidden]{display:none}
