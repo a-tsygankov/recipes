@@ -15,15 +15,106 @@ SITE = ROOT / "site"
 API = "https://commons.wikimedia.org/w/api.php"
 USER_AGENT = "InfusionLab/1.0 (https://github.com/a-tsygankov/recipes; Wikimedia Commons photo attribution)"
 PREFERRED = {
-    "pear-cardamom": "File:Pear fruits.jpg",
-    "apricot": "File:Ripened Apricot Fruit (Prunus armeniaca).jpg",
-    "raspberry": "File:Rubus idaeus - fruit.jpg",
-    "blueberry-earl-grey": "File:Blueberry - Vaccinium myrtillus (fruit).jpg",
-    "pomegranate": "File:Pomegranate fruit - whole and piece with arils.jpg",
-    "quince": "File:Quince.jpg",
-    "grapefruit-rosemary": "File:Pink grapefruit.jpg",
-    "cucumber-dill": "File:Sliced Cucumber.jpg",
-    "mango-chili": "File:Freshly cut Mango.jpg",
+    "mandarin": [
+        "File:Shasta Gold Mandarin.jpg"
+    ],
+    "limoncello": [
+        "File:Homemade limoncello.jpg"
+    ],
+    "cranberry": [
+        "File:Cranberry Fruit.png"
+    ],
+    "cherry": [
+        "File:Cherries.jpg",
+        "File:Red-cherry.jpg"
+    ],
+    "horseradish": [
+        "File:Horseradish (8047799197).jpg"
+    ],
+    "pepper": [
+        "File:Chili Pepper.jpg",
+        "File:Red Chili peppers.JPG"
+    ],
+    "pine-nut": [
+        "File:Shelled pine nuts and cedar oil in vials. Buryatia, Russia.jpg"
+    ],
+    "ginger-lemon": [
+        "File:Ginger rhizome.jpg",
+        "File:Fresh ginger rhizome 01.jpg"
+    ],
+    "coffee-vanilla": [
+        "File:Roasted coffee beans.jpg",
+        "File:Coffee beans roasted.jpg"
+    ],
+    "blackcurrant": [
+        "File:Black currant fruit.jpg",
+        "File:Blackcurrants.jpg"
+    ],
+    "pineapple": [
+        "File:Pineapple Fruit.jpg"
+    ],
+    "apple-cinnamon": [
+        "File:Apple fruit.jpg"
+    ],
+    "plum": [],
+    "prune": [
+        "File:Dried plums 01.jpg",
+        "File:Natural dried plums, Rind, Armenia.jpg"
+    ],
+    "strawberry-basil": [
+        "File:.strawberries.jpg",
+        "File:Strawberry fruit.jpg"
+    ],
+    "mint-lime": [],
+    "coconut": [
+        "File:Coconut fruit.jpg"
+    ],
+    "oak": [],
+    "juniper": [
+        "File:Juniperus communis (common juniper), fruit (SaatPilot).jpg",
+        "File:Juniperus communis fruits.JPG"
+    ],
+    "herbal": [
+        "File:Anise and cinnamon.jpg"
+    ],
+    "pear-cardamom": [
+        "File:Pear fruits.jpg",
+        "File:Pear fruit.jpg"
+    ],
+    "apricot": [
+        "File:Ripened Apricot Fruit (Prunus armeniaca).jpg",
+        "File:Apricot fruit.jpg"
+    ],
+    "raspberry": [
+        "File:Rubus idaeus - fruit.jpg"
+    ],
+    "blueberry-earl-grey": [
+        "File:Blueberry - Vaccinium myrtillus (fruit).jpg",
+        "File:Vaccinium fruit.JPG"
+    ],
+    "pomegranate": [
+        "File:Pomegranate fruit - whole and piece with arils.jpg",
+        "File:Pomegranate arils.jpg"
+    ],
+    "quince": [
+        "File:Quince.jpg",
+        "File:Cydonia.jpg",
+        "File:Quince-Fruit 13885-480x360 (4792554478).jpg"
+    ],
+    "cacao": [
+        "File:Roasted Cocoa Bean.JPG"
+    ],
+    "grapefruit-rosemary": [
+        "File:Pink grapefruit.jpg"
+    ],
+    "cucumber-dill": [
+        "File:Sliced Cucumber.jpg",
+        "File:Cucumber fruit.jpg"
+    ],
+    "mango-chili": [
+        "File:Freshly cut Mango.jpg",
+        "File:Sliced mango fruit.jpg"
+    ]
 }
 def fetch(url, limit=12_000_000):
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
@@ -46,7 +137,7 @@ def clean(value):
     return html.unescape(re.sub(r"<[^>]*>", " ", value or "")).strip()
 
 def metadata(p):
-    info = p.get("imageinfo", [{}])[0]
+    info = (p.get("imageinfo") or [{}])[0]
     meta = info.get("extmetadata", {})
     val = lambda key: clean(meta.get(key, {}).get("value", ""))
     license = val("LicenseShortName")
@@ -81,10 +172,9 @@ def main():
     for recipe in recipes:
         slug = recipe["slug"]
         try:
-            candidates = query(titles=PREFERRED[slug]) if slug in PREFERRED else []
-            if not any(metadata(p) for p in candidates):
-                candidates += query(generator="search", gsrnamespace=6, gsrlimit=8,
-                                    gsrsearch=recipe["photoQuery"] + " filetype:bitmap")
+            candidates = []
+            for title in PREFERRED.get(slug, []):
+                candidates += query(titles=title)
             for candidate in candidates:
                 item = metadata(candidate)
                 if item is None:
