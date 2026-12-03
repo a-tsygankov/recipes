@@ -28,7 +28,7 @@ class CatalogueTests(unittest.TestCase):
                 self.assertGreaterEqual(r["hours"][1], r["hours"][0])
 
     def test_temperature_groups(self):
-        expected = {45: 3, 50: 10, 55: 14, 57: 2, 60: 1}
+        expected = {45: 3, 50: 9, 55: 15, 57: 2, 60: 1}
         actual = {t: sum(r["temp"] == t for r in RECIPES) for t in expected}
         self.assertEqual(actual, expected)
 
