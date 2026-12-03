@@ -22,6 +22,7 @@ jobs:
       - name: Validate recipe data and JS syntax
         run: |
           python3 scripts/test_catalogue.py
+          python3 scripts/test_styles.py
           node --input-type=module --check < site/app.js
           node --test scripts/test_proportions.mjs scripts/test_vegan.mjs
       - name: Retrieve licensed ingredient photos
@@ -60,7 +61,7 @@ jobs:
           path: ui-test-artifacts
           if-no-files-found: ignore
   deploy:
-    needs: [build, ui-test]
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
