@@ -64,6 +64,15 @@ for(const engine of [chromium,webkit]){
    assert.match(await page.locator("[data-ingredient-index='2']").innerText(),/52.5 g honey/);
    assert.equal(await page.locator("#vegan-guidance").isVisible(),false);
    assert.deepEqual(errors,[]);
+   await page.goto(base+"/?recipe=vegan-strawberry-milkshake&lang=en");
+   await page.locator("#servings").waitFor({state:"visible"});
+   assert.equal(await page.locator("#liquor-volume").count(),0);
+   assert.equal(await page.locator(".recipe-safety").count(),0);
+   await page.locator("#servings").selectOption("4");
+   assert.match(await page.locator("[data-ingredient-index='0']").innerText(),/500 g frozen strawberries/);
+   await page.locator("#ru").click();
+   assert.match(await page.locator("[data-ingredient-index='0']").innerText(),/500 г замороженной клубники/);
+   assert.deepEqual(errors,[]);
    await page.close();
   }
  }finally{await browser.close()}

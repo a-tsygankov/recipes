@@ -1,6 +1,6 @@
 # Infusion Lab / Лаборатория настоек
 
-Bilingual static website containing all 30 recipes from the original conversation. No npm packages, server or API keys are needed for browsing.
+Bilingual static website containing 30 infusion recipes from the original conversation and a vegan strawberry milkshake (31 total). No npm packages, server or API keys are needed for browsing.
 
 - Catalogue: `?lang=ru` / `?lang=en`; search both languages and ingredients.
 - Recipe: `?recipe=mandarin&lang=en` (stable, shareable links).
@@ -35,3 +35,6 @@ Each recipe has an opt-in Vegan switch in the ingredients panel. Honey-containin
 The Vegan switch lives alongside the Ingredients heading with a 44px minimum touch target; alternatives, safety details and calculator explanations use progressive disclosure. The recipe shows preparation, a choice of infusion method, and finishing separately. Pages builds version CSS/JS/data URLs to avoid mixed cached releases. A separate, non-blocking CI job checks Chromium and WebKit at 320, 390, 430, 768 and 1280px, exercises switching, scaling and language changes, and uploads mobile screenshots. The publishing build separately checks CSS brace balance, global switch styles and accessible markup before deploying.
 
 Bilingual labels use normal word wrapping with no automatic hyphenation. At widths up to 480px, the Vegan mode control occupies a full row below the Ingredients heading, preventing competition for space. Browser regression tests check individual word rectangles in both languages and both switch states; the main build also checks the relevant CSS and strings.
+
+## Cold drinks
+Alcohol-free recipes share catalogue search and language switching, but have a serving calculator rather than a liquor-volume slider. They are excluded from sous vide temperature groups. The strawberry milkshake uses an original illustration until openly licensed photos are approved. Recipe research: [Minimalist Baker](https://minimalistbaker.com/creamy-vegan-strawberry-milkshake/), [Aninas Recipes](https://www.aninas-recipes.com/recipes/vegan-strawberry-milkshake/), [INMYROOM Food](https://food.inmyroom.ru/recipes/22086-veganskij-molochnyj-koktejl-s-klubnikoj). The quantities are from the conversation, not copied from these sources.

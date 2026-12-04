@@ -2,7 +2,7 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {alternatives,ingredientText,preparation,decodeChoices,encodeChoices} from "../site/vegan.mjs";
-const recipes=JSON.parse(readFileSync(new URL("../site/recipes.json",import.meta.url),"utf8"));
+const recipes=JSON.parse(readFileSync(new URL("../site/recipes.json",import.meta.url),"utf8")).filter(r=>r.type!=="cold");
 test("standard mode preserves the original ingredient quantities",()=>{
  for(const r of recipes)for(const l of ["ru","en"])for(const [i,s] of r.ingredients[l].entries())assert.equal(ingredientText(r,i,l,500,false),s);
 });

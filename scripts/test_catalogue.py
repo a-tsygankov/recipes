@@ -6,14 +6,17 @@ import unittest
 SITE = pathlib.Path(__file__).resolve().parents[1] / "site"
 RECIPES = json.loads((SITE / "recipes.json").read_text(encoding="utf-8"))
 
+INFUSIONS = [r for r in RECIPES if r.get("type") != "cold"]
+COLD = [r for r in RECIPES if r.get("type") == "cold"]
+
 class CatalogueTests(unittest.TestCase):
     def test_all_recipes(self):
-        self.assertEqual(len(RECIPES), 30)
-        self.assertEqual([r["id"] for r in RECIPES], list(range(1, 31)))
-        self.assertEqual(len({r["slug"] for r in RECIPES}), 30)
+        self.assertEqual(len(RECIPES), 31)
+        self.assertEqual([r["id"] for r in RECIPES], list(range(1, 32)))
+        self.assertEqual(len({r["slug"] for r in RECIPES}), 31)
 
     def test_languages_and_fields(self):
-        for r in RECIPES:
+        for r in INFUSIONS:
             with self.subTest(recipe=r["slug"]):
                 self.assertRegex(r["slug"], r"^[a-z0-9-]+$")
                 self.assertRegex(r["color"], r"^#[0-9a-fA-F]{6}$")
@@ -29,8 +32,20 @@ class CatalogueTests(unittest.TestCase):
 
     def test_temperature_groups(self):
         expected = {45: 3, 50: 9, 55: 15, 57: 2, 60: 1}
-        actual = {t: sum(r["temp"] == t for r in RECIPES) for t in expected}
+        actual = {t: sum(r["temp"] == t for r in INFUSIONS) for t in expected}
         self.assertEqual(actual, expected)
+
+    def test_cold_recipes(self):
+        self.assertEqual(len(COLD), 1)
+        for r in COLD:
+            self.assertTrue(r["vegan"])
+            self.assertEqual(r["servings"], 2)
+            self.assertGreater(r["minutes"], 0)
+            self.assertNotIn("temp", r)
+            self.assertNotIn("hours", r)
+            self.assertEqual(len(r["ingredients"]["ru"]), len(r["ingredients"]["en"]))
+            for lang in ("ru", "en"):
+                self.assertTrue(r["name"][lang] and r["prep"][lang] and r["tips"][lang])
 
     def test_assets(self):
         for name in ("index.html", "style.css", "app.js", "photos.json"):
@@ -38,7 +53,7 @@ class CatalogueTests(unittest.TestCase):
 
     def test_photo_gallery(self):
         manifest = json.loads((SITE / "photos.json").read_text(encoding="utf-8"))
-        self.assertEqual(set(manifest), {r["slug"] for r in RECIPES})
+        self.assertTrue({r["slug"] for r in INFUSIONS} <= set(manifest) <= {r["slug"] for r in RECIPES})
         files = {p.relative_to(SITE).as_posix() for p in (SITE / "photos").rglob("*") if p.is_file()}
         used = set()
         for slug, items in manifest.items():

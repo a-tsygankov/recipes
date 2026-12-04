@@ -1188,5 +1188,58 @@
       "en": "Peel and pit mango, then cube. Add zest, sugar and vodka. Infuse chili separately and dose to taste."
     },
     "photoQuery": "mango fruit chili"
+  },
+  {
+    "id": 31,
+    "slug": "vegan-strawberry-milkshake",
+    "type": "cold",
+    "vegan": true,
+    "servings": 2,
+    "minutes": 5,
+    "name": {
+      "ru": "Веганский клубничный милкшейк",
+      "en": "Vegan strawberry milkshake"
+    },
+    "icon": "🍓",
+    "color": "#e58ba1",
+    "ingredients": {
+      "ru": [
+        "250 г замороженной клубники",
+        "120 мл кокосовых сливок без сахара",
+        "100 мл растительных сливок Ripple Half & Half или аналога",
+        "30 г веганского сахара (по вкусу)",
+        "½ ч. л. ванильного экстракта",
+        "щепотка соли",
+        "0,125 ч. л. ксантановой камеди (по желанию)",
+        "100 г веганского ванильного мороженого (по желанию)"
+      ],
+      "en": [
+        "250 g frozen strawberries",
+        "120 ml unsweetened coconut cream",
+        "100 ml Ripple Half & Half or equivalent plant-based creamer",
+        "30 g vegan sugar (to taste)",
+        "½ tsp vanilla extract",
+        "pinch of salt",
+        "0.125 tsp xanthan gum (optional)",
+        "100 g vegan vanilla ice cream (optional)"
+      ]
+    },
+    "prep": {
+      "ru": "Охладите сливки. Влейте их в блендер, добавьте сахар, ваниль и соль, затем замороженную клубнику. Взбивайте 30–45 секунд до однородности. Если блендер не справляется, добавьте немного растительных сливок. Подавайте сразу.",
+      "en": "Chill the cream and creamer. Add both to the blender, followed by sugar, vanilla, salt and the frozen strawberries. Blend for 30–45 seconds until smooth. If the blender struggles, add a little more plant-based creamer. Serve immediately."
+    },
+    "tips": {
+      "ru": [
+        "Не размораживайте клубнику и не добавляйте обычный лёд. Для густоты можно заранее заморозить половину кокосовых сливок кубиками.",
+        "Для текстуры как у мягкого мороженого добавьте веганское ванильное мороженое и при необходимости уменьшите количество Ripple.",
+        "Ксантановую камедь предварительно смешайте с сахаром. Начните с небольшого количества, чтобы избежать слизистой текстуры."
+      ],
+      "en": [
+        "Keep the strawberries frozen and skip water ice. For extra thickness, freeze half the coconut cream in cubes beforehand.",
+        "For a soft-serve-style shake, add vegan vanilla ice cream and reduce the Ripple if needed.",
+        "Mix xanthan gum into the sugar first. Start with a small amount to avoid a gummy texture."
+      ]
+    },
+    "photoQuery": "strawberry vegan milkshake"
   }
 ]

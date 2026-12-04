@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {VOLUMES,normalizeVolume,volumeFromIndex,volumeIndex,volumeLabel,scaleIngredient} from "../site/proportions.mjs";
-const recipes=JSON.parse(readFileSync(new URL("../site/recipes.json",import.meta.url),"utf8"));
+const recipes=JSON.parse(readFileSync(new URL("../site/recipes.json",import.meta.url),"utf8")).filter(r=>r.type!=="cold");
 test("five discrete volumes, snapping and defaults",()=>{
   for(const v of [null,undefined,"","invalid",Infinity])assert.equal(normalizeVolume(v),500);
   assert.equal(normalizeVolume(0),250);
@@ -39,3 +39,5 @@ test("slider positions and localized labels",()=>{
  assert.equal(volumeFromIndex(5),500);assert.equal(normalizeVolume(1500),1750);assert.equal(normalizeVolume(100),250);
  assert.equal(scaleIngredient("40–70 g sugar",1750),"140–245 g sugar");
 });
+
+test("cold milkshake scales by servings without liquor",()=>{const r=JSON.parse(readFileSync(new URL("../site/recipes.json",import.meta.url),"utf8")).find(r=>r.type==="cold");assert.equal(scaleIngredient(r.ingredients.en[0],250),"125 g frozen strawberries");assert.equal(scaleIngredient(r.ingredients.en[0],1000),"500 g frozen strawberries");assert.equal(scaleIngredient(r.ingredients.ru[1],750,"ru"),"180 мл кокосовых сливок без сахара");});

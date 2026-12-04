@@ -200,3 +200,6 @@ On Windows, Python can serve `.js` files as `text/plain` (taken from the registr
 ```sh
 python -c "import mimetypes,runpy,sys;mimetypes.add_type('text/javascript','.js');mimetypes.add_type('text/javascript','.mjs');sys.argv=['http.server','8000','--directory','site'];runpy.run_module('http.server',run_name='__main__')"
 ```
+
+## Cold, alcohol-free recipes
+For cold drinks, append an object with `type: "cold"`, `vegan: true` for inherently vegan recipes, `servings: 2`, `minutes`, and localized `tips` in addition to `id`, `slug`, `name`, `icon`, `color`, `ingredients`, `prep`, and `photoQuery`. Omit `temp`, `hours` and `regular`; do not add a liquor ingredient. Keep ingredient lines aligned. Cold drinks are excluded from temperature tables and infusion-specific tests. The serving selector scales explicit amounts from 1–4 servings. Update total counts, not infusion-only counts. Use the same openly licensed photo approval process; an original cold-drink illustration is permitted while the gallery awaits owner review. Do not add unapproved photos to the manifest.
