@@ -25,12 +25,6 @@ jobs:
           python3 scripts/test_styles.py
           node --input-type=module --check < site/app.js
           node --test scripts/test_proportions.mjs scripts/test_vegan.mjs
-      - name: Retrieve licensed ingredient photos
-        continue-on-error: true
-        run: python3 scripts/fetch_photos.py
-        timeout-minutes: 7
-      - name: Validate published assets
-        run: python3 scripts/test_catalogue.py
       - name: Version assets for browser cache consistency
         run: python3 scripts/version_assets.py
       - uses: actions/configure-pages@v5

@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Infusion Lab · image review</title>
+<style>
+:root{--bg:#faf7f1;--ink:#2b2a26;--mut:#7a756a;--line:#e4ddcf;--ok:#2f7d4f;--bad:#b3261e;--add:#1f5fa8}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:#fffdf8;border-bottom:1px solid var(--line);padding:12px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}header .sum{color:var(--mut)}header button{font:inherit;padding:6px 12px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+.help{color:var(--mut);font-size:13px;flex-basis:100%}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 24px;border-bottom:1px solid var(--line)}nav a{font-size:12px;color:var(--ink);text-decoration:none;padding:2px 8px;border:1px solid var(--line);border-radius:12px;background:#fff}
+nav a.warn{border-color:var(--bad);color:var(--bad)}
+section{padding:18px 24px;border-bottom:1px solid var(--line)}section h2{margin:0 0 2px;font-size:20px}section h2 small{color:var(--mut);font-weight:400;font-size:15px}
+.count{font-size:13px;color:var(--mut);margin-bottom:10px}.count b.low{color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.tile{position:relative;background:#fff;border:2px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;transition:opacity .15s}
+.tile img{display:block;width:100%;height:180px;object-fit:cover;background:#eee}
+.tile .meta{padding:6px 8px;font-size:12px;color:var(--mut);line-height:1.3}.tile .meta a{color:var(--mut)}
+.tile .ttl{color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{position:absolute;top:6px;left:6px;font-size:11px;padding:1px 7px;border-radius:10px;background:#000a;color:#fff;text-transform:uppercase;letter-spacing:.04em}
+.tile.short{border-color:var(--ok)}
+.tile.rejected{opacity:.35;border-color:var(--bad)}.tile.rejected::after{content:"REJECTED";position:absolute;top:70px;left:0;right:0;text-align:center;font-weight:700;color:#fff;background:var(--bad);padding:4px}
+.tile.added{border-color:var(--add)}.tile.added::after{content:"ADDED";position:absolute;top:70px;left:0;right:0;text-align:center;font-weight:700;color:#fff;background:var(--add);padding:4px}
+.tile.cover .star{display:block}.star{display:none;position:absolute;top:6px;right:6px;background:#f2b705;color:#000;font-size:11px;padding:1px 7px;border-radius:10px;font-weight:700}
+.tile .cv{position:absolute;right:6px;bottom:52px;font-size:11px;padding:2px 6px;border-radius:4px;border:0;background:#fffd;cursor:pointer}
+details{margin-top:14px}summary{cursor:pointer;color:var(--add)}details .grid{margin-top:10px}details .tile img{height:140px}
+textarea{width:100%;margin-top:8px;font:12px monospace}
+</style></head><body>
+<header><h1>Image review</h1><span class="sum" id="sum"></span>
+<button id="export">Copy decisions</button><button id="reset">Reset</button>
+<div class="help">Shortlist (green) = my picks. <b>Click a tile to reject it.</b> Open “Other candidates” and click any to <b>add</b> it. “Cover” marks the main image for the recipe (default: first kept). Decisions save automatically in this browser; when done, press “Copy decisions”, save the JSON to a file and run <code>images.py decide &lt;file&gt;</code> (or paste it to your agent).</div></header>
+<nav id="nav"></nav><main id="main"></main>
+<script>
+const DATA=__DATA__;const KEY="infusion-review-__ROUND__";
+let st=JSON.parse(localStorage.getItem(KEY)||"{}");// {slug:{rej:[],add:[],cover:id}}
+const S=s=>st[s]||(st[s]={rej:[],add:[],cover:null});const save=()=>{localStorage.setItem(KEY,JSON.stringify(st));summary()};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function tile(c,slug,isShort){const s=S(slug);const cls=["tile",isShort?"short":"",isShort&&s.rej.includes(c.id)?"rejected":"",!isShort&&s.add.includes(c.id)?"added":"",s.cover===c.id?"cover":""].join(" ");
+return `<div class="${cls}" data-slug="${slug}" data-id="${c.id}" data-short="${isShort?1:0}"><img loading="lazy" src="${esc(c.thumb)}" onerror="this.onerror=null;this.src='${esc(c.url)}'"><span class="tag">${esc(c.kind)}</span><span class="star">COVER</span><button class="cv" data-cover="1">cover</button>
+<div class="meta"><div class="ttl" title="${esc(c.title)}">${esc(c.title)}</div><a href="${esc(c.landing)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(c.provider)}</a> · ${esc((c.license||"").toUpperCase())} ${esc(c.license_version||"")} · q: ${esc(c.query)}</div></div>`}
+function kept(d){const s=S(d.slug);return d.short.filter(c=>!s.rej.includes(c.id)).length+s.add.length}
+function render(){document.getElementById("main").innerHTML=DATA.map(d=>{const k=kept(d);return `<section id="${d.slug}"><h2>${esc(d.en)} <small>/ ${esc(d.ru)}</small></h2><div class="count">kept: <b class="${k<3?"low":""}">${k}</b> · shortlist ${d.short.length} · ${d.others.length} other candidates</div>
+<div class="grid">${d.short.map(c=>tile(c,d.slug,true)).join("")||"<i>No shortlist yet — pick from candidates below or I will search more.</i>"}</div>
+<details${d.short.length?"":" open"}><summary>Other candidates (${d.others.length}) — click to add</summary><div class="grid">${d.others.map(c=>tile(c,d.slug,false)).join("")}</div></details></section>`}).join("");
+document.getElementById("nav").innerHTML=DATA.map(d=>`<a href="#${d.slug}" class="${kept(d)<3?"warn":""}">${esc(d.en.split(" (")[0])} · ${kept(d)}</a>`).join("");summary()}
+function summary(){let rej=0,add=0;for(const s in st){rej+=st[s].rej.length;add+=st[s].add.length}document.getElementById("sum").textContent=`${rej} rejected · ${add} added · ${DATA.filter(d=>kept(d)<3).length} recipes under 3`}
+document.addEventListener("click",e=>{const t=e.target.closest(".tile");if(!t)return;const slug=t.dataset.slug,id=t.dataset.id,s=S(slug);
+if(e.target.dataset.cover){s.cover=s.cover===id?null:id}else{const arr=t.dataset.short==="1"?s.rej:s.add;const i=arr.indexOf(id);i<0?arr.push(id):arr.splice(i,1)}
+const open=[...document.querySelectorAll("details[open]")].map(x=>x.closest("section").id);const y=scrollY;save();render();open.forEach(id=>document.querySelector("#"+CSS.escape(id)+" details").open=true);scrollTo(0,y)});
+function decisions(){return {decisions:st}}
+window.reviewDecisions=decisions;
+document.getElementById("export").onclick=async()=>{const txt=JSON.stringify(decisions());try{await navigator.clipboard.writeText(txt);alert("Copied — paste it in chat.")}catch{prompt("Copy this:",txt)}};
+document.getElementById("reset").onclick=()=>{if(confirm("Clear all decisions for this round?")){st={};save();render()}};
+render();
+</script></body></html>

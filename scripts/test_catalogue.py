@@ -4,7 +4,7 @@ import pathlib
 import unittest
 
 SITE = pathlib.Path(__file__).resolve().parents[1] / "site"
-RECIPES = json.loads((SITE / "recipes.json").read_text())
+RECIPES = json.loads((SITE / "recipes.json").read_text(encoding="utf-8"))
 
 class CatalogueTests(unittest.TestCase):
     def test_all_recipes(self):
@@ -35,12 +35,25 @@ class CatalogueTests(unittest.TestCase):
     def test_assets(self):
         for name in ("index.html", "style.css", "app.js", "photos.json"):
             self.assertTrue((SITE / name).is_file())
-        manifest = json.loads((SITE / "photos.json").read_text())
-        for slug, item in manifest.items():
-            self.assertIn(slug, {r["slug"] for r in RECIPES})
-            self.assertTrue((SITE / item["file"]).is_file())
-            for k in ("artist", "license", "licenseUrl", "source"):
-                self.assertTrue(item[k])
+
+    def test_photo_gallery(self):
+        manifest = json.loads((SITE / "photos.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(manifest), {r["slug"] for r in RECIPES})
+        files = {p.relative_to(SITE).as_posix() for p in (SITE / "photos").rglob("*") if p.is_file()}
+        used = set()
+        for slug, items in manifest.items():
+            with self.subTest(recipe=slug):
+                self.assertTrue(3 <= len(items) <= 6)
+                for item in items:
+                    for k in ("file", "thumb"):
+                        self.assertTrue(item[k].startswith("./photos/" + slug + "/"))
+                        used.add(item[k][2:])
+                    self.assertIn(item["kind"], ("drink", "ingredient", "serving"))
+                    for k in ("artist", "license", "licenseUrl", "source"):
+                        self.assertTrue(item[k])
+                    self.assertRegex(item["licenseUrl"], r"^https?://creativecommons\.org/")
+                    self.assertRegex(item["source"], r"^https://")
+        self.assertEqual(used, files, "photos/ must contain exactly the files listed in photos.json")
 
 if __name__ == "__main__":
     unittest.main()

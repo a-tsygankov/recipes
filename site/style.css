@@ -129,3 +129,16 @@ h1,h2,h3,button,label,summary,.chip,.stat strong,.stat span,.nav a,.vegan-option
  .vegan-label strong{font-size:14px}
  #vegan-status{font-size:12px}
 }
+/* Recipe photo gallery */
+.gallery{margin:0}
+.gallery .stage{position:relative}
+.gallery .photo{object-fit:contain;background:#e9e2d6}
+.gallery .nav-btn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:50%;background:#fffcf7e0;color:var(--ink);font-size:28px;line-height:1;padding:0 0 4px;box-shadow:0 1px 5px #0003;opacity:.85}
+.gallery .nav-btn:hover{opacity:1}
+.gallery .prev{left:12px}.gallery .next{right:12px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px}
+.thumb{flex:0 0 auto;width:72px;padding:0;border:2px solid transparent;border-radius:9px;overflow:hidden;background:none;opacity:.7;transition:opacity .15s}
+.thumb img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.thumb:hover,.thumb[aria-current=true]{opacity:1}
+.thumb[aria-current=true]{border-color:var(--green)}
+@media(max-width:700px){.gallery .nav-btn{width:36px;height:36px;font-size:24px}.thumb{width:58px}}

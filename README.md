@@ -6,13 +6,16 @@ Bilingual static website containing all 30 recipes from the original conversatio
 - Recipe: `?recipe=mandarin&lang=en` (stable, shareable links).
 - Temperature overview: `?view=temperatures&lang=en`.
 - Exact-temperature matching on each recipe page; expandable tables with individual durations.
-- Each recipe has an original illustration fallback. A build-time optional Wikimedia Commons ingredient-photo retrieval script will only select photos with explicit CC BY, CC BY-SA, CC0 or public-domain licensing and record author/source/license. Photos illustrate ingredients, not necessarily finished beverages.
+- Each recipe page has a photo gallery (3–5 openly licensed photos of the drink, its ingredients or serving ideas, from Openverse/Flickr and Wikimedia Commons) with author, license and source credited under every image. Photos are stored in `site/photos/` and listed in `site/photos.json`; an original illustration is the fallback.
 
 ## Local preview
 ```sh
 python3 -m http.server 8000 --directory site
 ```
-Open http://localhost:8000. Edit `site/recipes.json` to extend the catalogue.
+Open http://localhost:8000.
+
+## Adding recipes and photos
+See [docs/adding-recipes.md](docs/adding-recipes.md): recipe research and data rules (RU/EN), and the photo search, review and store workflow (`tools/images/images.py`).
 
 ## Publishing
 Target: https://a-tsygankov.github.io/recipes/

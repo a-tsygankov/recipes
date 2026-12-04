@@ -1,1 +1,1690 @@
-{}
+{
+ "mandarin": [
+  {
+   "file": "./photos/mandarin/1.jpg",
+   "thumb": "./photos/mandarin/1-s.jpg",
+   "w": 1024,
+   "h": 684,
+   "kind": "drink",
+   "artist": "Winniepix",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/18181501@N00/27137298109"
+  },
+  {
+   "file": "./photos/mandarin/2.jpg",
+   "thumb": "./photos/mandarin/2-s.jpg",
+   "w": 683,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "_gee_",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/32426344@N00/6977663565"
+  },
+  {
+   "file": "./photos/mandarin/3.jpg",
+   "thumb": "./photos/mandarin/3-s.jpg",
+   "w": 1200,
+   "h": 800,
+   "kind": "ingredient",
+   "artist": "Joe Ravi",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mandarin_Oranges_(Citrus_Reticulata).jpg"
+  },
+  {
+   "file": "./photos/mandarin/4.jpg",
+   "thumb": "./photos/mandarin/4-s.jpg",
+   "w": 1024,
+   "h": 768,
+   "kind": "drink",
+   "artist": "MetaGrrrl",
+   "license": "CC BY-NC 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "source": "https://www.flickr.com/photos/35468156668@N01/2061040761"
+  },
+  {
+   "file": "./photos/mandarin/5.jpg",
+   "thumb": "./photos/mandarin/5-s.jpg",
+   "w": 1024,
+   "h": 768,
+   "kind": "serving",
+   "artist": "bhamsandwich",
+   "license": "CC BY-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+   "source": "https://www.flickr.com/photos/32229708@N05/3400842964"
+  }
+ ],
+ "limoncello": [
+  {
+   "file": "./photos/limoncello/1.jpg",
+   "thumb": "./photos/limoncello/1-s.jpg",
+   "w": 1024,
+   "h": 768,
+   "kind": "drink",
+   "artist": "chadmiller",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/51035573981@N01/130525270"
+  },
+  {
+   "file": "./photos/limoncello/2.jpg",
+   "thumb": "./photos/limoncello/2-s.jpg",
+   "w": 421,
+   "h": 1200,
+   "kind": "drink",
+   "artist": "Alessio Damato",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/w/index.php?curid=2357196"
+  },
+  {
+   "file": "./photos/limoncello/3.jpg",
+   "thumb": "./photos/limoncello/3-s.jpg",
+   "w": 540,
+   "h": 960,
+   "kind": "drink",
+   "artist": "Gushchin24",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/87004501@N08/30830110610"
+  },
+  {
+   "file": "./photos/limoncello/4.jpg",
+   "thumb": "./photos/limoncello/4-s.jpg",
+   "w": 865,
+   "h": 1024,
+   "kind": "serving",
+   "artist": "Shamballah",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/91832415@N00/918354494"
+  },
+  {
+   "file": "./photos/limoncello/5.jpg",
+   "thumb": "./photos/limoncello/5-s.jpg",
+   "w": 768,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "chadmiller",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/51035573981@N01/128115508"
+  }
+ ],
+ "cranberry": [
+  {
+   "file": "./photos/cranberry/1.jpg",
+   "thumb": "./photos/cranberry/1-s.jpg",
+   "w": 683,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "Rachel Tayse",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/11921146@N03/4178931644"
+  },
+  {
+   "file": "./photos/cranberry/2.jpg",
+   "thumb": "./photos/cranberry/2-s.jpg",
+   "w": 768,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "kirinqueen",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/82181006@N00/2169916180"
+  },
+  {
+   "file": "./photos/cranberry/3.jpg",
+   "thumb": "./photos/cranberry/3-s.jpg",
+   "w": 792,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "Dima.Zhalnin",
+   "license": "CC BY-NC-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "source": "https://www.flickr.com/photos/67643794@N03/6708963911"
+  },
+  {
+   "file": "./photos/cranberry/4.jpg",
+   "thumb": "./photos/cranberry/4-s.jpg",
+   "w": 1024,
+   "h": 683,
+   "kind": "ingredient",
+   "artist": "Half Chinese",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/42302744@N00/305095614"
+  },
+  {
+   "file": "./photos/cranberry/5.jpg",
+   "thumb": "./photos/cranberry/5-s.jpg",
+   "w": 768,
+   "h": 1024,
+   "kind": "serving",
+   "artist": "petitshoo",
+   "license": "CC BY-NC 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "source": "https://www.flickr.com/photos/29426084@N00/245239811"
+  }
+ ],
+ "cherry": [
+  {
+   "file": "./photos/cherry/1.jpg",
+   "thumb": "./photos/cherry/1-s.jpg",
+   "w": 924,
+   "h": 1056,
+   "kind": "drink",
+   "artist": "El Mono Español",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Christmas_Cherry_Bounce.jpg"
+  },
+  {
+   "file": "./photos/cherry/2.jpg",
+   "thumb": "./photos/cherry/2-s.jpg",
+   "w": 830,
+   "h": 811,
+   "kind": "drink",
+   "artist": "McKaby",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Wishniak-cherry-liquor-Binyamina.png"
+  },
+  {
+   "file": "./photos/cherry/3.jpg",
+   "thumb": "./photos/cherry/3-s.jpg",
+   "w": 815,
+   "h": 725,
+   "kind": "drink",
+   "artist": "McKaby",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Cherry-liquor-Israel-wineries.png"
+  },
+  {
+   "file": "./photos/cherry/4.jpg",
+   "thumb": "./photos/cherry/4-s.jpg",
+   "w": 834,
+   "h": 1200,
+   "kind": "drink",
+   "artist": "Jacek Halicki",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2017_Likier_wi%C5%9Bniowy_Krupnik.jpg"
+  },
+  {
+   "file": "./photos/cherry/5.jpg",
+   "thumb": "./photos/cherry/5-s.jpg",
+   "w": 1024,
+   "h": 683,
+   "kind": "ingredient",
+   "artist": "Magalie L'Abbé",
+   "license": "CC BY-NC 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "source": "https://www.flickr.com/photos/97551727@N00/187047861"
+  }
+ ],
+ "horseradish": [
+  {
+   "file": "./photos/horseradish/1.jpg",
+   "thumb": "./photos/horseradish/1-s.jpg",
+   "w": 704,
+   "h": 1128,
+   "kind": "drink",
+   "artist": "Олег Граченко",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:%D0%A5%D1%80%D1%96%D0%BD%D0%BE%D0%B2%D1%83%D1%85%D0%B0.jpg"
+  },
+  {
+   "file": "./photos/horseradish/2.jpg",
+   "thumb": "./photos/horseradish/2-s.jpg",
+   "w": 1000,
+   "h": 808,
+   "kind": "drink",
+   "artist": "Billy's Booze Blog",
+   "license": "CC BY-NC 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "source": "https://www.flickr.com/photos/50851389@N08/4760307818"
+  },
+  {
+   "file": "./photos/horseradish/3.jpg",
+   "thumb": "./photos/horseradish/3-s.jpg",
+   "w": 1200,
+   "h": 950,
+   "kind": "ingredient",
+   "artist": "Amanda Slater  from Coventry, West Midlands, UK",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Hren_(Horseradish)_(25955939202).jpg"
+  },
+  {
+   "file": "./photos/horseradish/4.jpg",
+   "thumb": "./photos/horseradish/4-s.jpg",
+   "w": 960,
+   "h": 582,
+   "kind": "serving",
+   "artist": "Samotny Wędrowiec",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Vodka_with_pickled_cucumber.jpg"
+  },
+  {
+   "file": "./photos/horseradish/5.jpg",
+   "thumb": "./photos/horseradish/5-s.jpg",
+   "w": 1200,
+   "h": 800,
+   "kind": "serving",
+   "artist": "jimmyweee",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:St._Petersburg_(8372410764).jpg"
+  }
+ ],
+ "pepper": [
+  {
+   "file": "./photos/pepper/1.jpg",
+   "thumb": "./photos/pepper/1-s.jpg",
+   "w": 766,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "WxMom",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/39456527@N00/1587742383"
+  },
+  {
+   "file": "./photos/pepper/2.jpg",
+   "thumb": "./photos/pepper/2-s.jpg",
+   "w": 768,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "borkur.net",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/61732101@N00/2471810640"
+  },
+  {
+   "file": "./photos/pepper/3.jpg",
+   "thumb": "./photos/pepper/3-s.jpg",
+   "w": 683,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "TheBracey",
+   "license": "CC BY-NC 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "source": "https://www.flickr.com/photos/69303413@N04/6301682917"
+  },
+  {
+   "file": "./photos/pepper/4.jpg",
+   "thumb": "./photos/pepper/4-s.jpg",
+   "w": 1024,
+   "h": 768,
+   "kind": "ingredient",
+   "artist": "Gerard's World",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/54343663@N00/4324162867"
+  },
+  {
+   "file": "./photos/pepper/5.jpg",
+   "thumb": "./photos/pepper/5-s.jpg",
+   "w": 1024,
+   "h": 683,
+   "kind": "ingredient",
+   "artist": "Alabama Extension",
+   "license": "CC0 1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.flickr.com/photos/184594136@N08/51330849013"
+  }
+ ],
+ "pine-nut": [
+  {
+   "file": "./photos/pine-nut/1.jpg",
+   "thumb": "./photos/pine-nut/1-s.jpg",
+   "w": 1200,
+   "h": 792,
+   "kind": "ingredient",
+   "artist": "Dcrjsr",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pinyon_cones_with_pine_nuts_-_Swall_Meadows,_Mono_County,_California.jpg"
+  },
+  {
+   "file": "./photos/pine-nut/2.jpg",
+   "thumb": "./photos/pine-nut/2-s.jpg",
+   "w": 1200,
+   "h": 900,
+   "kind": "ingredient",
+   "artist": "Eugene Zelenko",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Siberian_pine_nuts-2.jpg"
+  },
+  {
+   "file": "./photos/pine-nut/3.jpg",
+   "thumb": "./photos/pine-nut/3-s.jpg",
+   "w": 1200,
+   "h": 828,
+   "kind": "ingredient",
+   "artist": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ergaki,_Siberian_pine_cone_with_seeds_and_foliage,_Pinus_sibirica,_Sayan_Mountains,_Russia.jpg"
+  },
+  {
+   "file": "./photos/pine-nut/4.jpg",
+   "thumb": "./photos/pine-nut/4-s.jpg",
+   "w": 1200,
+   "h": 846,
+   "kind": "ingredient",
+   "artist": "ugraland",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pinus_sibirica_Urals1.jpg"
+  },
+  {
+   "file": "./photos/pine-nut/5.jpg",
+   "thumb": "./photos/pine-nut/5-s.jpg",
+   "w": 1200,
+   "h": 800,
+   "kind": "ingredient",
+   "artist": "국립국어원",
+   "license": "CC BY-SA 2.0 kr",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Jat_(pine_nut)_(Pinus_koraiensis).jpg"
+  }
+ ],
+ "ginger-lemon": [
+  {
+   "file": "./photos/ginger-lemon/1.jpg",
+   "thumb": "./photos/ginger-lemon/1-s.jpg",
+   "w": 1200,
+   "h": 800,
+   "kind": "drink",
+   "artist": "Veganbaking.net  from USA",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ginger_Liqueur_(4107580498).jpg"
+  },
+  {
+   "file": "./photos/ginger-lemon/2.jpg",
+   "thumb": "./photos/ginger-lemon/2-s.jpg",
+   "w": 500,
+   "h": 667,
+   "kind": "drink",
+   "artist": "Jennifer Hess  from NYC, United States",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Cantonliqueur.jpg"
+  },
+  {
+   "file": "./photos/ginger-lemon/3.jpg",
+   "thumb": "./photos/ginger-lemon/3-s.jpg",
+   "w": 1024,
+   "h": 696,
+   "kind": "ingredient",
+   "artist": "Food Thinkers",
+   "license": "CC BY-NC-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "source": "https://www.flickr.com/photos/43351991@N04/4101631482"
+  },
+  {
+   "file": "./photos/ginger-lemon/4.jpg",
+   "thumb": "./photos/ginger-lemon/4-s.jpg",
+   "w": 1024,
+   "h": 683,
+   "kind": "ingredient",
+   "artist": "Kjokkenutstyr.net",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/146966953@N02/37310945730"
+  },
+  {
+   "file": "./photos/ginger-lemon/5.jpg",
+   "thumb": "./photos/ginger-lemon/5-s.jpg",
+   "w": 500,
+   "h": 500,
+   "kind": "ingredient",
+   "artist": "marylkayoe",
+   "license": "CC BY-NC-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "source": "https://www.flickr.com/photos/81952775@N00/5376263571"
+  }
+ ],
+ "coffee-vanilla": [
+  {
+   "file": "./photos/coffee-vanilla/1.jpg",
+   "thumb": "./photos/coffee-vanilla/1-s.jpg",
+   "w": 500,
+   "h": 500,
+   "kind": "drink",
+   "artist": "WxMom",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/39456527@N00/15189761107"
+  },
+  {
+   "file": "./photos/coffee-vanilla/2.jpg",
+   "thumb": "./photos/coffee-vanilla/2-s.jpg",
+   "w": 500,
+   "h": 334,
+   "kind": "drink",
+   "artist": "yoodz",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/53046528@N00/6069411531"
+  },
+  {
+   "file": "./photos/coffee-vanilla/3.jpg",
+   "thumb": "./photos/coffee-vanilla/3-s.jpg",
+   "w": 1024,
+   "h": 683,
+   "kind": "serving",
+   "artist": "ccnull.de Bilddatenbank",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/115225894@N07/53504515060"
+  },
+  {
+   "file": "./photos/coffee-vanilla/4.jpg",
+   "thumb": "./photos/coffee-vanilla/4-s.jpg",
+   "w": 681,
+   "h": 1024,
+   "kind": "serving",
+   "artist": "StuartWebster",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/34883952@N02/4226666052"
+  },
+  {
+   "file": "./photos/coffee-vanilla/5.jpg",
+   "thumb": "./photos/coffee-vanilla/5-s.jpg",
+   "w": 1023,
+   "h": 685,
+   "kind": "ingredient",
+   "artist": "shankygup",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/58932043@N00/4297093939"
+  }
+ ],
+ "blackcurrant": [
+  {
+   "file": "./photos/blackcurrant/1.jpg",
+   "thumb": "./photos/blackcurrant/1-s.jpg",
+   "w": 1024,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "swanksalot",
+   "license": "CC BY-NC-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "source": "https://www.flickr.com/photos/44124372363@N01/15183886095"
+  },
+  {
+   "file": "./photos/blackcurrant/2.jpg",
+   "thumb": "./photos/blackcurrant/2-s.jpg",
+   "w": 768,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "Pascal Labranche",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/38066605@N07/3601718090"
+  },
+  {
+   "file": "./photos/blackcurrant/3.jpg",
+   "thumb": "./photos/blackcurrant/3-s.jpg",
+   "w": 1024,
+   "h": 683,
+   "kind": "ingredient",
+   "artist": "CharlesFred",
+   "license": "CC BY-NC-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "source": "https://www.flickr.com/photos/40279823@N00/14727033508"
+  },
+  {
+   "file": "./photos/blackcurrant/4.jpg",
+   "thumb": "./photos/blackcurrant/4-s.jpg",
+   "w": 768,
+   "h": 1024,
+   "kind": "serving",
+   "artist": "alexbrn",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/45086087@N00/4849349648"
+  },
+  {
+   "file": "./photos/blackcurrant/5.jpg",
+   "thumb": "./photos/blackcurrant/5-s.jpg",
+   "w": 1024,
+   "h": 768,
+   "kind": "ingredient",
+   "artist": "włodi",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/19716902@N00/252462353"
+  }
+ ],
+ "pineapple": [
+  {
+   "file": "./photos/pineapple/1.jpg",
+   "thumb": "./photos/pineapple/1-s.jpg",
+   "w": 1024,
+   "h": 683,
+   "kind": "drink",
+   "artist": "mccun934",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/51035597937@N01/5617868081"
+  },
+  {
+   "file": "./photos/pineapple/2.jpg",
+   "thumb": "./photos/pineapple/2-s.jpg",
+   "w": 500,
+   "h": 500,
+   "kind": "drink",
+   "artist": "Dallas_Foodie",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/23373974@N03/8145889260"
+  },
+  {
+   "file": "./photos/pineapple/3.jpg",
+   "thumb": "./photos/pineapple/3-s.jpg",
+   "w": 683,
+   "h": 1024,
+   "kind": "ingredient",
+   "artist": "foodiesathome.com",
+   "license": "CC BY-NC-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "source": "https://www.flickr.com/photos/26147512@N04/4413501371"
+  },
+  {
+   "file": "./photos/pineapple/4.jpg",
+   "thumb": "./photos/pineapple/4-s.jpg",
+   "w": 768,
+   "h": 1024,
+   "kind": "serving",
+   "artist": "Ruth and Dave",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/95142644@N00/2787256480"
+  },
+  {
+   "file": "./photos/pineapple/5.jpg",
+   "thumb": "./photos/pineapple/5-s.jpg",
+   "w": 683,
+   "h": 1024,
+   "kind": "ingredient",
+   "artist": "Isabelle @ Crumb",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/28384490@N00/4736811455"
+  }
+ ],
+ "apple-cinnamon": [
+  {
+   "file": "./photos/apple-cinnamon/1.jpg",
+   "thumb": "./photos/apple-cinnamon/1-s.jpg",
+   "w": 768,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "adambarhan",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/56423590@N05/10585541734"
+  },
+  {
+   "file": "./photos/apple-cinnamon/2.jpg",
+   "thumb": "./photos/apple-cinnamon/2-s.jpg",
+   "w": 768,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "Brave Heart",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/41987260@N00/31293334454"
+  },
+  {
+   "file": "./photos/apple-cinnamon/3.jpg",
+   "thumb": "./photos/apple-cinnamon/3-s.jpg",
+   "w": 683,
+   "h": 1024,
+   "kind": "ingredient",
+   "artist": "djwtwo",
+   "license": "CC BY-NC-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "source": "https://www.flickr.com/photos/40761412@N00/8625773833"
+  },
+  {
+   "file": "./photos/apple-cinnamon/4.jpg",
+   "thumb": "./photos/apple-cinnamon/4-s.jpg",
+   "w": 1023,
+   "h": 791,
+   "kind": "drink",
+   "artist": "Superfly Photos",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/92200171@N02/13632015493"
+  }
+ ],
+ "plum": [
+  {
+   "file": "./photos/plum/1.jpg",
+   "thumb": "./photos/plum/1-s.jpg",
+   "w": 680,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "Pewari",
+   "license": "CC BY-NC-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "source": "https://www.flickr.com/photos/34887679@N00/3880287763"
+  },
+  {
+   "file": "./photos/plum/2.jpg",
+   "thumb": "./photos/plum/2-s.jpg",
+   "w": 1024,
+   "h": 768,
+   "kind": "drink",
+   "artist": "skyseeker",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/40422902@N00/21640544"
+  },
+  {
+   "file": "./photos/plum/3.jpg",
+   "thumb": "./photos/plum/3-s.jpg",
+   "w": 500,
+   "h": 374,
+   "kind": "drink",
+   "artist": "Catherine Rankovic",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/14452042@N05/3324958076"
+  },
+  {
+   "file": "./photos/plum/4.jpg",
+   "thumb": "./photos/plum/4-s.jpg",
+   "w": 768,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "shop boy",
+   "license": "CC BY-NC 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "source": "https://www.flickr.com/photos/33024152@N00/52119312"
+  },
+  {
+   "file": "./photos/plum/5.jpg",
+   "thumb": "./photos/plum/5-s.jpg",
+   "w": 1024,
+   "h": 680,
+   "kind": "drink",
+   "artist": "*- mika -*",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/67724195@N00/556022954"
+  }
+ ],
+ "prune": [
+  {
+   "file": "./photos/prune/1.jpg",
+   "thumb": "./photos/prune/1-s.jpg",
+   "w": 1024,
+   "h": 779,
+   "kind": "drink",
+   "artist": "yummysmellsca",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/14125170@N02/9245354424"
+  },
+  {
+   "file": "./photos/prune/2.jpg",
+   "thumb": "./photos/prune/2-s.jpg",
+   "w": 1200,
+   "h": 900,
+   "kind": "ingredient",
+   "artist": "Emőke Dénes",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rosales_-_Dried_Prunus_domestica_d.jpg"
+  },
+  {
+   "file": "./photos/prune/3.jpg",
+   "thumb": "./photos/prune/3-s.jpg",
+   "w": 1024,
+   "h": 732,
+   "kind": "ingredient",
+   "artist": "djwtwo",
+   "license": "CC BY-NC-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "source": "https://www.flickr.com/photos/40761412@N00/8245393647"
+  },
+  {
+   "file": "./photos/prune/4.jpg",
+   "thumb": "./photos/prune/4-s.jpg",
+   "w": 980,
+   "h": 1200,
+   "kind": "ingredient",
+   "artist": "CallMeBarcode",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Persian_Dried_Fruit_Compote.jpg"
+  }
+ ],
+ "strawberry-basil": [
+  {
+   "file": "./photos/strawberry-basil/1.jpg",
+   "thumb": "./photos/strawberry-basil/1-s.jpg",
+   "w": 894,
+   "h": 1023,
+   "kind": "drink",
+   "artist": "BloOwITt",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/30036325@N00/177341343"
+  },
+  {
+   "file": "./photos/strawberry-basil/2.jpg",
+   "thumb": "./photos/strawberry-basil/2-s.jpg",
+   "w": 768,
+   "h": 1024,
+   "kind": "ingredient",
+   "artist": "Brett L.",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/51035767928@N01/148216317"
+  },
+  {
+   "file": "./photos/strawberry-basil/3.jpg",
+   "thumb": "./photos/strawberry-basil/3-s.jpg",
+   "w": 1024,
+   "h": 763,
+   "kind": "ingredient",
+   "artist": "jamieanne",
+   "license": "CC BY-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+   "source": "https://www.flickr.com/photos/68691112@N00/8146199780"
+  },
+  {
+   "file": "./photos/strawberry-basil/4.jpg",
+   "thumb": "./photos/strawberry-basil/4-s.jpg",
+   "w": 500,
+   "h": 374,
+   "kind": "serving",
+   "artist": "TalkingTourism",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/47390216@N06/5548020696"
+  },
+  {
+   "file": "./photos/strawberry-basil/5.jpg",
+   "thumb": "./photos/strawberry-basil/5-s.jpg",
+   "w": 1024,
+   "h": 683,
+   "kind": "serving",
+   "artist": "Malmaison Hotels & Brasseries",
+   "license": "CC BY-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+   "source": "https://www.flickr.com/photos/63928727@N06/52289398648"
+  }
+ ],
+ "mint-lime": [
+  {
+   "file": "./photos/mint-lime/1.jpg",
+   "thumb": "./photos/mint-lime/1-s.jpg",
+   "w": 683,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "City Foodsters",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/89060048@N03/10529284124"
+  },
+  {
+   "file": "./photos/mint-lime/2.jpg",
+   "thumb": "./photos/mint-lime/2-s.jpg",
+   "w": 683,
+   "h": 1024,
+   "kind": "ingredient",
+   "artist": "Malmaison Hotels & Brasseries",
+   "license": "CC BY-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+   "source": "https://www.flickr.com/photos/63928727@N06/52289394301"
+  },
+  {
+   "file": "./photos/mint-lime/3.jpg",
+   "thumb": "./photos/mint-lime/3-s.jpg",
+   "w": 681,
+   "h": 1024,
+   "kind": "serving",
+   "artist": "TheCulinaryGeek",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/72949902@N00/5084101811"
+  },
+  {
+   "file": "./photos/mint-lime/4.jpg",
+   "thumb": "./photos/mint-lime/4-s.jpg",
+   "w": 1024,
+   "h": 628,
+   "kind": "serving",
+   "artist": "New Perspective / Nueva Perspectiva",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/29531370@N00/1000272128"
+  },
+  {
+   "file": "./photos/mint-lime/5.jpg",
+   "thumb": "./photos/mint-lime/5-s.jpg",
+   "w": 768,
+   "h": 1024,
+   "kind": "serving",
+   "artist": "Michael_Lehet",
+   "license": "CC BY-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+   "source": "https://www.flickr.com/photos/38465931@N00/634286271"
+  }
+ ],
+ "coconut": [
+  {
+   "file": "./photos/coconut/1.jpg",
+   "thumb": "./photos/coconut/1-s.jpg",
+   "w": 680,
+   "h": 1024,
+   "kind": "serving",
+   "artist": "DeaPeaJay",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/30815420@N00/2706649797"
+  },
+  {
+   "file": "./photos/coconut/2.jpg",
+   "thumb": "./photos/coconut/2-s.jpg",
+   "w": 681,
+   "h": 1024,
+   "kind": "serving",
+   "artist": "TheCulinaryGeek",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/72949902@N00/5076908250"
+  },
+  {
+   "file": "./photos/coconut/3.jpg",
+   "thumb": "./photos/coconut/3-s.jpg",
+   "w": 555,
+   "h": 1038,
+   "kind": "serving",
+   "artist": "User  Barmix  on  de.wikipedia",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Pi%C3%B1a_Colada.jpg"
+  },
+  {
+   "file": "./photos/coconut/4.jpg",
+   "thumb": "./photos/coconut/4-s.jpg",
+   "w": 682,
+   "h": 1024,
+   "kind": "serving",
+   "artist": "Randy Son Of Robert",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/46042146@N00/635477891"
+  },
+  {
+   "file": "./photos/coconut/5.jpg",
+   "thumb": "./photos/coconut/5-s.jpg",
+   "w": 960,
+   "h": 720,
+   "kind": "ingredient",
+   "artist": "F_A",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Cupavci_coconut_cake_pops,_January_2010.jpg"
+  }
+ ],
+ "oak": [
+  {
+   "file": "./photos/oak/1.jpg",
+   "thumb": "./photos/oak/1-s.jpg",
+   "w": 1024,
+   "h": 768,
+   "kind": "drink",
+   "artist": "WilWheaton",
+   "license": "CC BY-NC-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "source": "https://www.flickr.com/photos/44836615@N00/8341208512"
+  },
+  {
+   "file": "./photos/oak/2.jpg",
+   "thumb": "./photos/oak/2-s.jpg",
+   "w": 1000,
+   "h": 666,
+   "kind": "ingredient",
+   "artist": "Jocey K",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/48627921@N05/9888518873"
+  },
+  {
+   "file": "./photos/oak/3.jpg",
+   "thumb": "./photos/oak/3-s.jpg",
+   "w": 1000,
+   "h": 666,
+   "kind": "ingredient",
+   "artist": "Jocey K",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/48627921@N05/9888404306"
+  },
+  {
+   "file": "./photos/oak/4.jpg",
+   "thumb": "./photos/oak/4-s.jpg",
+   "w": 678,
+   "h": 1024,
+   "kind": "serving",
+   "artist": "Chris (a.k.a. MoiVous)",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/46878136@N02/11513199315"
+  },
+  {
+   "file": "./photos/oak/5.jpg",
+   "thumb": "./photos/oak/5-s.jpg",
+   "w": 1024,
+   "h": 576,
+   "kind": "serving",
+   "artist": "pilonjea",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/57796686@N00/8449824755"
+  }
+ ],
+ "juniper": [
+  {
+   "file": "./photos/juniper/1.jpg",
+   "thumb": "./photos/juniper/1-s.jpg",
+   "w": 1024,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "Luzf4",
+   "license": "CC BY-NC 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "source": "https://www.flickr.com/photos/41021071@N04/15899951926"
+  },
+  {
+   "file": "./photos/juniper/2.jpg",
+   "thumb": "./photos/juniper/2-s.jpg",
+   "w": 1024,
+   "h": 683,
+   "kind": "ingredient",
+   "artist": "poppet with a camera",
+   "license": "CC BY-NC 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "source": "https://www.flickr.com/photos/30070299@N06/5680966545"
+  },
+  {
+   "file": "./photos/juniper/3.jpg",
+   "thumb": "./photos/juniper/3-s.jpg",
+   "w": 1024,
+   "h": 683,
+   "kind": "ingredient",
+   "artist": "BLM Oregon & Washington",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/50169152@N06/11519861655"
+  },
+  {
+   "file": "./photos/juniper/4.jpg",
+   "thumb": "./photos/juniper/4-s.jpg",
+   "w": 768,
+   "h": 1024,
+   "kind": "serving",
+   "artist": "ultrakml",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/34948727@N00/8207239477"
+  },
+  {
+   "file": "./photos/juniper/5.jpg",
+   "thumb": "./photos/juniper/5-s.jpg",
+   "w": 1024,
+   "h": 691,
+   "kind": "drink",
+   "artist": "harper.carl",
+   "license": "CC BY-NC 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "source": "https://www.flickr.com/photos/171174909@N03/50192431928"
+  }
+ ],
+ "herbal": [
+  {
+   "file": "./photos/herbal/1.jpg",
+   "thumb": "./photos/herbal/1-s.jpg",
+   "w": 1029,
+   "h": 1200,
+   "kind": "drink",
+   "artist": "Webscribe",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:J%C3%A4germeister_with_shot_glasses.jpg"
+  },
+  {
+   "file": "./photos/herbal/2.jpg",
+   "thumb": "./photos/herbal/2-s.jpg",
+   "w": 960,
+   "h": 1110,
+   "kind": "drink",
+   "artist": "Tomasz Sienicki     [user:  tsca , mail: tomasz.sienicki at gmail.com]",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:3_%C3%97_J%C3%A4germeister_(ubt).JPG"
+  },
+  {
+   "file": "./photos/herbal/3.jpg",
+   "thumb": "./photos/herbal/3-s.jpg",
+   "w": 1024,
+   "h": 901,
+   "kind": "drink",
+   "artist": "MCAD Library",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/69184488@N06/8367743735"
+  },
+  {
+   "file": "./photos/herbal/4.jpg",
+   "thumb": "./photos/herbal/4-s.jpg",
+   "w": 1200,
+   "h": 800,
+   "kind": "ingredient",
+   "artist": "Herusutimbul",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Resep_Wedang_Uwuh.jpg"
+  },
+  {
+   "file": "./photos/herbal/5.jpg",
+   "thumb": "./photos/herbal/5-s.jpg",
+   "w": 900,
+   "h": 1200,
+   "kind": "drink",
+   "artist": "Lordakryl",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Becherovka_Unfiltered.jpg"
+  }
+ ],
+ "pear-cardamom": [
+  {
+   "file": "./photos/pear-cardamom/1.jpg",
+   "thumb": "./photos/pear-cardamom/1-s.jpg",
+   "w": 500,
+   "h": 500,
+   "kind": "drink",
+   "artist": "heymrleej",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pear_brandy_(Birnenbrand,_Poire_Williams)_with_a_pear_in_the_bottle_(17416072196).jpg"
+  },
+  {
+   "file": "./photos/pear-cardamom/2.jpg",
+   "thumb": "./photos/pear-cardamom/2-s.jpg",
+   "w": 768,
+   "h": 1024,
+   "kind": "ingredient",
+   "artist": "karlsbad",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/13875847@N00/52713588023"
+  },
+  {
+   "file": "./photos/pear-cardamom/3.jpg",
+   "thumb": "./photos/pear-cardamom/3-s.jpg",
+   "w": 1024,
+   "h": 683,
+   "kind": "ingredient",
+   "artist": "Veganbaking.net",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/31104779@N02/4157454523"
+  },
+  {
+   "file": "./photos/pear-cardamom/4.jpg",
+   "thumb": "./photos/pear-cardamom/4-s.jpg",
+   "w": 500,
+   "h": 500,
+   "kind": "ingredient",
+   "artist": "dollen",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/39804614253@N01/9668968142"
+  },
+  {
+   "file": "./photos/pear-cardamom/5.jpg",
+   "thumb": "./photos/pear-cardamom/5-s.jpg",
+   "w": 1024,
+   "h": 1024,
+   "kind": "ingredient",
+   "artist": "phrenologist",
+   "license": "CC BY-NC 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "source": "https://www.flickr.com/photos/51035766041@N01/9911543914"
+  }
+ ],
+ "apricot": [
+  {
+   "file": "./photos/apricot/1.jpg",
+   "thumb": "./photos/apricot/1-s.jpg",
+   "w": 500,
+   "h": 500,
+   "kind": "drink",
+   "artist": "momopeche",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/95116913@N00/6556457755"
+  },
+  {
+   "file": "./photos/apricot/2.jpg",
+   "thumb": "./photos/apricot/2-s.jpg",
+   "w": 678,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "adngillman",
+   "license": "CC BY-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+   "source": "https://www.flickr.com/photos/65728954@N04/9597261020"
+  },
+  {
+   "file": "./photos/apricot/3.jpg",
+   "thumb": "./photos/apricot/3-s.jpg",
+   "w": 500,
+   "h": 500,
+   "kind": "drink",
+   "artist": "atomoil",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/98306496@N00/6054412324"
+  },
+  {
+   "file": "./photos/apricot/4.jpg",
+   "thumb": "./photos/apricot/4-s.jpg",
+   "w": 1024,
+   "h": 678,
+   "kind": "ingredient",
+   "artist": "naturalflow",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/70693287@N00/5972116134"
+  },
+  {
+   "file": "./photos/apricot/5.jpg",
+   "thumb": "./photos/apricot/5-s.jpg",
+   "w": 1023,
+   "h": 617,
+   "kind": "ingredient",
+   "artist": "JimmyMac210 - just returned home from hospital",
+   "license": "CC BY-NC 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "source": "https://www.flickr.com/photos/75468125@N00/14431221742"
+  }
+ ],
+ "raspberry": [
+  {
+   "file": "./photos/raspberry/1.jpg",
+   "thumb": "./photos/raspberry/1-s.jpg",
+   "w": 1024,
+   "h": 768,
+   "kind": "drink",
+   "artist": "harry525",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/37996583849@N01/3440296230"
+  },
+  {
+   "file": "./photos/raspberry/2.jpg",
+   "thumb": "./photos/raspberry/2-s.jpg",
+   "w": 372,
+   "h": 1200,
+   "kind": "drink",
+   "artist": "Carolinecaro",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:CREME_FRAMBOISE_PHILIBERT.jpg"
+  },
+  {
+   "file": "./photos/raspberry/3.jpg",
+   "thumb": "./photos/raspberry/3-s.jpg",
+   "w": 1024,
+   "h": 768,
+   "kind": "drink",
+   "artist": "mcav0y",
+   "license": "CC BY-NC 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "source": "https://www.flickr.com/photos/33975598@N00/4895214942"
+  },
+  {
+   "file": "./photos/raspberry/4.jpg",
+   "thumb": "./photos/raspberry/4-s.jpg",
+   "w": 1200,
+   "h": 901,
+   "kind": "ingredient",
+   "artist": "Petar Milošević",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Raspberries_and_blackberries_from_Srem,_Serbia_v2.jpg"
+  },
+  {
+   "file": "./photos/raspberry/5.jpg",
+   "thumb": "./photos/raspberry/5-s.jpg",
+   "w": 501,
+   "h": 1200,
+   "kind": "drink",
+   "artist": "Brown-Forman Corporation",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chambord_verfeinert_auch_Speisen_-_hier_mit_Bourbon_Vanille_Eiscreme.jpg"
+  }
+ ],
+ "blueberry-earl-grey": [
+  {
+   "file": "./photos/blueberry-earl-grey/1.jpg",
+   "thumb": "./photos/blueberry-earl-grey/1-s.jpg",
+   "w": 768,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "Willrad",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/74326572@N00/3810599140"
+  },
+  {
+   "file": "./photos/blueberry-earl-grey/2.jpg",
+   "thumb": "./photos/blueberry-earl-grey/2-s.jpg",
+   "w": 1024,
+   "h": 768,
+   "kind": "drink",
+   "artist": "Willrad",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/74326572@N00/3777790349"
+  },
+  {
+   "file": "./photos/blueberry-earl-grey/3.jpg",
+   "thumb": "./photos/blueberry-earl-grey/3-s.jpg",
+   "w": 768,
+   "h": 1024,
+   "kind": "ingredient",
+   "artist": "tuck-photo",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/95686906@N00/3499099856"
+  },
+  {
+   "file": "./photos/blueberry-earl-grey/4.jpg",
+   "thumb": "./photos/blueberry-earl-grey/4-s.jpg",
+   "w": 500,
+   "h": 375,
+   "kind": "ingredient",
+   "artist": "cagrimmett",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/7723128@N04/451409717"
+  },
+  {
+   "file": "./photos/blueberry-earl-grey/5.jpg",
+   "thumb": "./photos/blueberry-earl-grey/5-s.jpg",
+   "w": 1024,
+   "h": 768,
+   "kind": "ingredient",
+   "artist": "Ambernectar 13",
+   "license": "CC BY-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+   "source": "https://www.flickr.com/photos/16036153@N04/5274556396"
+  }
+ ],
+ "pomegranate": [
+  {
+   "file": "./photos/pomegranate/1.jpg",
+   "thumb": "./photos/pomegranate/1-s.jpg",
+   "w": 1024,
+   "h": 681,
+   "kind": "drink",
+   "artist": "daviddoctorrose",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/49212595@N00/5317109458"
+  },
+  {
+   "file": "./photos/pomegranate/2.jpg",
+   "thumb": "./photos/pomegranate/2-s.jpg",
+   "w": 500,
+   "h": 500,
+   "kind": "drink",
+   "artist": "fifikins",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/25925793@N00/11541047733"
+  },
+  {
+   "file": "./photos/pomegranate/3.jpg",
+   "thumb": "./photos/pomegranate/3-s.jpg",
+   "w": 1024,
+   "h": 686,
+   "kind": "ingredient",
+   "artist": "Swamibu",
+   "license": "CC BY-NC 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "source": "https://www.flickr.com/photos/25182307@N00/2890513230"
+  },
+  {
+   "file": "./photos/pomegranate/4.jpg",
+   "thumb": "./photos/pomegranate/4-s.jpg",
+   "w": 1023,
+   "h": 731,
+   "kind": "ingredient",
+   "artist": "ramnath bhat",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/31341155@N07/8936905945"
+  },
+  {
+   "file": "./photos/pomegranate/5.jpg",
+   "thumb": "./photos/pomegranate/5-s.jpg",
+   "w": 683,
+   "h": 1024,
+   "kind": "serving",
+   "artist": "Rachel Ford James",
+   "license": "CC BY-NC-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "source": "https://www.flickr.com/photos/17534006@N00/15158305641"
+  }
+ ],
+ "quince": [
+  {
+   "file": "./photos/quince/1.jpg",
+   "thumb": "./photos/quince/1-s.jpg",
+   "w": 768,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "douaireg",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/17960625@N08/7382010592"
+  },
+  {
+   "file": "./photos/quince/2.jpg",
+   "thumb": "./photos/quince/2-s.jpg",
+   "w": 594,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "distopiandreamgirl",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/22778235@N00/22531220318"
+  },
+  {
+   "file": "./photos/quince/3.jpg",
+   "thumb": "./photos/quince/3-s.jpg",
+   "w": 1024,
+   "h": 768,
+   "kind": "ingredient",
+   "artist": "beautifulcataya",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/70668033@N00/5079240055"
+  },
+  {
+   "file": "./photos/quince/4.jpg",
+   "thumb": "./photos/quince/4-s.jpg",
+   "w": 1024,
+   "h": 681,
+   "kind": "ingredient",
+   "artist": "desertdutchman",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/10271343@N00/2547459929"
+  },
+  {
+   "file": "./photos/quince/5.jpg",
+   "thumb": "./photos/quince/5-s.jpg",
+   "w": 1024,
+   "h": 777,
+   "kind": "ingredient",
+   "artist": "debcll",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/24002050@N07/4323816183"
+  }
+ ],
+ "cacao": [
+  {
+   "file": "./photos/cacao/1.jpg",
+   "thumb": "./photos/cacao/1-s.jpg",
+   "w": 797,
+   "h": 1200,
+   "kind": "drink",
+   "artist": "opdrachtgever: fa. Hulstkamp",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Doorzichtig_glazen_fles_Hulstkamp_cr%C3%A8me_de_cacao,_groen_en_veelkleurig,_objectnr_73994.JPG"
+  },
+  {
+   "file": "./photos/cacao/2.jpg",
+   "thumb": "./photos/cacao/2-s.jpg",
+   "w": 500,
+   "h": 1146,
+   "kind": "drink",
+   "artist": "Dominic Lockyer",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Edmond_Briottet_Creme_de_Cacao_Brun_Liqueur_(14680228318).jpg"
+  },
+  {
+   "file": "./photos/cacao/3.jpg",
+   "thumb": "./photos/cacao/3-s.jpg",
+   "w": 640,
+   "h": 480,
+   "kind": "serving",
+   "artist": "Jason Lam",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Brandy_alexander.jpg"
+  },
+  {
+   "file": "./photos/cacao/4.jpg",
+   "thumb": "./photos/cacao/4-s.jpg",
+   "w": 500,
+   "h": 251,
+   "kind": "ingredient",
+   "artist": "sweetbeetandgreenbean",
+   "license": "CC BY-NC 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "source": "https://www.flickr.com/photos/29285241@N03/9650000374"
+  },
+  {
+   "file": "./photos/cacao/5.jpg",
+   "thumb": "./photos/cacao/5-s.jpg",
+   "w": 1200,
+   "h": 798,
+   "kind": "ingredient",
+   "artist": "Aude",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Cocoa_beans_in_cocoa_pod_at_El_Trapiche,_Costa_Rica.jpg"
+  }
+ ],
+ "grapefruit-rosemary": [
+  {
+   "file": "./photos/grapefruit-rosemary/1.jpg",
+   "thumb": "./photos/grapefruit-rosemary/1-s.jpg",
+   "w": 682,
+   "h": 1023,
+   "kind": "drink",
+   "artist": "annieseats",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/27129991@N03/25646448200"
+  },
+  {
+   "file": "./photos/grapefruit-rosemary/2.jpg",
+   "thumb": "./photos/grapefruit-rosemary/2-s.jpg",
+   "w": 500,
+   "h": 500,
+   "kind": "ingredient",
+   "artist": "Farther Along",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/77315663@N00/15713352318"
+  },
+  {
+   "file": "./photos/grapefruit-rosemary/3.jpg",
+   "thumb": "./photos/grapefruit-rosemary/3-s.jpg",
+   "w": 1024,
+   "h": 685,
+   "kind": "ingredient",
+   "artist": "Muffet",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/53133240@N00/147056989"
+  },
+  {
+   "file": "./photos/grapefruit-rosemary/4.jpg",
+   "thumb": "./photos/grapefruit-rosemary/4-s.jpg",
+   "w": 1024,
+   "h": 683,
+   "kind": "drink",
+   "artist": "FoodCraftLab",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/134946786@N05/20036967582"
+  },
+  {
+   "file": "./photos/grapefruit-rosemary/5.jpg",
+   "thumb": "./photos/grapefruit-rosemary/5-s.jpg",
+   "w": 683,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "annieseats",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/27129991@N03/25851896911"
+  }
+ ],
+ "cucumber-dill": [
+  {
+   "file": "./photos/cucumber-dill/1.jpg",
+   "thumb": "./photos/cucumber-dill/1-s.jpg",
+   "w": 1000,
+   "h": 667,
+   "kind": "serving",
+   "artist": "Didriks",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/49889671@N03/8725966707"
+  },
+  {
+   "file": "./photos/cucumber-dill/2.jpg",
+   "thumb": "./photos/cucumber-dill/2-s.jpg",
+   "w": 768,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "sarahmworthy",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/46127503@N02/5471595001"
+  },
+  {
+   "file": "./photos/cucumber-dill/3.jpg",
+   "thumb": "./photos/cucumber-dill/3-s.jpg",
+   "w": 1024,
+   "h": 683,
+   "kind": "drink",
+   "artist": "shutterbean",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/40991250@N00/5895697718"
+  },
+  {
+   "file": "./photos/cucumber-dill/4.jpg",
+   "thumb": "./photos/cucumber-dill/4-s.jpg",
+   "w": 765,
+   "h": 1024,
+   "kind": "serving",
+   "artist": "reallyboring",
+   "license": "CC BY-NC-ND 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+   "source": "https://www.flickr.com/photos/26582481@N08/7553184158"
+  },
+  {
+   "file": "./photos/cucumber-dill/5.jpg",
+   "thumb": "./photos/cucumber-dill/5-s.jpg",
+   "w": 500,
+   "h": 373,
+   "kind": "drink",
+   "artist": "Wayan Vota",
+   "license": "CC BY-NC-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+   "source": "https://www.flickr.com/photos/42925588@N00/10411606984"
+  }
+ ],
+ "mango-chili": [
+  {
+   "file": "./photos/mango-chili/1.jpg",
+   "thumb": "./photos/mango-chili/1-s.jpg",
+   "w": 683,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "Thomas Hawk",
+   "license": "CC BY-NC 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc/2.0/",
+   "source": "https://www.flickr.com/photos/51035555243@N01/40072756803"
+  },
+  {
+   "file": "./photos/mango-chili/2.jpg",
+   "thumb": "./photos/mango-chili/2-s.jpg",
+   "w": 1024,
+   "h": 1024,
+   "kind": "drink",
+   "artist": "anokarina",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/30760976@N04/16243318746"
+  },
+  {
+   "file": "./photos/mango-chili/3.jpg",
+   "thumb": "./photos/mango-chili/3-s.jpg",
+   "w": 1024,
+   "h": 683,
+   "kind": "ingredient",
+   "artist": "Veganbaking.net",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "source": "https://www.flickr.com/photos/31104779@N02/6315279866"
+  },
+  {
+   "file": "./photos/mango-chili/4.jpg",
+   "thumb": "./photos/mango-chili/4-s.jpg",
+   "w": 1200,
+   "h": 800,
+   "kind": "ingredient",
+   "artist": "Ivar Leidus",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg"
+  },
+  {
+   "file": "./photos/mango-chili/5.jpg",
+   "thumb": "./photos/mango-chili/5-s.jpg",
+   "w": 1024,
+   "h": 1024,
+   "kind": "ingredient",
+   "artist": "ramnath bhat",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "source": "https://www.flickr.com/photos/31341155@N07/9401138673"
+  }
+ ]
+}
