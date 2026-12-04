@@ -1,0 +1,91 @@
+// Exercise the exact Pages build at its project subpath across two deployments.
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {createServer} from "node:http";
+import {cp, mkdir, mkdtemp, readFile, rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {extname, join} from "node:path";
+import {chromium} from "playwright";
+
+const temp = await mkdtemp(join(tmpdir(), "recipes-pwa-"));
+let release = "aaaaaaaaaaaa";
+let corrupt = false;
+const types = {".js":"text/javascript", ".mjs":"text/javascript", ".html":"text/html",
+  ".css":"text/css", ".webmanifest":"application/manifest+json", ".json":"application/json", ".png":"image/png", ".jpg":"image/jpeg"};
+const server = createServer(async (req, res) => {
+  const path = new URL(req.url, "http://localhost").pathname;
+  if (!path.startsWith("/recipes/")) return res.writeHead(404).end();
+  const name = path.slice(9) || "index.html";
+  try {
+    const body = await readFile(join(temp, release, "site", name));
+    res.writeHead(200, {"Content-Type": types[extname(name)], "Cache-Control":"no-store"});
+    res.end(corrupt && name === "recipes.json" ? "[]" : body);
+  } catch { res.writeHead(404).end(); }
+});
+let browser;
+try {
+  for (const sha of [release, "bbbbbbbbbbbb"]) {
+    const root = join(temp, sha);
+    await cp("site", join(root, "site"), {recursive:true});
+    await mkdir(join(root, "scripts"));
+    for (const file of ["version_assets.py","sw.template.js"]) {
+      await cp(join("scripts", file), join(root, "scripts", file));
+    }
+    execFileSync(process.env.PYTHON || "python", [join(root, "scripts/version_assets.py")],
+      {env:{...process.env, GITHUB_SHA:sha}});
+  }
+  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+  const base = "http://127.0.0.1:" + server.address().port + "/recipes/";
+  browser = await chromium.launch();
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  const url = base + "?recipe=horseradish&lang=en";
+  await page.goto(url);
+  await page.waitForFunction(() => navigator.serviceWorker.controller);
+  await page.locator("#vegan-toggle").waitFor();
+  const cdp = await context.newCDPSession(page);
+  assert.deepEqual((await cdp.send("Page.getInstallabilityErrors")).installabilityErrors, []);
+  await page.evaluate(() => caches.open("other-app"));
+  await context.setOffline(true);
+  await page.reload();
+  await page.locator("#vegan-toggle").check();
+  assert.equal(await page.locator("#vegan-toggle").isChecked(), true);
+  await context.setOffline(false);
+  release = "bbbbbbbbbbbb";
+  corrupt = true;
+  const update = () => page.evaluate(async () => {
+    const reg = await navigator.serviceWorker.ready;
+    const result = new Promise(resolve => reg.addEventListener("updatefound", () => {
+      const worker = reg.installing;
+      worker.addEventListener("statechange", () => {
+        if (["installed","redundant"].includes(worker.state)) resolve(worker.state);
+      });
+    }, {once:true}));
+    await reg.update();
+    return result;
+  });
+  assert.equal(await update(), "redundant");
+  corrupt = false;
+  assert.equal(await update(), "installed");
+  assert.equal(await page.locator("#vegan-toggle").isChecked(), true);
+  const other = await context.newPage();
+  await other.goto(url);
+  assert.match(await other.locator('script[src*="app.js"]').getAttribute("src"), /aaaaaaaaaaaa/);
+  await page.close();
+  assert.ok(await other.evaluate(async () => (await navigator.serviceWorker.ready).waiting));
+  await other.close();
+  // Observe activation through the origin's cache storage from outside worker scope.
+  const probe = await context.newPage();
+  await probe.goto(base + "../probe");
+  await probe.waitForFunction(async () => !(await caches.keys()).some(k => k.endsWith(":aaaaaaaaaaaa")));
+  assert.ok(await probe.evaluate(() => caches.has("other-app")));
+  await context.setOffline(true);
+  await probe.goto(url);
+  await probe.locator("#vegan-toggle").waitFor();
+  assert.match(await probe.locator('script[src*="app.js"]').getAttribute("src"), /bbbbbbbbbbbb/);
+  console.log("Installability, offline deep links, failed and successful multi-tab updates passed.");
+} finally {
+  await browser?.close();
+  server.close();
+  await rm(temp, {recursive:true,force:true});
+}

@@ -48,6 +48,7 @@ jobs:
           python3 -m http.server 8000 --directory site &
           for i in {1..20}; do curl -fs http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
           node scripts/test_ui.mjs
+          node scripts/test_pwa.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
