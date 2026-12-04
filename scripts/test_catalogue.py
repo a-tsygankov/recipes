@@ -11,9 +11,9 @@ COLD = [r for r in RECIPES if r.get("type") == "cold"]
 
 class CatalogueTests(unittest.TestCase):
     def test_all_recipes(self):
-        self.assertEqual(len(RECIPES), 31)
-        self.assertEqual([r["id"] for r in RECIPES], list(range(1, 32)))
-        self.assertEqual(len({r["slug"] for r in RECIPES}), 31)
+        self.assertEqual(len(RECIPES), 32)
+        self.assertEqual([r["id"] for r in RECIPES], list(range(1, 33)))
+        self.assertEqual(len({r["slug"] for r in RECIPES}), 32)
 
     def test_languages_and_fields(self):
         for r in INFUSIONS:
@@ -29,9 +29,19 @@ class CatalogueTests(unittest.TestCase):
                 self.assertEqual(len(r["hours"]), 2)
                 self.assertGreater(r["hours"][0], 0)
                 self.assertGreaterEqual(r["hours"][1], r["hours"][0])
+                if "frozen" in r:
+                    self.assertIs(r["frozen"], True)
+
+    def test_frozen_berry_note(self):
+        frozen = {r["slug"] for r in RECIPES if r.get("frozen")}
+        self.assertEqual(frozen, {"cranberry", "cherry", "blackcurrant", "strawberry-basil", "raspberry",
+                                  "blueberry-earl-grey", "blueberry"})
+        app = (SITE / "app.js").read_text(encoding="utf-8")
+        self.assertEqual(app.count('frozenStep:"'), 2)
+        self.assertIn('r.frozen?', app)
 
     def test_temperature_groups(self):
-        expected = {45: 3, 50: 9, 55: 15, 57: 2, 60: 1}
+        expected = {45: 3, 50: 10, 55: 15, 57: 2, 60: 1}
         actual = {t: sum(r["temp"] == t for r in INFUSIONS) for t in expected}
         self.assertEqual(actual, expected)
 

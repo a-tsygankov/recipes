@@ -22,8 +22,8 @@ test("scale ranges, fractions, alternatives and keep ABV",()=>{
   assert.equal(scaleIngredient("pinch of salt",1750),"pinch of salt");
   assert.equal(scaleIngredient("zest of 1 lemon",1000),"zest of 2 lemon");
 });
-test("all 30 recipes scale in both languages at min, presets and max",()=>{
-  assert.equal(recipes.length,30);
+test("all 31 infusion recipes scale in both languages at min, presets and max",()=>{
+  assert.equal(recipes.length,31);
   for(const r of recipes)for(const l of ["ru","en"])for(const ml of VOLUMES){
     const values=r.ingredients[l].map(s=>scaleIngredient(s,ml,l));
     assert.ok(values[0].startsWith(String(ml)+" "));

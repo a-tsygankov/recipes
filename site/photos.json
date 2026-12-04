@@ -1686,5 +1686,62 @@
    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
    "source": "https://www.flickr.com/photos/31341155@N07/9401138673"
   }
+ ],
+ "blueberry": [
+  {
+   "file": "./photos/blueberry/1.jpg",
+   "thumb": "./photos/blueberry/1-s.jpg",
+   "w": 1200,
+   "h": 900,
+   "kind": "drink",
+   "artist": "JIP",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Blueberry_shots_in_Tampere.jpg"
+  },
+  {
+   "file": "./photos/blueberry/2.jpg",
+   "thumb": "./photos/blueberry/2-s.jpg",
+   "w": 470,
+   "h": 1200,
+   "kind": "drink",
+   "artist": "Reykjavik Distillery",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Blueberry_liqueur.jpg"
+  },
+  {
+   "file": "./photos/blueberry/3.jpg",
+   "thumb": "./photos/blueberry/3-s.jpg",
+   "w": 1200,
+   "h": 900,
+   "kind": "ingredient",
+   "artist": "B.navez",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Vaccinium_myrtillus_RecolteAuPeigne.JPG"
+  },
+  {
+   "file": "./photos/blueberry/4.jpg",
+   "thumb": "./photos/blueberry/4-s.jpg",
+   "w": 1200,
+   "h": 800,
+   "kind": "ingredient",
+   "artist": "Brigitte Tohm",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Bowl_of_Blueberries_(Unsplash).jpg"
+  },
+  {
+   "file": "./photos/blueberry/5.jpg",
+   "thumb": "./photos/blueberry/5-s.jpg",
+   "w": 960,
+   "h": 720,
+   "kind": "serving",
+   "artist": "Krista",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Blueberry_Martini.jpg"
+  }
  ]
 }

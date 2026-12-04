@@ -28,5 +28,6 @@
  "cacao": [["drink", "Crème de cacao bottle"], ["drink", "crème de cacao"], ["drink", "chocolate liqueur"], ["ingredient", "cacao nibs"], ["serving", "brandy alexander"], ["serving", "grasshopper cocktail"]],
  "grapefruit-rosemary": [["drink", "grapefruit rosemary cocktail"], ["drink", "grapefruit liqueur"], ["ingredient", "pink grapefruit"], ["ingredient", "rosemary grapefruit"]],
  "cucumber-dill": [["drink", "cucumber vodka"], ["drink", "огуречная настойка"], ["ingredient", "cucumber dill"], ["serving", "cucumber cocktail"]],
- "mango-chili": [["drink", "mango chili cocktail"], ["drink", "mango liqueur"], ["ingredient", "mango chili"], ["ingredient", "sliced mango"]]
+ "mango-chili": [["drink", "mango chili cocktail"], ["drink", "mango liqueur"], ["ingredient", "mango chili"], ["ingredient", "sliced mango"]],
+ "blueberry": [["drink", "blueberry liqueur"], ["drink", "blueberry vodka"], ["drink", "bilberry liqueur"], ["drink", "Mustikkalikööri"], ["drink", "черничная настойка"], ["drink", "nalewka jagodowa"], ["ingredient", "Vaccinium myrtillus fruit"], ["ingredient", "blueberries bowl"], ["serving", "blueberry cocktail"]]
 }

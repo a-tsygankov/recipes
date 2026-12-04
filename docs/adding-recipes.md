@@ -29,7 +29,7 @@ Commit and push only when the owner asks.
    | °C | Typical use | Existing examples |
    |---|---|---|
    | 45 | Delicate fresh herbs and vegetables, roots | mint-lime, cucumber-dill, horseradish |
-   | 50 | Fresh soft fruit, berries, citrus flesh, tea, chili | mandarin, raspberry, pepper, ginger-lemon |
+   | 50 | Fresh soft fruit, berries, citrus flesh, tea, chili | mandarin, raspberry, blueberry, pepper, ginger-lemon |
    | 55 | Firm or dried fruit, nuts, whole spices, beans | cherry, plum, quince, coffee-vanilla, juniper |
    | 57 | Citrus peel, coconut | limoncello, coconut |
    | 60 | Wood | oak |
@@ -44,7 +44,7 @@ Append an object (keep the array ordered by `id`):
 
 ```json
 {
- "id": 31,
+ "id": 33,
  "slug": "sea-buckthorn",
  "name": {"ru": "Облепиховая", "en": "Sea buckthorn"},
  "icon": "🟠",
@@ -86,17 +86,24 @@ Field rules (the tests in `scripts/` enforce most of them):
     `выбранный подсластитель`/`выбранным подсластителем`, and make sure it still reads correctly.
 - `prep`: preparation steps, without the shared cold, sous vide and finishing steps (the page adds those).
 - `photoQuery`: a short English phrase for the main ingredient. The image tool uses it as a fallback search.
+- `frozen` (optional, only `true`): set it for berry and cherry recipes that work with frozen fruit. The page then
+  shows a shared "Frozen berries" step (`frozenStep` in `site/app.js`): weigh frozen, skip crushing, add straight
+  from the freezer with the juice for the traditional method, thaw in the refrigerator first for sous vide, strain
+  without pressing. Don't repeat that advice in `prep`. Add the slug to the expected set in
+  `test_frozen_berry_note` in `scripts/test_catalogue.py`.
 
 ### Places that hard-code the recipe count
 
-When the total changes from 30, update all of these:
+Currently 32 recipes in total: 31 infusions and 1 cold drink. When a count changes, update all of these:
 
-- `scripts/test_catalogue.py`: `len(RECIPES) == 30`, the id range, the slug count and the `expected`
+- `scripts/test_catalogue.py`: `len(RECIPES) == 32`, the id range, the slug count and the `expected`
   temperature-group counts in `test_temperature_groups`
-- `scripts/test_proportions.mjs` and `scripts/test_vegan.mjs`: `assert.equal(recipes.length,30)`
-- `site/app.js`: the `eyebrow` strings (`ДОМАШНИЕ НАСТОЙКИ / 30 РЕЦЕПТОВ`, `HOMEMADE INFUSIONS / 30 RECIPES`)
-- `site/index.html`: the meta description and the footer (`INFUSION LAB / 30 recipes`)
-- `README.md`: "all 30 recipes"
+- `scripts/test_proportions.mjs` and `scripts/test_vegan.mjs`: `assert.equal(recipes.length,31)` (infusions only)
+  and the test names
+- `site/app.js`: the `eyebrow` strings (`ДОМАШНИЕ НАПИТКИ / 32 РЕЦЕПТА`, `HOMEMADE DRINKS / 32 RECIPES`).
+  Russian needs the right noun form: 21/31 рецепт, 22–24/32–34 рецепта, 25–30/35+ рецептов.
+- `site/index.html`: the meta description and the footer (`INFUSION LAB / 32 recipes`)
+- `README.md`: the total in the first paragraph
 
 ## 3. Find photos
 
