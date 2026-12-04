@@ -1,7 +1,7 @@
 # Adding a recipe and its photos
 
 This guide is for any agent (or person) extending Infusion Lab. It covers researching a recipe, writing it in
-Russian and English, finding openly licensed photos, getting the owner's approval and publishing.
+Russian and English, finding openly licensed photos, checking their relevance and attribution, and publishing.
 
 The site is static and has no build step. Everything a recipe needs lives in four places:
 
@@ -109,6 +109,8 @@ and the gallery shows them. Re-encoding and resizing is the only change made to 
 
 Sources: Openverse (mostly Flickr) and Wikimedia Commons, both searched by `tools/images/images.py`.
 
+The owner has authorized agents to select and store suitable openly licensed photos without separate per-photo approval. Keep attribution and source links, screen the photos for relevance, and use the optional owner review only when requested or when a candidate is ambiguous.
+
 ### Aim for each recipe
 
 3–5 images that mix these kinds:
@@ -139,7 +141,7 @@ python tools/images/images.py sheets sea-buckthorn
 # 3. Shortlist by index, cover first.
 python tools/images/images.py pick sea-buckthorn 4 0 7 12 3
 
-# 4. Owner review. Builds a page with your shortlist plus the other candidates.
+# 4. Optional owner review, only if requested. Builds a page with your shortlist plus the other candidates.
 python tools/images/images.py review sea-buckthorn
 python -m http.server 8765 --bind 127.0.0.1 --directory .image-work/review
 #    The owner clicks to reject or add, picks a cover, then presses "Copy decisions".
@@ -202,4 +204,4 @@ python -c "import mimetypes,runpy,sys;mimetypes.add_type('text/javascript','.js'
 ```
 
 ## Cold, alcohol-free recipes
-For cold drinks, append an object with `type: "cold"`, `vegan: true` for inherently vegan recipes, `servings: 2`, `minutes`, and localized `tips` in addition to `id`, `slug`, `name`, `icon`, `color`, `ingredients`, `prep`, and `photoQuery`. Omit `temp`, `hours` and `regular`; do not add a liquor ingredient. Keep ingredient lines aligned. Cold drinks are excluded from temperature tables and infusion-specific tests. The serving selector scales explicit amounts from 1–4 servings. Update total counts, not infusion-only counts. Use the same openly licensed photo approval process; an original cold-drink illustration is permitted while the gallery awaits owner review. Do not add unapproved photos to the manifest.
+For cold drinks, append an object with `type: "cold"`, `vegan: true` for inherently vegan recipes, `servings: 2`, `minutes`, and localized `tips` in addition to `id`, `slug`, `name`, `icon`, `color`, `ingredients`, `prep`, and `photoQuery`. Omit `temp`, `hours` and `regular`; do not add a liquor ingredient. Keep ingredient lines aligned. Cold drinks are excluded from temperature tables and infusion-specific tests. The serving selector scales explicit amounts from 1–4 servings. Update total counts, not infusion-only counts. Use the same openly licensed photo selection and attribution process, with no separate owner approval required. An original cold-drink illustration is permitted while the gallery is being sourced. When a photo illustrates the style rather than the exact vegan recipe, label it as a serving example.
