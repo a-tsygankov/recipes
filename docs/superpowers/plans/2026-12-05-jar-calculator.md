@@ -58,11 +58,16 @@ Presets (target brimful, outer height H, body outer diameter D, inner opening): 
 | `ball-wm-16` | Ball, широкое горло, 16 oz / Ball wide mouth 16 oz | 473 | 485 | 121 | 83 | 76 |
 | `ball-rm-32` | Ball, обычное горло, 32 oz / Ball regular mouth 32 oz | 946 | 965 | 166 | 100 | 60 |
 | `ball-rm-16` | Ball, обычное горло, 16 oz / Ball regular mouth 16 oz | 473 | 488 | 131 | 77 | 60 |
+| `ball-wm-24` | Ball, широкое горло, 24 oz / Ball wide mouth 24 oz | 710 | 730* | 173 | 83 | 76 |
+| `ball-rm-8` | Ball, обычное горло, 8 oz (½ пинты) / Ball regular mouth 8 oz (half-pint) | 237 | 245 | 99 | 68 | 60 |
+| `ball-wm-128` | Ball, широкое горло, 1 галлон (128 oz) / Ball wide mouth 1 gallon (128 oz) | 3785 | 3870* | 279 | 152 | 100 |
 | `jar-3l` | Банка 3 л / Jar 3 L | 3000 | 3200 | 235 | 153 | 71 |
 | `jar-1l` | Банка 1 л / Jar 1 L | 1000 | 1060 | 161 | 104 | 71 |
 | `jar-05l` | Банка 0,5 л / Jar 0.5 L | 500 | 560 | 117 | 88 | 71 |
 
 `ball-wm-64` uses exactly `{neckR:3.8, neckH:2.0, shoulderH:3.0, bodyR:5.5, depth:22.3, corner:0.9}`.
+
+\* No published overflow capacity: estimates, marked `"estimate": true` in `jars.json`; if `shoulderH` alone can't reach the target, `bodyR` may move by ±0.3 cm. Order in `jars.json`: ball-wm-64, ball-wm-32, ball-wm-24, ball-wm-16, ball-rm-32, ball-rm-16, ball-rm-8, ball-wm-128, jar-3l, jar-1l, jar-05l.
 
 - [ ] **Step 1: Write the failing tests** (`scripts/test_jar.mjs`)
 
