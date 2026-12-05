@@ -19,7 +19,7 @@ should change the amounts the way they really behave. Choices should be remember
    that line below the rim (cm / in) and the volume under it, like the diagram in
    `.image-work/jar-headspace-64oz.svg`. Reference lines at 1, 2, 5, 10 and 25 % are available as help.
 3. **Structured ingredients** with a small emoji icon per ingredient (SVG icons later, see
-   `docs/ingredient-icons.md`).
+   `docs/ingredient-icons/README.md`).
 4. **Units switch:** metric · US · cups & spoons, easy to reach, remembered.
 5. **Per-ingredient conversions:** weight ↔ volume, pieces, fresh vs frozen.
 6. **Substitutions for any ingredient**, each with its own conversion (sweetness, strength, form), so picking one
@@ -92,7 +92,7 @@ One entry per ingredient id (kebab-case, English, e.g. `blueberry`, `lemon-zest`
 Fields:
 
 - `emoji`: shown before the row now. `svg: true` once `site/icons/ingredients/<id>.svg` exists (then the SVG is
-  shown instead; see `docs/ingredient-icons.md`).
+  shown instead; see `docs/ingredient-icons/README.md`).
 - `vegan`: false only for animal-derived ingredients (honey; anything else found during migration).
 - `name`: display names. English `one`/`other`; Russian cases used by templates (`nom`, `gen`, `acc`, `ins`) and,
   for countable items, plural forms `one`/`few`/`many` of the needed case.

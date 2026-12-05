@@ -22,6 +22,7 @@ jobs:
       - name: Validate recipe data and JS syntax
         run: |
           python3 scripts/test_catalogue.py
+          python3 scripts/test_icons.py
           python3 scripts/test_styles.py
           node --input-type=module --check < site/app.js
           node --test scripts/test_proportions.mjs scripts/test_vegan.mjs scripts/test_jar.mjs scripts/test_units.mjs scripts/test_ingredients.mjs scripts/test_text.mjs

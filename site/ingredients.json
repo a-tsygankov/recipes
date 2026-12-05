@@ -19,7 +19,7 @@
       }
     },
     "source": "FDC 170277",
-    "svg": false,
+    "svg": true,
     "us": "cups",
     "vegan": true
   },
@@ -47,7 +47,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "count",
     "vegan": true
   },
@@ -75,7 +75,7 @@
       }
     },
     "source": "FDC 171688",
-    "svg": false,
+    "svg": true,
     "us": "count",
     "vegan": true
   },
@@ -109,7 +109,7 @@
       }
     },
     "source": "FDC 171697",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -147,7 +147,7 @@
       }
     },
     "source": "FDC 172232",
-    "svg": false,
+    "svg": true,
     "us": "count",
     "vegan": true
   },
@@ -171,7 +171,7 @@
       }
     },
     "source": "FDC 169655",
-    "svg": false,
+    "svg": true,
     "us": "cups",
     "vegan": true
   },
@@ -199,7 +199,7 @@
       }
     },
     "source": "estimate (piece); FDC 170931 (tsp)",
-    "svg": false,
+    "svg": true,
     "us": "count",
     "vegan": true
   },
@@ -230,7 +230,7 @@
       }
     },
     "source": "FDC 173946",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -261,7 +261,7 @@
       }
     },
     "source": "FDC 173963; frozen estimate",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -292,7 +292,7 @@
       }
     },
     "source": "FDC 171711",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -315,7 +315,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "cups",
     "vegan": true
   },
@@ -338,7 +338,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "cups",
     "vegan": true
   },
@@ -362,7 +362,7 @@
       }
     },
     "source": "FDC 168833",
-    "svg": false,
+    "svg": true,
     "us": "cups",
     "vegan": true
   },
@@ -385,7 +385,7 @@
       }
     },
     "source": "KA",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -427,7 +427,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "cups",
     "vegan": true
   },
@@ -451,7 +451,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "cups",
     "vegan": true
   },
@@ -479,7 +479,7 @@
       }
     },
     "source": "estimate; FDC 170919 (tsp)",
-    "svg": false,
+    "svg": true,
     "us": "count",
     "vegan": true
   },
@@ -506,7 +506,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "count",
     "vegan": true
   },
@@ -534,7 +534,7 @@
       }
     },
     "source": "Viet World Kitchen; FDC 171320 (tsp)",
-    "svg": false,
+    "svg": true,
     "us": "count",
     "vegan": true
   },
@@ -557,7 +557,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "spoons",
     "vegan": true
   },
@@ -585,7 +585,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "count",
     "vegan": true
   },
@@ -608,7 +608,7 @@
       }
     },
     "source": "FDC 170580",
-    "svg": false,
+    "svg": true,
     "us": "cups",
     "vegan": true
   },
@@ -631,7 +631,7 @@
       }
     },
     "source": "KA; displacement estimate",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -654,7 +654,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -677,7 +677,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "cups",
     "vegan": true
   },
@@ -700,7 +700,7 @@
       }
     },
     "source": "FDC 170922",
-    "svg": false,
+    "svg": true,
     "us": "spoons",
     "vegan": true
   },
@@ -731,7 +731,7 @@
       }
     },
     "source": "FDC 171722",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -754,7 +754,7 @@
       }
     },
     "source": "FDC 168409",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -787,7 +787,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "weight",
     "vegan": true
   },
@@ -811,7 +811,7 @@
       }
     },
     "source": "FDC 173941",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -834,7 +834,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "spoons",
     "vegan": true
   },
@@ -856,7 +856,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "weight",
     "vegan": true
   },
@@ -879,7 +879,7 @@
       }
     },
     "source": "FDC 172232 (basil, dried)",
-    "svg": false,
+    "svg": true,
     "us": "spoons",
     "vegan": true
   },
@@ -913,7 +913,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "spoons",
     "vegan": true
   },
@@ -936,7 +936,7 @@
       }
     },
     "source": "FDC 171323",
-    "svg": false,
+    "svg": true,
     "us": "spoons",
     "vegan": true
   },
@@ -968,7 +968,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "weight",
     "vegan": true
   },
@@ -990,7 +990,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "weight",
     "vegan": true
   },
@@ -1037,7 +1037,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "count",
     "vegan": true
   },
@@ -1087,7 +1087,7 @@
       }
     },
     "source": "FDC 169640",
-    "svg": false,
+    "svg": true,
     "us": "cups",
     "vegan": false
   },
@@ -1109,7 +1109,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "weight",
     "vegan": true
   },
@@ -1134,7 +1134,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "spoons",
     "vegan": true
   },
@@ -1176,7 +1176,7 @@
       }
     },
     "source": "FDC 167747",
-    "svg": false,
+    "svg": true,
     "us": "cups",
     "vegan": true
   },
@@ -1223,7 +1223,7 @@
       }
     },
     "source": "FDC 167749",
-    "svg": false,
+    "svg": true,
     "us": "count",
     "vegan": true
   },
@@ -1265,7 +1265,7 @@
       }
     },
     "source": "FDC 168156",
-    "svg": false,
+    "svg": true,
     "us": "cups",
     "vegan": true
   },
@@ -1312,7 +1312,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "count",
     "vegan": true
   },
@@ -1339,7 +1339,7 @@
       }
     },
     "source": "FDC 169105",
-    "svg": false,
+    "svg": true,
     "us": "count",
     "vegan": true
   },
@@ -1362,7 +1362,7 @@
       }
     },
     "source": "FDC 169910",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -1386,7 +1386,7 @@
       }
     },
     "source": "FDC 169661",
-    "svg": false,
+    "svg": true,
     "us": "cups",
     "vegan": true
   },
@@ -1424,7 +1424,7 @@
       }
     },
     "source": "FDC 173475",
-    "svg": false,
+    "svg": true,
     "us": "count",
     "vegan": true
   },
@@ -1447,7 +1447,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "spoons",
     "vegan": true
   },
@@ -1494,7 +1494,7 @@
       }
     },
     "source": "FDC 169103",
-    "svg": false,
+    "svg": true,
     "us": "count",
     "vegan": true
   },
@@ -1517,7 +1517,7 @@
       }
     },
     "source": "FDC 169118",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -1540,7 +1540,7 @@
       }
     },
     "source": "FDC 170591",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -1563,7 +1563,7 @@
       }
     },
     "source": "FDC 169124",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -1586,7 +1586,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "cups",
     "vegan": true
   },
@@ -1609,7 +1609,7 @@
       }
     },
     "source": "FDC 169949",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -1632,7 +1632,7 @@
       }
     },
     "source": "FDC 169134",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -1656,7 +1656,7 @@
       }
     },
     "source": "FDC 168162",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -1679,7 +1679,7 @@
       }
     },
     "source": "FDC 168163",
-    "svg": false,
+    "svg": true,
     "us": "weight",
     "vegan": true
   },
@@ -1710,7 +1710,7 @@
       }
     },
     "source": "FDC 167755",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -1733,7 +1733,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "spoons",
     "vegan": true
   },
@@ -1771,7 +1771,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "count",
     "vegan": true
   },
@@ -1794,7 +1794,7 @@
       }
     },
     "source": "FDC 173468",
-    "svg": false,
+    "svg": true,
     "us": "spoons",
     "vegan": true
   },
@@ -1835,7 +1835,7 @@
       }
     },
     "source": "FDC 171718; fresh estimate",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -1862,7 +1862,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "count",
     "vegan": true
   },
@@ -1893,7 +1893,7 @@
       }
     },
     "source": "FDC 167762",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -1943,7 +1943,7 @@
       }
     },
     "source": "FDC 169655",
-    "svg": false,
+    "svg": true,
     "us": "cups",
     "vegan": true
   },
@@ -1974,7 +1974,7 @@
       }
     },
     "source": "FDC 171719; frozen estimate",
-    "svg": false,
+    "svg": true,
     "us": "weight+cups",
     "vegan": true
   },
@@ -2001,7 +2001,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "count",
     "vegan": true
   },
@@ -2023,7 +2023,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "spoons",
     "vegan": true
   },
@@ -2045,7 +2045,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "spoons",
     "vegan": true
   },
@@ -2092,7 +2092,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "count",
     "vegan": true
   },
@@ -2114,7 +2114,7 @@
       }
     },
     "source": "estimate",
-    "svg": false,
+    "svg": true,
     "us": "weight",
     "vegan": true
   },
@@ -2137,7 +2137,7 @@
       }
     },
     "source": "OIML table (0.948 g/ml)",
-    "svg": false,
+    "svg": true,
     "us": "weight",
     "vegan": true
   },
@@ -2160,7 +2160,7 @@
       }
     },
     "source": "definition",
-    "svg": false,
+    "svg": true,
     "us": "cups",
     "vegan": true
   },
@@ -2183,7 +2183,7 @@
       }
     },
     "source": "retail label",
-    "svg": false,
+    "svg": true,
     "us": "spoons",
     "vegan": true
   }

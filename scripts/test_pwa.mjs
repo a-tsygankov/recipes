@@ -11,7 +11,7 @@ const temp = await mkdtemp(join(tmpdir(), "recipes-pwa-"));
 let release = "aaaaaaaaaaaa";
 let corrupt = false;
 const types = {".js":"text/javascript", ".mjs":"text/javascript", ".html":"text/html",
-  ".css":"text/css", ".webmanifest":"application/manifest+json", ".json":"application/json", ".png":"image/png", ".jpg":"image/jpeg"};
+  ".css":"text/css", ".webmanifest":"application/manifest+json", ".json":"application/json", ".png":"image/png", ".jpg":"image/jpeg", ".svg":"image/svg+xml"};
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, "http://localhost").pathname;
   if (!path.startsWith("/recipes/")) return res.writeHead(404).end();

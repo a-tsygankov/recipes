@@ -13,7 +13,7 @@ test("every entry has emoji, kind, measure, us and both names", () => {
   for (const id of ids) {
     const e = cat[id];
     assert.ok(e.emoji, id + " emoji");
-    assert.equal(e.svg, false, id + " svg");
+    assert.equal(typeof e.svg, "boolean", id + " svg");
     assert.equal(typeof e.vegan, "boolean", id + " vegan");
     assert.ok(KINDS.includes(e.kind), id + " kind");
     assert.ok(MEASURES.includes(e.measure), id + " measure");
