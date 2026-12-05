@@ -6,10 +6,12 @@ await mkdir("ui-test-artifacts",{recursive:true});
 
 async function assertWholeLabels(page){
  const failures=await page.evaluate(()=>{
-   const selectors=[".ingredients-heading h2",".vegan-label strong","#vegan-status",".volume-heading label",".volume-heading output",".volume-marks span","#volume-reset",".recipe-heading h1",".stat strong",".stat span",".calculator-help summary",".compatible summary",".method-option h3",".recipe-page .ingredient-check span"];
+   const selectors=[".ingredients-heading h2","#jar",".headspace-row label",".headspace-row output",".headspace-marks span",".jar-lines p",".recipe-heading h1",".stat strong",".stat span",".calculator-help summary",".compatible summary",".method-option h3",".recipe-page .ingredient-check span",".ingredient-icon",".units button",".languages button"];
    const errors=[];
    for(const el of document.querySelectorAll(selectors.join(","))){
      if(!el.getClientRects().length)continue;
+     const r=el.getBoundingClientRect();
+     if(r.left< -1||r.right>document.documentElement.clientWidth+1)errors.push("Clipped element: "+(el.id||el.className||el.tagName));
      const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
      let node;
      while(node=walker.nextNode()){
@@ -25,6 +27,8 @@ async function assertWholeLabels(page){
  });
  assert.deepEqual(failures,[]);
 }
+const noScroll=async(page,width)=>{const g=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));assert.ok(g.scroll<=g.client+1,"horizontal scroll at "+width+"px: "+JSON.stringify(g))};
+const vodka=page=>page.locator("[data-row='vodka'] .ingredient-text").innerText();
 
 for(const engine of [chromium,webkit]){
  const browser=await engine.launch({headless:true});
@@ -32,47 +36,64 @@ for(const engine of [chromium,webkit]){
   for(const width of [320,375,390,430,480,768,1280]){
    const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
    const errors=[];page.on("pageerror",e=>errors.push(e.message));
-   await page.goto(base+"/?recipe=horseradish&lang=ru");
-   await page.locator("#vegan-toggle").waitFor({state:"visible"});
-   const geometry=await page.evaluate(()=>{
-     const track=document.querySelector(".vegan-track"),label=document.querySelector(".vegan-control"),heading=document.querySelector(".ingredients-heading"),toggle=document.querySelector("#vegan-toggle");
-     const t=track.getBoundingClientRect(),l=label.getBoundingClientRect(),h=heading.getBoundingClientRect();
-     return {trackWidth:t.width,trackHeight:t.height,labelHeight:l.height,within:l.left>=h.left-1&&l.right<=h.right+1,opacity:getComputedStyle(toggle).opacity,position:getComputedStyle(toggle).position,scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,checked:toggle.checked};
-   });
-   assert.ok(geometry.trackWidth>=44&&geometry.trackHeight>=24,JSON.stringify(geometry));
-   assert.ok(geometry.labelHeight>=44&&geometry.within,JSON.stringify(geometry));
-   assert.equal(geometry.opacity,"0");assert.equal(geometry.position,"absolute");
+   await page.goto(base+"/?recipe=blueberry&lang=ru");
+   await page.locator("#jar").waitFor({state:"visible"});
+   assert.equal(await page.locator("#jar").inputValue(),"ball-wm-64");
+   assert.match(await vodka(page),/^11\d0 мл водки/);
+   assert.match(await page.locator("#vodka-line").innerText(),/^11\d0\sмл водки.* · 1\sл \+ 1\d0\sмл$/);
+   assert.equal(await page.locator("#units-metric").getAttribute("aria-pressed"),"true");
+   assert.equal(await page.locator("#headspace").inputValue(),"5");
+   assert.ok(await page.locator(".ingredient-icon").count()>=4);
+   await noScroll(page,width);
    await assertWholeLabels(page);
-   assert.equal(geometry.checked,false);assert.ok(geometry.scroll<=geometry.client+1,JSON.stringify(geometry));
-   assert.equal(await page.locator("#vegan-guidance").isVisible(),false);
+   const markGap=await page.locator(".headspace-marks span").evaluateAll(els=>{const r=els.map(e=>e.getBoundingClientRect());return Math.min(...r.slice(1).map((b,i)=>b.left-r[i].right))});
+   assert.ok(markGap>0,"headspace marks overlap at "+width+"px: "+markGap);
    assert.equal(await page.locator(".recipe-safety").getAttribute("open"),null);
-   if(width===430){await page.locator(".ingredients-heading").scrollIntoViewIfNeeded();await page.screenshot({path:"ui-test-artifacts/"+engine.name()+"-430-off.png"});}
-   await page.locator("#vegan-toggle").check();
-   await assertWholeLabels(page);
-   assert.match(await page.locator("[data-ingredient-index='2']").innerText(),/15 г сиропа агавы/);
-   await page.locator("#vegan-option-2").selectOption("maple");
-   assert.match(await page.locator("[data-ingredient-index='2']").innerText(),/15 г кленового/);
-   await page.locator("#liquor-volume").focus();await page.keyboard.press("End");
-   assert.equal(await page.locator("#volume-display").innerText(),"1,75 л");
-   assert.match(await page.locator("[data-ingredient-index='2']").innerText(),/52,5 г кленового/);
-   await page.keyboard.press("ArrowLeft");
-   assert.equal(await page.locator("#volume-display").innerText(),"1,5 л");
-   assert.match(await page.locator("[data-ingredient-index='2']").innerText(),/45 г кленового/);
-   const markGap=await page.locator(".volume-marks span").evaluateAll(els=>{const r=els.map(e=>e.getBoundingClientRect());return Math.min(...r.slice(1).map((b,i)=>b.left-r[i].right))});
-   assert.ok(markGap>0,"volume marks overlap at "+width+"px: "+markGap);
+   assert.equal(await page.locator("#sous-vide-hint").isVisible(),false);
+   if(width===430){await page.locator(".ingredients-heading").scrollIntoViewIfNeeded();await page.screenshot({path:"ui-test-artifacts/"+engine.name()+"-430-jar.png"});}
+   await page.locator("#jar").selectOption("recipe");
+   assert.equal(await vodka(page),"500 мл водки (40%)");
+   assert.equal(await page.locator("#headspace").isVisible(),false);
+   await page.locator("#jar").selectOption("jar-1l");
+   assert.equal(await page.locator("#headspace").isVisible(),true);
+   const before=await vodka(page);
+   await page.locator("#headspace").focus();await page.keyboard.press("End");
+   assert.equal(await page.locator("#headspace").inputValue(),"30");
+   assert.notEqual(await vodka(page),before);
+   await page.keyboard.press("Home");
+   assert.equal(await page.locator("#sous-vide-hint").isVisible(),true);
    await page.keyboard.press("End");
-   if(width===430){await page.locator(".ingredients-heading").scrollIntoViewIfNeeded();await page.screenshot({path:"ui-test-artifacts/"+engine.name()+"-430-on.png"});}
+   await page.locator("#units-us").click();
+   assert.equal(await page.locator("#units-us").getAttribute("aria-pressed"),"true");
+   assert.match(await vodka(page),/fl oz/);
+   await page.reload();
+   await page.locator("#jar").waitFor({state:"visible"});
+   assert.equal(await page.locator("#jar").inputValue(),"jar-1l");
+   assert.equal(await page.locator("#headspace").inputValue(),"30");
+   assert.equal(await page.locator("#units-us").getAttribute("aria-pressed"),"true");
+   assert.match(await vodka(page),/fl oz/);
+   await page.locator("#units-metric").click();
+   await page.locator("#jar").selectOption("custom");
+   await page.locator("#custom-ml").fill("750");
+   await page.locator("#custom-ml").dispatchEvent("change");
+   // Headspace is still 30 % from above: 750 ml x 0.7 below the line.
+   assert.match(await page.locator("#jar-view").getAttribute("aria-label"),/под линией 52\d мл/);
+   assert.equal(await page.locator("#custom-ml").inputValue(),"750");
+   await noScroll(page,width);
+   await assertWholeLabels(page);
+   if(width===430){await page.locator(".ingredients-heading").scrollIntoViewIfNeeded();await page.screenshot({path:"ui-test-artifacts/"+engine.name()+"-430-custom.png"});}
    await page.locator("#en").click();
+   await page.locator("#jar").waitFor({state:"visible"});
    await assertWholeLabels(page);
-   assert.match(await page.locator("[data-ingredient-index='2']").innerText(),/52.5 g maple syrup/);
-   await page.locator("#vegan-toggle").uncheck();
-   await assertWholeLabels(page);
-   assert.match(await page.locator("[data-ingredient-index='2']").innerText(),/52.5 g honey/);
-   assert.equal(await page.locator("#vegan-guidance").isVisible(),false);
+   assert.match(await vodka(page),/ml vodka \(40% ABV\)$/);
+   await page.goto(base+"/?recipe=limoncello&lang=ru&jar=ball-wm-64&head=5");
+   await page.locator("#jar").waitFor({state:"visible"});
+   assert.match(await page.locator("#finished-line").innerText(),/^Готовый напиток 1,\d+–1,\d+\sл$/);
+   await noScroll(page,width);
    assert.deepEqual(errors,[]);
    await page.goto(base+"/?recipe=vegan-strawberry-milkshake&lang=en");
    await page.locator("#servings").waitFor({state:"visible"});
-   assert.equal(await page.locator("#liquor-volume").count(),0);
+   assert.equal(await page.locator("#jar").count(),0);
    assert.equal(await page.locator(".recipe-safety").count(),0);
    await page.locator("#servings").selectOption("4");
    assert.match(await page.locator("[data-ingredient-index='0']").innerText(),/500 g frozen strawberries/);

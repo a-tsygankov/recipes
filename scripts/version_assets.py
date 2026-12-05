@@ -16,13 +16,18 @@ files = sorted(p for p in site.rglob("*") if p.is_file()
                and p.relative_to(site).parts[0] != "photos"
                and p.name not in {".nojekyll", "sw.js"})
 paths = [p.relative_to(site).as_posix() for p in files]
-versioned = set(paths) - {"index.html"}
+# Any module may import another, so every script is stamped, not a fixed list.
+sources = [p for p in files if p.suffix in (".js", ".mjs")] + [site / "index.html", site / "manifest.webmanifest"]
+texts = {path: path.read_text(encoding="utf-8") for path in sources}
+# Only names written literally as "./name" get ?v=. URLs built at run time (the
+# ingredient icons) stay plain, so the worker's precache keys match those requests.
+literal = re.compile(r'\./([^"\x27?\s]+)(?:\?v=[a-f0-9]+)?(?=["\x27])')
+versioned = ({m.group(1) for text in texts.values() for m in literal.finditer(text)}
+             & (set(paths) - {"index.html"}))
 pattern = re.compile(r'(\./(?:' + "|".join(map(re.escape, sorted(versioned)))
                      + r'))(?:\?v=[a-f0-9]+)?(?=["\x27])')
-for name in ("index.html", "app.js", "vegan.mjs", "manifest.webmanifest"):
-    path = site / name
-    text = pattern.sub(r"\1?v=" + version, path.read_text(encoding="utf-8"))
-    path.write_text(text, encoding="utf-8", newline="\n")
+for path, text in texts.items():
+    path.write_text(pattern.sub(r"\1?v=" + version, text), encoding="utf-8", newline="\n")
 
 assets = {}
 for path, name in zip(files, paths):

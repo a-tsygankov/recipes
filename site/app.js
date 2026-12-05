@@ -1,5 +1,10 @@
-import {alternatives,chosenAlternative,ingredientText,preparation,decodeChoices,encodeChoices} from "./vegan.mjs";
-import {BASE_ML, VOLUMES, normalizeVolume, volumeFromIndex, volumeIndex, volumeLabel, volumeMark, scaleIngredient} from "./proportions.mjs";
+import {SYSTEMS,formatAmount,formatBottles,formatNumber} from "./units.mjs";
+import {resolveRow} from "./subs.mjs";
+import {rowLabel,prepText} from "./text.mjs";
+import {computeBatch,bottleSplit} from "./fill.mjs";
+import {loadPrefs,savePrefs,prefsToSearch} from "./prefs.mjs";
+import {customJar,depthForHeadspace} from "./jar.mjs";
+import {jarSvg} from "./jar-view.mjs";
 const strings={
 ru:{catalog:"Рецепты",temps:"Температуры",eyebrow:"ДОМАШНИЕ НАПИТКИ / 33 РЕЦЕПТА",title:"Лаборатория настоек",intro:"Фрукты, ягоды, специи и травы. Выберите рецепт, сравните температуры sous vide и готовьте несколько настоек одновременно.",search:"Поиск по названию или ингредиентам…",all:"Все напитки",found:"Найдено",empty:"Ничего не найдено. Измените поиск или температуру.",back:"← Все рецепты",ingredients:"Ингредиенты",instructions:"Приготовление",traditional:"Обычное настаивание",sv:"Sous vide",duration:"Время",temperature:"Температура",recipe:"Рецепт",hours:"ч",compatible:"Настойки при той же температуре",noMatches:"Других рецептов при этой температуре нет.",tableTitle:"Температуры и время",tableIntro:"Выберите группу, чтобы приготовить несколько настоек в одной водяной бане. Время индивидуально для каждого рецепта.",safetyTitle:"Важно: экспериментальные режимы",safety:"Время и температура — ориентиры экстракции из нашей подборки, а не проверенные режимы безопасности или пастеризации. Нагревайте алкоголь только при допустимости по инструкции оборудования и ёмкости, без герметичной укупорки, при вентиляции, вдали от пламени, искр и источников воспламенения. При отсутствии подтверждения используйте холодное настаивание. Не открывайте горячие ёмкости. Храните фруктовые настойки в холодильнике.",coldStep:"Для обычного способа: выдержите подготовленную смесь в закрытой чистой банке в прохладном тёмном месте (свежие фрукты и травы — в холодильнике) указанное время.",warmStep:"Для sous vide: только при безопасной совместимости оборудования и ёмкости выдержите смесь при указанной температуре. Отсчёт после прогрева содержимого; не затягивайте крышку герметично. Оцените вкус после охлаждения; не открывайте горячую банку.",finish:"Процедите, при необходимости добавьте охлаждённый сахарный сироп по рецепту. Перелейте в чистую бутылку и дайте постоять 24–48 часов в холодильнике.",illustration:"Авторская иллюстрация (не фотография)",imageCredit:"Источник изображения",notFound:"Рецепт не найден",failed:"Не удалось загрузить рецепты. Обновите страницу.",count:"рецептов"},
 en:{catalog:"Recipes",temps:"Temperatures",eyebrow:"HOMEMADE DRINKS / 33 RECIPES",title:"The infusion lab",intro:"Fruit, berries, herbs and spices. Discover recipes, compare sous vide temperatures, and prepare multiple infusions in one bath.",search:"Search recipes or ingredients…",all:"All drinks",found:"Found",empty:"No matches. Try another search or temperature.",back:"← All recipes",ingredients:"Ingredients",instructions:"Instructions",traditional:"Traditional infusion",sv:"Sous vide",duration:"Time",temperature:"Temperature",recipe:"Recipe",hours:"h",compatible:"Infusions at the same temperature",noMatches:"No other recipes at this temperature.",tableTitle:"Temperatures & timing",tableIntro:"Choose a group to prepare multiple infusions in one bath. Each recipe has its own duration.",safetyTitle:"Important: experimental timings",safety:"Temperatures and times are extraction estimates from our recipe collection, not validated safety or pasteurization schedules. Heat alcohol only if permitted by the equipment and container instructions, never tightly sealed, with ventilation and away from flames, sparks and ignition sources. If compatibility is uncertain, use cold infusion instead. Do not open hot containers. Refrigerate fruit infusions.",coldStep:"Traditional method: steep the prepared mixture in a clean closed jar in a cool dark place (refrigerate fresh fruit and herb infusions) for the indicated time.",warmStep:"Sous vide method: only with safely compatible equipment and containers, steep at the listed temperature. Start timing once the contents reach temperature; never tighten the lid to an airtight seal. Evaluate flavor after cooling; do not open a hot jar.",finish:"Strain, add cooled sugar syrup if specified, bottle in a clean container and rest in the refrigerator for 24–48 hours.",illustration:"Original illustration (not a photograph)",imageCredit:"Image source",notFound:"Recipe not found",failed:"Unable to load recipes. Refresh this page.",count:"recipes"}};
@@ -9,17 +14,17 @@ if(!["ru","en"].includes(lang)){try{lang=localStorage.getItem("infusion-lang")}c
 if(!["ru","en"].includes(lang))lang=navigator.language.startsWith("ru")?"ru":"en";
 let recipes=[],photos={},query=params.get("q")||"",filter=params.get("temp")||"";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-Object.assign(strings.ru,{calculator:"Калькулятор пропорций",liquorVolume:"Объём алкоголя",ml:"мл",reset:"Сбросить",scaleNote:"Количество ингредиентов пересчитывается автоматически. Дробные плоды и специи отмеряйте приблизительно; ненормированные добавки — по вкусу. Температура и время экстракции не масштабируются.",scaleMultiplier:"от рецепта"});
-Object.assign(strings.en,{calculator:"Proportion calculator",liquorVolume:"Liquor volume",ml:"ml",reset:"Reset",scaleNote:"Ingredient quantities update automatically. Estimate fractional fruits and spices; adjust unmeasured seasonings to taste. Extraction temperature and time do not scale.",scaleMultiplier:"original recipe"});
-Object.assign(strings.ru,{vegan:"Веганский режим",veganOn:"Вкл.",veganOff:"Выкл.",veganHelp:"Мёд заменяется растительным подсластителем; сахар и алкоголь — подтверждённо веганскими аналогами. Используйте фрукты без пчелиного воска и шеллака, особенно если нужна кожура. Проверяйте добавки и обработку покупных продуктов.",veganChoose:"Выберите замену",veganRecommended:"Рекомендуем",veganNote:"Количество сиропа — ориентир: сладость различается, добавляйте по вкусу.",veganSource:"Подробнее о проверке сахара и осветлителей"});
-Object.assign(strings.en,{vegan:"Vegan mode",veganOn:"On",veganOff:"Off",veganHelp:"Honey is replaced with plant-based sweeteners; sugar and liquor with verified vegan equivalents. Choose fruit without beeswax or shellac, especially when using peel. Check additives and processing of packaged ingredients.",veganChoose:"Choose an alternative",veganRecommended:"Recommended",veganNote:"Syrup amounts are starting estimates: sweetness varies, adjust to taste.",veganSource:"More about sugar and clarifying agents"});
-Object.assign(strings.ru,{veganInfo:"О веганских заменах",scaleShort:"Расчёт пропорций",safetyShort:"Нагрев алкоголя: только подходящая ёмкость, без герметичной крышки и источников воспламенения.",methodChoice:"Выберите способ",prepLabel:"Подготовка",finishLabel:"Завершение",frozenLabel:"Замороженные ягоды",frozenStep:"Подойдут и замороженные. Взвешивайте их замороженными и не разминайте: лёд уже разорвал кожицу, поэтому цвет и аромат выходят быстрее. Для обычного способа засыпайте ягоды прямо из морозилки вместе с выделившимся соком и начинайте пробовать на несколько дней раньше. Для sous vide сначала разморозьте их в холодильнике (6–10 ч), чтобы ледяная банка не попала в горячую воду. Процеживайте не отжимая, тогда настойка будет прозрачнее."});
-Object.assign(strings.en,{veganInfo:"About vegan substitutions",scaleShort:"About scaling",safetyShort:"Heating alcohol: use compatible equipment, never seal tightly, and keep away from ignition sources.",methodChoice:"Choose a method",prepLabel:"Preparation",finishLabel:"Finishing",frozenLabel:"Frozen berries",frozenStep:"Frozen berries work well. Weigh them frozen and skip crushing: ice has already split the skins, so color and flavor come out faster. For the traditional method add them straight from the freezer with any juice and start tasting a few days early. For sous vide thaw them in the refrigerator first (6–10 h) so an ice-cold jar never goes into hot water. Strain without pressing for a clearer infusion."});
-let veganMode=params.get("vegan")==="1", veganChoices=decodeChoices(params.get("vopts"));
-let volume=normalizeVolume(params.get("ml"));
+Object.assign(strings.ru,{units:"Единицы измерения",unitsMetric:"г/мл",unitsUs:"US",unitsCups:"чашки",jarLabel:"Банка",asWritten:"Как в рецепте (500 мл водки)",customJar:"Своя банка…",estimate:" (объём примерный)",customMl:"Объём до края",ml:"мл",floz:"жидк. унц.",customHelp:"Налейте в банку воду до самого края и измерьте её или возьмите объём с этикетки и прибавьте 5–9 %.",headspace:"Свободно сверху",finished:"Готовый напиток",solidsNote:"Банку ограничивает объём фруктов — уложите плотнее, нарежьте мельче или возьмите банку больше",svHint:"Для sous vide оставьте не меньше 5 %: при нагреве жидкость расширяется примерно на 3 %",jarView:"Открыть схему банки",close:"Закрыть",jarHelp:"Линии показывают уровень жидкости при разном запасе сверху: глубину от края и объём под линией. Объём банки до края расчётный; чтобы знать его точно, налейте в банку воду до края и измерьте.",calcHelpTitle:"Как считаются количества",calcHelp:"Количества подобраны так, чтобы водка, фрукты и сахар поместились в банку ниже линии, а фрукты оставались под жидкостью. Диапазоны считаются по верхней границе. Сироп, который добавляют после процеживания, тоже должен поместиться в банку. Добавки «по вкусу», температура и время не масштабируются."});
+Object.assign(strings.en,{units:"Units",unitsMetric:"g/ml",unitsUs:"US",unitsCups:"cups",jarLabel:"Jar",asWritten:"As written (500 ml vodka)",customJar:"Custom jar…",estimate:" (estimated volume)",customMl:"Brimful volume",ml:"ml",floz:"fl oz",customHelp:"Fill the jar with water to the very rim and measure it, or take the label volume and add 5–9 %.",headspace:"Headspace",finished:"Finished drink",solidsNote:"The fruit limits this jar — pack it tighter, cut smaller pieces or use a bigger jar",svHint:"For sous vide leave at least 5 %: the liquid expands by about 3 % when heated",jarView:"Open the jar diagram",close:"Close",jarHelp:"The lines show the liquid level for each headspace: the depth below the rim and the volume below the line. The brimful volume is calculated; to know it exactly, fill the jar with water to the rim and measure.",calcHelpTitle:"How amounts are calculated",calcHelp:"Amounts are sized so the vodka, fruit and sugar fit below the line and the fruit stays under the liquid. Ranges count at their upper end. Syrup added after straining must fit in the jar too. To-taste additions, temperature and time do not scale."});
+Object.assign(strings.ru,{safetyShort:"Нагрев алкоголя: только подходящая ёмкость, без герметичной крышки и источников воспламенения.",methodChoice:"Выберите способ",prepLabel:"Подготовка",finishLabel:"Завершение",frozenLabel:"Замороженные ягоды",frozenStep:"Подойдут и замороженные. Взвешивайте их замороженными и не разминайте: лёд уже разорвал кожицу, поэтому цвет и аромат выходят быстрее. Для обычного способа засыпайте ягоды прямо из морозилки вместе с выделившимся соком и начинайте пробовать на несколько дней раньше. Для sous vide сначала разморозьте их в холодильнике (6–10 ч), чтобы ледяная банка не попала в горячую воду. Процеживайте не отжимая, тогда настойка будет прозрачнее."});
+Object.assign(strings.en,{safetyShort:"Heating alcohol: use compatible equipment, never seal tightly, and keep away from ignition sources.",methodChoice:"Choose a method",prepLabel:"Preparation",finishLabel:"Finishing",frozenLabel:"Frozen berries",frozenStep:"Frozen berries work well. Weigh them frozen and skip crushing: ice has already split the skins, so color and flavor come out faster. For the traditional method add them straight from the freezer with any juice and start tasting a few days early. For sous vide thaw them in the refrigerator first (6–10 h) so an ice-cold jar never goes into hot water. Strain without pressing for a clearer infusion."});
 const t=k=>strings[lang][k];
-const url=(recipe,view)=>{let p=new URLSearchParams({lang});if(recipe){p.set("recipe",recipe);if(!recipes.some(r=>r.slug===recipe&&isCold(r))&&volume!==BASE_ML)p.set("ml",String(volume))}if(veganMode)p.set("vegan","1");if(view)p.set("view",view);return "?"+p};
-const catUrl=()=>{let p=new URLSearchParams({lang});if(query)p.set("q",query);if(filter)p.set("temp",filter);if(veganMode)p.set("vegan","1");return "?"+p};
+// Internal links carry the language only; jar, headspace and units come from storage.
+const url=(recipe,view)=>{let p=new URLSearchParams({lang});if(recipe)p.set("recipe",recipe);if(view)p.set("view",view);return "?"+p};
+const catUrl=()=>{let p=new URLSearchParams({lang});if(query)p.set("q",query);if(filter)p.set("temp",filter);return "?"+p};
+let cat={},jars=[],prefs=null,refresh=null;
+const store=(()=>{try{const s=localStorage;s.getItem("infusion-prefs");return s}catch{return {getItem:()=>null,setItem(){}}}})();
+const slugNow=()=>new URLSearchParams(location.search).get("recipe")||undefined;
 const isCold=r=>r.type==='cold';
 const infusions=()=>recipes.filter(r=>!isCold(r));
 const coldTime=r=>r.minutes+' '+(lang==='ru'?'мин':'min');
@@ -45,107 +50,131 @@ if(list.length>1){main.addEventListener("touchstart",e=>{x0=e.touches[0].clientX
 show(0)}
 function wireImages(){root.querySelectorAll("img[data-slug]").forEach(img=>img.addEventListener("error",()=>{let r=recipes.find(x=>x.slug===img.dataset.slug);if(r){img.src=artwork(r);img.alt=r.name[lang]+" — "+t("illustration");let c=$("#credit");if(c)c.textContent=t("illustration")}}, {once:true}))}
 function table(list){return '<div class="table-wrap"><table><thead><tr>'+["recipe","temperature","duration","traditional"].map(k=>'<th scope="col">'+t(k)+'</th>').join("")+'</tr></thead><tbody>'+list.map(r=>'<tr><td><a href="'+url(r.slug)+'">'+esc(r.name[lang])+'</a></td><td>'+temp(r)+'</td><td>'+hours(r)+'</td><td>'+esc(r.regular[lang])+'</td></tr>').join("")+'</tbody></table></div>'}
-function cards(){let terms=query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);let list=recipes.filter(r=>(!filter||(filter==='cold'?isCold(r):!isCold(r)&&String(r.temp)===filter))&&terms.every(s=>[r.slug,r.name.ru,r.name.en,...r.ingredients.ru,...r.ingredients.en].join(" ").toLocaleLowerCase().includes(s)));$("#count").textContent=t("found")+": "+list.length+" / "+recipes.length;$("#grid").innerHTML=list.length?list.map(r=>'<a class="recipe-card" href="'+url(r.slug)+'">'+image(r)+'<div class="card-body"><span class="number">NO. '+String(r.id).padStart(2,"0")+'</span><h3>'+esc(r.name[lang])+'</h3><div class="meta"><span class="chip">'+(isCold(r)?coldLabel():temp(r))+'</span><span class="chip reg">'+(isCold(r)?coldTime(r):hours(r))+'</span></div></div></a>').join(""):'<p class="empty">'+t("empty")+'</p>';wireImages()}
+function cards(){let terms=query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);let list=recipes.filter(r=>(!filter||(filter==='cold'?isCold(r):!isCold(r)&&String(r.temp)===filter))&&terms.every(s=>haystack(r).includes(s)));$("#count").textContent=t("found")+": "+list.length+" / "+recipes.length;$("#grid").innerHTML=list.length?list.map(r=>'<a class="recipe-card" href="'+url(r.slug)+'">'+image(r)+'<div class="card-body"><span class="number">NO. '+String(r.id).padStart(2,"0")+'</span><h3>'+esc(r.name[lang])+'</h3><div class="meta"><span class="chip">'+(isCold(r)?coldLabel():temp(r))+'</span><span class="chip reg">'+(isCold(r)?coldTime(r):hours(r))+'</span></div></div></a>').join(""):'<p class="empty">'+t("empty")+'</p>';wireImages()}
 function catalog(){root.innerHTML='<section class="hero"><p class="eyebrow">'+t("eyebrow")+'</p><h1>'+t("title")+'</h1><p class="lede">'+t("intro")+'</p></section><div class="controls"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="'+t("search")+'" placeholder="'+t("search")+'" value="'+esc(query)+'"></label><select id="filter" aria-label="'+t("temperature")+'"><option value="">'+t("all")+'</option>'+[...new Set(infusions().map(r=>r.temp))].sort((a,b)=>a-b).map(n=>'<option value="'+n+'" '+(String(n)===filter?'selected':'')+'>'+temp({temp:n})+'</option>').join("")+'<option value="cold" '+(filter==="cold"?"selected":"")+'>'+coldLabel()+'</option></select></div><p id="count" class="count" aria-live="polite"></p><section class="grid" id="grid"></section>'+note();$("#search").addEventListener("input",e=>{query=e.target.value;history.replaceState(null,"",catUrl());cards()});$("#filter").addEventListener("change",e=>{filter=e.target.value;history.replaceState(null,"",catUrl());cards()});cards()}
-
-
-function veganControl(){
-  return '<label class="vegan-control" for="vegan-toggle"><span class="vegan-label"><strong>'+t("vegan")+'</strong><span id="vegan-status">'+t(veganMode?"veganOn":"veganOff")+'</span></span><input type="checkbox" role="switch" id="vegan-toggle" aria-label="'+t("vegan")+'" aria-describedby="vegan-status" '+(veganMode?'checked':'')+'><span class="vegan-track" aria-hidden="true"></span></label>';
-}
-function veganGuidance(){
-  return '<details id="vegan-guidance" class="vegan-guidance" '+(veganMode?'':'hidden')+'><summary>'+t("veganInfo")+'</summary><p>'+t("veganHelp")+'</p><p>'+t("veganNote")+'</p><a href="https://vegan.org/vegan-faq/do-you-accept-products-that-contain-refined-sugar" target="_blank" rel="noopener">'+t("veganSource")+'</a> · <a href="https://vegan.org/vegan-faq/clarifying-agents" target="_blank" rel="noopener">'+(lang==="ru"?"Осветлители":"Clarifying agents")+'</a></details>';
-}
 function recipeSafety(){
   return '<details class="recipe-safety"><summary>'+t("safetyShort")+'</summary><p><strong>'+t("safetyTitle")+'</strong></p><p>'+t("safety")+'</p></details>';
 }
-function ingredientRows(r){
-  return r.ingredients[lang].map((s,i)=>'<li class="ingredient-row"><label class="ingredient-check"><input type="checkbox"> <span data-ingredient-index="'+i+'">'+esc(ingredientText(r,i,lang,volume,veganMode,veganChoices))+'</span></label><div data-vegan-options="'+i+'" class="vegan-options" hidden></div></li>').join("");
-}
-const alternativeNames={
- ru:{agave:"Сироп агавы",maple:"Кленовый сироп",sugar:"Веганский сахар",beet:"Свекловичный сахар",verified:"Веганский аналог"},
- en:{agave:"Agave syrup",maple:"Maple syrup",sugar:"Vegan sugar",beet:"Beet sugar",verified:"Vegan equivalent"}
-};
-function refreshVegan(r,resetChanged=false){
-  $("#vegan-status").textContent=t(veganMode?"veganOn":"veganOff");
-  $("#vegan-guidance").hidden=!veganMode;
-  $("#recipe-prep").textContent=preparation(r,lang,veganMode);
-  root.querySelectorAll("[data-ingredient-index]").forEach(el=>{
-    const i=Number(el.dataset.ingredientIndex), next=ingredientText(r,i,lang,volume,veganMode,veganChoices);
-    if(resetChanged&&el.textContent!==next)el.closest("label").querySelector("input").checked=false;
-    el.textContent=next;
-  });
-  root.querySelectorAll("[data-vegan-options]").forEach(el=>{
-    const i=Number(el.dataset.veganOptions), opts=veganMode?alternatives(r,i,lang):[];
-    el.hidden=!opts.length;
-    if(!opts.length){el.innerHTML="";return}
-    const chosen=chosenAlternative(r,i,lang,veganChoices);
-    el.innerHTML=(opts.length>1?'<label class="alternative-label" for="vegan-option-'+i+'">'+t("veganChoose")+'</label><select id="vegan-option-'+i+'" data-vegan-choice="'+i+'">'+opts.map((o,j)=>'<option value="'+o.id+'" '+(o.id===chosen.id?'selected':'')+'>'+esc(alternativeNames[lang][o.id]||o.id)+'</option>').join("")+'</select>':'')+'<p>'+(opts.length>1&&chosen.id===opts[0].id?'<strong>'+t("veganRecommended")+' · </strong>':'')+esc(chosen.note)+'</p>';
-  });
-}
-function syncVeganUrl(){
-  const p=new URLSearchParams(location.search);
-  if(veganMode){p.set("vegan","1");const encoded=encodeChoices(veganChoices);if(encoded)p.set("vopts",encoded);else p.delete("vopts")}
-  else {p.delete("vegan");p.delete("vopts")}
-  history.replaceState(null,"","?"+p);
-  root.querySelectorAll("details a[href]").forEach(link=>{const q=new URLSearchParams(link.search);if(q.has("recipe")){if(veganMode)q.set("vegan","1");else q.delete("vegan");q.delete("vopts");link.href="?"+q}});
-  $("#home").href=catUrl();$("#catalog-nav").href=catUrl();$("#temps-nav").href=url(null,"temperatures");
-  const back=root.querySelector(".breadcrumb a");if(back)back.href=catUrl();
-}
-function wireVegan(r){
-  $("#vegan-toggle").addEventListener("change",e=>{veganMode=e.target.checked;refreshVegan(r,true);syncVeganUrl()});
-  root.querySelector(".ingredients-panel").addEventListener("change",e=>{
-    if(!e.target.matches("[data-vegan-choice]"))return;
-    const i=Number(e.target.dataset.veganChoice);
-    veganChoices[i]=e.target.value;refreshVegan(r,true);syncVeganUrl();
-    $("#vegan-option-"+i)?.focus();
-  });
-  refreshVegan(r);
-}
 
-function calculator(){
-  return '<div class="calculator" role="group" aria-label="'+t("calculator")+'"><div class="volume-heading"><label for="liquor-volume">'+t("liquorVolume")+'</label><output id="volume-display" for="liquor-volume">'+volumeLabel(volume,lang)+'</output></div><input id="liquor-volume" type="range" min="0" max="'+(VOLUMES.length-1)+'" step="1" value="'+volumeIndex(volume)+'" aria-valuetext="'+volumeLabel(volume,lang)+'"><div class="volume-marks" aria-hidden="true">'+VOLUMES.map((n,i)=>'<span style="left:'+(i/(VOLUMES.length-1)*100)+'%" class="'+(i===0?"first":i===VOLUMES.length-1?"last":"")+(n===volume?" active":"")+'" data-volume-mark="'+n+'">'+volumeMark(n,lang,i===VOLUMES.length-1)+'</span>').join("")+'</div><div class="volume-foot"><span id="volume-factor"></span><button type="button" id="volume-reset" title="500 ml" aria-label="'+t("reset")+' · '+volumeLabel(BASE_ML,lang)+'">'+t("reset")+'</button></div><details class="calculator-help"><summary>'+t("scaleShort")+'</summary><p>'+t("scaleNote")+'</p></details></div>';
+// Ingredient rows: icon of the resolved ingredient (SVG, emoji as fallback) and the rendered amount.
+const emojiIcon=id=>'<span class="ingredient-icon" aria-hidden="true">'+esc(cat[id]?.emoji||"•")+'</span>';
+const iconHtml=id=>cat[id]?.svg?'<img class="ingredient-icon" src="./icons/ingredients/'+esc(id)+'.svg" alt="" width="20" height="20">':emojiIcon(id);
+function wireIcons(){root.querySelectorAll("img.ingredient-icon").forEach(img=>img.addEventListener("error",()=>{const id=(img.getAttribute("src").match(/([a-z0-9-]+)\.svg$/)||[])[1];img.outerHTML=emojiIcon(id)},{once:true}))}
+const rowText=(rows,r,i)=>rowLabel(rows[i],r.ingredients[i],cat,{lang,system:prefs.units});
+function rowsHtml(r,rows){return r.ingredients.map((row,i)=>'<li class="ingredient-row" data-row="'+esc(row.id)+'"><label class="ingredient-check"><input type="checkbox"> '+iconHtml(rows[i].id)+'<span class="ingredient-text" data-ingredient-index="'+i+'">'+esc(rowText(rows,r,i))+'</span></label></li>').join("")}
+function refreshRows(r,rows){root.querySelectorAll("[data-ingredient-index]").forEach(el=>{el.textContent=rowText(rows,r,Number(el.dataset.ingredientIndex))})}
+// Catalogue search: the as-written rows in metric units, in both languages.
+const searchText=new Map();
+function haystack(r){if(!searchText.has(r.slug))searchText.set(r.slug,[r.slug,r.name.ru,r.name.en,...r.ingredients.flatMap(row=>["ru","en"].map(l=>rowLabel(resolveRow(row,cat,{}),row,cat,{lang:l,system:"metric"})))].join(" ").toLocaleLowerCase());return searchText.get(r.slug)}
+
+// Units switch in the header.
+function unitsButtons(){for(const u of SYSTEMS){const b=$("#units-"+u);b.textContent=t({metric:"unitsMetric",us:"unitsUs",cups:"unitsCups"}[u]);b.setAttribute("aria-pressed",String(prefs?.units===u))}$("#units").setAttribute("aria-label",t("units"))}
+const syncUrl=()=>history.replaceState(null,"",prefsToSearch(prefs,location.search)||location.pathname);
+
+// Jar panel (infusions).
+const FLOZ_ML=29.57, MARKS=[1,2,5,10,25];
+const jarOf=()=>prefs.jar==="recipe"?null:prefs.jar==="custom"?customJar(prefs.customMl):jars.find(j=>j.id===prefs.jar);
+const jarName=j=>j.custom?t("customJar").replace("…","")+", "+volumeText([j.brimMl,j.brimMl]):j.name[lang]+(j.estimate?t("estimate"):"");
+// Keep numbers with their units on one line in the panel ("1858 мл", "1 л + 110 мл").
+const nb=s=>s.replace(/(\d) (?=\S)/g,"$1\u00a0");
+const liquid=(qty,system)=>formatAmount({qty,unit:"ml",ing:{kind:"liquid"},role:"base",system,lang});
+// Litres from 1000 ml in metric ("1,76–1,96 л"); fl oz or cups otherwise.
+function volumeText([lo,hi]){
+  if(prefs.units!=="metric")return liquid([lo,hi],prefs.units);
+  const l=lang==="ru"?"л":"L",one=v=>v>=1000?formatNumber(Math.round(v/10)/100,lang)+" "+l:formatNumber(Math.round(v/10)*10,lang)+" "+t("ml");
+  const a=one(lo),b=one(hi);if(a===b)return b;
+  return a.split(" ")[1]===b.split(" ")[1]?a.split(" ")[0]+"–"+b:a+" – "+b;
 }
-function wireCalculator(r){
-  const slider=$("#liquor-volume");
-  function update(value, writeUrl=true){
-    volume=normalizeVolume(value);
-    slider.value=String(volumeIndex(volume));
-    slider.style.setProperty("--fill",(volumeIndex(volume)/(VOLUMES.length-1)*100)+"%");
-    slider.setAttribute("aria-valuetext",volumeLabel(volume,lang));
-    $("#volume-display").textContent=volumeLabel(volume,lang);
-    root.querySelectorAll("[data-volume-mark]").forEach(mark=>mark.classList.toggle("active",Number(mark.dataset.volumeMark)===volume));
-    $("#volume-factor").textContent=new Intl.NumberFormat(lang,{maximumFractionDigits:2}).format(volume/BASE_ML)+"× · "+t("scaleMultiplier");
-    refreshVegan(r);
-    root.querySelectorAll("details a[href]").forEach(link=>{
-      const p=new URLSearchParams(link.search);
-      if(p.has("recipe")){if(volume===BASE_ML)p.delete("ml");else p.set("ml",String(volume));link.href="?"+p}
-    });
-    if(writeUrl){const p=new URLSearchParams(location.search);if(volume===BASE_ML)p.delete("ml");else p.set("ml",String(volume));history.replaceState(null,"","?"+p)}
+function headInfo(jar,head,usable){
+  const vol=prefs.units==="metric"?formatNumber(Math.round(usable),lang)+" "+t("ml"):liquid(usable,prefs.units);
+  if(jar.custom)return lang==="ru"?"Под линией "+vol:vol+" below the line";
+  const d=depthForHeadspace(jar.profile,head/100);
+  const depth=prefs.units==="us"?formatNumber(Math.round(d/2.54*100)/100,lang)+"″":formatNumber(Math.round(d*10)/10,lang)+(lang==="ru"?" см":" cm");
+  return lang==="ru"?"≈ "+depth+" от края · под линией "+vol:"≈ "+depth+" below the rim · "+vol+" below the line";
+}
+function jarPanel(){
+  return '<div class="calculator" role="group" aria-label="'+t("jarLabel")+'">'
+  +'<div class="jar-row"><label for="jar">'+t("jarLabel")+'</label><select id="jar"><option value="recipe">'+t("asWritten")+'</option>'+jars.map(j=>'<option value="'+esc(j.id)+'">'+esc(jarName(j))+'</option>').join("")+'<option value="custom">'+t("customJar")+'</option></select></div>'
+  +'<div class="custom-row" id="custom-row" hidden><label for="custom-ml" id="custom-label"></label><input id="custom-ml" type="number" inputmode="numeric" step="1"><p class="small">'+t("customHelp")+'</p></div>'
+  +'<div class="headspace-row" id="headspace-row"><div class="headspace-control"><div class="headspace-heading"><label for="headspace">'+t("headspace")+'</label><output id="headspace-value" for="headspace"></output></div><input id="headspace" type="range" min="0" max="30" step="1"><div class="headspace-marks" aria-hidden="true">'+MARKS.map(n=>'<span class="m'+n+'" data-mark="'+n+'" style="left:'+(n/30*100).toFixed(2)+'%">'+n+'</span>').join("")+'</div></div><p class="headspace-info" id="headspace-info"></p><button type="button" class="jar-mini" id="jar-view"></button></div>'
+  +'<div class="jar-lines"><p id="vodka-line" class="vodka-line"></p><p id="finished-line" hidden></p><p id="solids-note" class="jar-note" hidden>'+t("solidsNote")+'</p><p id="sous-vide-hint" class="jar-note" hidden>'+t("svHint")+'</p></div>'
+  +'<details class="calculator-help"><summary>'+t("calcHelpTitle")+'</summary><p>'+t("calcHelp")+'</p></details></div>';
+}
+const jarDialog=()=>'<dialog class="jar-dialog" id="jar-dialog" aria-labelledby="jar-dialog-title"><h2 id="jar-dialog-title"></h2><div class="jar-full" id="jar-full"></div><p class="small">'+t("jarHelp")+'</p><form method="dialog"><button type="submit">'+t("close")+'</button></form></dialog>';
+function updateDialog(jar){if(!jar)return;$("#jar-dialog-title").textContent=jarName(jar);$("#jar-full").innerHTML=jarSvg(jar,prefs.headspace/100,{lang,size:"full",units:prefs.units})}
+function updatePanel(r){
+  const jar=jarOf(),head=prefs.headspace,us=prefs.units==="us";
+  const batch=computeBatch({recipe:r,cat,jar,headspace:head/100,choices:prefs.choices});
+  $("#jar").value=prefs.jar;
+  $("#custom-row").hidden=prefs.jar!=="custom";
+  const input=$("#custom-ml");
+  $("#custom-label").textContent=t("customMl")+", "+t(us?"floz":"ml");
+  input.min=us?"4":"100";input.max=us?"338":"10000";
+  if(document.activeElement!==input)input.value=String(us?Math.round(prefs.customMl/FLOZ_ML):prefs.customMl);
+  $("#headspace-row").hidden=!jar;
+  if(jar){
+    const slider=$("#headspace");slider.value=String(head);slider.setAttribute("aria-valuetext",formatNumber(head,lang)+" %");
+    $("#headspace-value").textContent=formatNumber(head,lang)+" %";
+    root.querySelectorAll("[data-mark]").forEach(m=>m.classList.toggle("active",Number(m.dataset.mark)===head));
+    $("#headspace-info").textContent=nb(headInfo(jar,head,batch.usableMl));
+    const mini=$("#jar-view");mini.innerHTML=jarSvg(jar,head/100,{lang,size:"mini",units:prefs.units});
+    const svg=mini.querySelector("svg");mini.setAttribute("aria-label",t("jarView")+". "+svg.getAttribute("aria-label"));svg.setAttribute("aria-hidden","true");
+    if($("#jar-dialog").open)updateDialog(jar);
   }
-  slider.addEventListener("input",e=>update(volumeFromIndex(e.target.value)));
-  $("#volume-reset").addEventListener("click",()=>update(BASE_ML));
-  update(volume,false);
+  const bi=r.ingredients.findIndex(x=>x.role==="base"),bottles=formatBottles(bottleSplit(Math.round(batch.liquorMl/10)*10),lang);
+  $("#vodka-line").textContent=nb(bi<0?"":rowText(batch.rows,r,bi)+(bottles?" · "+bottles:""));
+  const fin=$("#finished-line");fin.hidden=!batch.finishedMl;fin.textContent=batch.finishedMl?t("finished")+" "+nb(volumeText(batch.finishedMl)):"";
+  $("#solids-note").hidden=batch.limit!=="solids";
+  $("#sous-vide-hint").hidden=!(jar&&head<5);
+  $("#frozen-step").hidden=!batch.rows.some(x=>x.form==="frozen");
+  refreshRows(r,batch.rows);
+}
+function wirePanel(r){
+  const changed=()=>{savePrefs(store,prefs,r.slug);syncUrl();updatePanel(r)};
+  $("#jar").addEventListener("change",e=>{prefs.jar=e.target.value;changed()});
+  const custom=final=>e=>{
+    const v=Number(e.target.value),us=prefs.units==="us",ml=Math.round(us?v*FLOZ_ML:v);
+    if(e.target.value!==""&&ml>=100&&ml<=10000){prefs.customMl=ml;changed()}
+    if(final){e.target.blur();updatePanel(r)}
+  };
+  $("#custom-ml").addEventListener("input",custom(false));
+  $("#custom-ml").addEventListener("change",custom(true));
+  $("#headspace").addEventListener("input",e=>{prefs.headspace=Number(e.target.value);changed()});
+  const dialog=$("#jar-dialog");
+  $("#jar-view").addEventListener("click",()=>{updateDialog(jarOf());dialog.showModal()});
+  dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
+  refresh=()=>{savePrefs(store,prefs,r.slug);syncUrl();updatePanel(r)};
+  syncUrl();updatePanel(r);
 }
 
 function detail(r){
   if(isCold(r))return coldDetail(r);
   const peers=recipes.filter(x=>x.temp===r.temp&&x.slug!==r.slug);
-  root.innerHTML='<div class="recipe-page"><div class="breadcrumb"><a href="'+catUrl()+'">'+t("back")+'</a></div><article><section class="detail"><header class="recipe-heading"><p class="eyebrow">RECIPE / '+String(r.id).padStart(2,"0")+'</p><h1>'+esc(r.name[lang])+'</h1></header>'+gallery(r)+'<div class="stats"><div class="stat"><span>'+t("sv")+'</span><strong>'+temp(r)+'</strong></div><div class="stat"><span>'+t("duration")+'</span><strong>'+hours(r)+'</strong></div><div class="stat" style="grid-column:1/-1"><span>'+t("traditional")+'</span><strong>'+esc(r.regular[lang])+'</strong></div></div></section>'+recipeSafety()+'<div class="sections"><section class="panel ingredients-panel"><div class="ingredients-heading"><h2>'+t("ingredients")+'</h2>'+veganControl()+'</div>'+veganGuidance()+calculator()+'<ul>'+ingredientRows(r)+'</ul></section><section class="panel"><h2>'+t("instructions")+'</h2><div class="prep-flow"><div><strong>'+t("prepLabel")+'</strong><p class="prep-step" id="recipe-prep">'+esc(preparation(r,lang,veganMode))+'</p></div>'+(r.frozen?'<div><strong>'+t("frozenLabel")+'</strong><p class="prep-step">'+t("frozenStep")+'</p></div>':'')+'<div><strong>'+t("methodChoice")+'</strong><div class="method-options"><div class="method-option"><h3>'+t("traditional")+'</h3><p>'+t("coldStep")+'</p><strong>'+esc(r.regular[lang])+'</strong></div><div class="method-option"><h3>'+t("sv")+'</h3><p>'+t("warmStep")+'</p><strong>'+temp(r)+' · '+hours(r)+'</strong></div></div></div><div><strong>'+t("finishLabel")+'</strong><p class="prep-step">'+t("finish")+'</p></div></div></section></div><details class="compatible"><summary>'+t("compatible")+' · '+temp(r)+' ('+peers.length+')</summary>'+(peers.length?table(peers):'<p class="small">'+t("noMatches")+'</p>')+'</details></article></div>';
-  wireImages();wireGallery(r);wireVegan(r);wireCalculator(r);document.title=r.name[lang]+" · Infusion Lab";
+  const batch=computeBatch({recipe:r,cat,jar:jarOf(),headspace:prefs.headspace/100,choices:prefs.choices});
+  root.innerHTML='<div class="recipe-page"><div class="breadcrumb"><a href="'+catUrl()+'">'+t("back")+'</a></div><article><section class="detail"><header class="recipe-heading"><p class="eyebrow">RECIPE / '+String(r.id).padStart(2,"0")+'</p><h1>'+esc(r.name[lang])+'</h1></header>'+gallery(r)+'<div class="stats"><div class="stat"><span>'+t("sv")+'</span><strong>'+temp(r)+'</strong></div><div class="stat"><span>'+t("duration")+'</span><strong>'+hours(r)+'</strong></div><div class="stat" style="grid-column:1/-1"><span>'+t("traditional")+'</span><strong>'+esc(r.regular[lang])+'</strong></div></div></section>'+recipeSafety()+'<div class="sections"><section class="panel ingredients-panel"><div class="ingredients-heading"><h2>'+t("ingredients")+'</h2></div>'+jarPanel()+'<ul>'+rowsHtml(r,batch.rows)+'</ul></section><section class="panel"><h2>'+t("instructions")+'</h2><div class="prep-flow"><div><strong>'+t("prepLabel")+'</strong><p class="prep-step" id="recipe-prep">'+esc(prepText(r,cat,prefs.choices,lang))+'</p></div><div id="frozen-step" hidden><strong>'+t("frozenLabel")+'</strong><p class="prep-step">'+t("frozenStep")+'</p></div><div><strong>'+t("methodChoice")+'</strong><div class="method-options"><div class="method-option"><h3>'+t("traditional")+'</h3><p>'+t("coldStep")+'</p><strong>'+esc(r.regular[lang])+'</strong></div><div class="method-option"><h3>'+t("sv")+'</h3><p>'+t("warmStep")+'</p><strong>'+temp(r)+' · '+hours(r)+'</strong></div></div></div><div><strong>'+t("finishLabel")+'</strong><p class="prep-step">'+t("finish")+'</p></div></div></section></div><details class="compatible"><summary>'+t("compatible")+' · '+temp(r)+' ('+peers.length+')</summary>'+(peers.length?table(peers):'<p class="small">'+t("noMatches")+'</p>')+'</details></article>'+jarDialog()+'</div>';
+  wireImages();wireGallery(r);wireIcons();wirePanel(r);document.title=r.name[lang]+" · Infusion Lab";
 }
+// Cold drinks: the same rows scaled by servings (k = servings / base servings), no jar.
 function coldDetail(r){
   const label=lang==="ru"?"Порции":"Servings", tips=lang==="ru"?"Как сделать гуще":"How to make it thicker", vegan=lang==="ru"?"Веганский":"Vegan";
   const initial=Number(new URLSearchParams(location.search).get("servings"));
   let servings=[1,2,3,4].includes(initial)?initial:r.servings;
-  root.innerHTML='<div class="recipe-page"><div class="breadcrumb"><a href="'+catUrl()+'">'+t("back")+'</a></div><article><section class="detail"><header class="recipe-heading"><p class="eyebrow">'+esc(coldLabel()+" / "+vegan)+'</p><h1>'+esc(r.name[lang])+'</h1></header>'+gallery(r)+'<div class="stats"><div class="stat"><span>'+t("duration")+'</span><strong>'+coldTime(r)+'</strong></div><div class="stat"><span>'+label+'</span><strong id="serving-count">'+servings+'</strong></div></div></section><div class="sections"><section class="panel ingredients-panel"><div class="ingredients-heading"><h2>'+t("ingredients")+'</h2><span class="chip">'+vegan+'</span></div><div class="calculator"><label for="servings">'+label+'</label> <select id="servings">'+[1,2,3,4].map(n=>'<option value="'+n+'" '+(n===servings?'selected':'')+'>'+n+'</option>').join("")+'</select></div><ul>'+r.ingredients[lang].map((s,i)=>'<li class="ingredient-row"><label class="ingredient-check"><input type="checkbox"> <span data-ingredient-index="'+i+'">'+esc(scaleIngredient(s,servings*250,lang))+'</span></label></li>').join("")+'</ul></section><section class="panel"><h2>'+t("instructions")+'</h2><p class="prep-step">'+esc(r.prep[lang])+'</p><h3>'+tips+'</h3><ul>'+r.tips[lang].map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul></section></div></article></div>';
+  const rows=()=>{const k=servings/r.servings;return r.ingredients.map(row=>{const x=resolveRow(row,cat,prefs.choices);return {...x,qty:row.measure==="taste"?x.qty:Array.isArray(x.qty)?x.qty.map(v=>v*k):x.qty*k}})};
+  root.innerHTML='<div class="recipe-page"><div class="breadcrumb"><a href="'+catUrl()+'">'+t("back")+'</a></div><article><section class="detail"><header class="recipe-heading"><p class="eyebrow">'+esc(coldLabel()+" / "+vegan)+'</p><h1>'+esc(r.name[lang])+'</h1></header>'+gallery(r)+'<div class="stats"><div class="stat"><span>'+t("duration")+'</span><strong>'+coldTime(r)+'</strong></div><div class="stat"><span>'+label+'</span><strong id="serving-count">'+servings+'</strong></div></div></section><div class="sections"><section class="panel ingredients-panel"><div class="ingredients-heading"><h2>'+t("ingredients")+'</h2><span class="chip">'+vegan+'</span></div><div class="calculator"><label for="servings">'+label+'</label> <select id="servings">'+[1,2,3,4].map(n=>'<option value="'+n+'" '+(n===servings?'selected':'')+'>'+n+'</option>').join("")+'</select></div><ul>'+rowsHtml(r,rows())+'</ul></section><section class="panel"><h2>'+t("instructions")+'</h2><p class="prep-step">'+esc(prepText(r,cat,prefs.choices,lang))+'</p><h3>'+tips+'</h3><ul>'+r.tips[lang].map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul></section></div></article></div>';
   $("#servings").addEventListener("change",e=>{
     servings=Number(e.target.value);$("#serving-count").textContent=servings;
-    root.querySelectorAll("[data-ingredient-index]").forEach(el=>{el.textContent=scaleIngredient(r.ingredients[lang][Number(el.dataset.ingredientIndex)],servings*250,lang);el.closest("label").querySelector("input").checked=false});
+    refreshRows(r,rows());root.querySelectorAll(".ingredient-check input").forEach(c=>{c.checked=false});
     const q=new URLSearchParams(location.search);if(servings===r.servings)q.delete("servings");else q.set("servings",String(servings));history.replaceState(null,"","?"+q);
   });
-  wireImages();wireGallery(r);document.title=r.name[lang]+" · Infusion Lab";
+  refresh=()=>{savePrefs(store,prefs,r.slug);refreshRows(r,rows())};
+  wireImages();wireGallery(r);wireIcons();document.title=r.name[lang]+" · Infusion Lab";
 }
 function temps(){let groups=[...new Set(infusions().map(r=>r.temp))].sort((a,b)=>a-b);root.innerHTML='<section class="hero"><p class="eyebrow">SOUS VIDE / '+infusions().length+'</p><h1>'+t("tableTitle")+'</h1><p class="lede">'+t("tableIntro")+'</p></section>'+note()+groups.map(n=>{let list=recipes.filter(r=>r.temp===n);return '<details class="table-group" open><summary>'+temp({temp:n})+' · '+list.length+' '+t("count")+'</summary>'+table(list)+'</details>'}).join("");document.title=t("tableTitle")+" · Infusion Lab"}
-function render(){document.documentElement.lang=lang;document.title=t("title")+" · Infusion Lab";$("#ru").setAttribute("aria-pressed",String(lang==="ru"));$("#en").setAttribute("aria-pressed",String(lang==="en"));$("#catalog-nav").textContent=t("catalog");$("#temps-nav").textContent=t("temps");$("#catalog-nav").href=catUrl();$("#home").href=catUrl();$("#temps-nav").href=url(null,"temperatures");let p=new URLSearchParams(location.search),slug=p.get("recipe");if(slug){let r=recipes.find(x=>x.slug===slug);if(r)detail(r);else root.innerHTML='<p class="empty">'+t("notFound")+' · <a href="'+catUrl()+'">'+t("back")+'</a></p>'}else if(p.get("view")==="temperatures")temps();else catalog()}
+function render(){document.documentElement.lang=lang;document.title=t("title")+" · Infusion Lab";$("#ru").setAttribute("aria-pressed",String(lang==="ru"));$("#en").setAttribute("aria-pressed",String(lang==="en"));$("#catalog-nav").textContent=t("catalog");$("#temps-nav").textContent=t("temps");$("#catalog-nav").href=catUrl();$("#home").href=catUrl();$("#temps-nav").href=url(null,"temperatures");let p=new URLSearchParams(location.search),slug=p.get("recipe");refresh=null;prefs=loadPrefs(store,location.search,jars.map(j=>j.id),slug||undefined);unitsButtons();if(slug){let r=recipes.find(x=>x.slug===slug);if(r)detail(r);else root.innerHTML='<p class="empty">'+t("notFound")+' · <a href="'+catUrl()+'">'+t("back")+'</a></p>'}else if(p.get("view")==="temperatures")temps();else catalog()}
 for(const l of ["ru","en"])$("#"+l).addEventListener("click",()=>{lang=l;try{localStorage.setItem("infusion-lang",l)}catch{}let p=new URLSearchParams(location.search);p.set("lang",l);history.replaceState(null,"","?"+p);if(recipes.length)render()});
-try{const [r,p]=await Promise.all([fetch("./recipes.json").then(r=>{if(!r.ok)throw Error("recipes");return r.json()}),fetch("./photos.json").then(r=>r.ok?r.json():{}).catch(()=>({}))]);recipes=r;photos=p;render()}catch(e){root.textContent=t("failed");console.error(e)}
+for(const u of SYSTEMS)$("#units-"+u).addEventListener("click",()=>{if(!prefs)return;prefs.units=u;unitsButtons();if(refresh)refresh();else savePrefs(store,prefs,slugNow())});
+const getJson=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
+let data=null;
+try{data=await Promise.all([getJson("./recipes.json"),fetch("./photos.json").then(r=>r.ok?r.json():{}).catch(()=>({})),getJson("./ingredients.json"),getJson("./jars.json")])}catch(e){root.textContent=t("failed");console.error(e)}
+// Rendering errors (e.g. missing catalogue data in computeBatch) are not caught: they belong in the console.
+if(data){[recipes,photos,cat,jars]=data;render()}

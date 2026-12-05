@@ -42,14 +42,18 @@ try {
   const url = base + "?recipe=horseradish&lang=en";
   await page.goto(url);
   await page.waitForFunction(() => navigator.serviceWorker.controller);
-  await page.locator("#vegan-toggle").waitFor();
+  await page.locator("#jar").waitFor();
   const cdp = await context.newCDPSession(page);
   assert.deepEqual((await cdp.send("Page.getInstallabilityErrors")).installabilityErrors, []);
   await page.evaluate(() => caches.open("other-app"));
   await context.setOffline(true);
   await page.reload();
-  await page.locator("#vegan-toggle").check();
-  assert.equal(await page.locator("#vegan-toggle").isChecked(), true);
+  await page.locator("#jar").selectOption("jar-1l");
+  assert.equal(await page.locator("#jar").inputValue(), "jar-1l");
+  // Ingredient icons are requested by plain path and must come from the precache offline.
+  await page.waitForFunction(() => [...document.querySelectorAll("img.ingredient-icon")]
+    .every(img => img.complete && img.naturalWidth > 0));
+  assert.ok(await page.locator("img.ingredient-icon").count() > 0);
   await context.setOffline(false);
   release = "bbbbbbbbbbbb";
   corrupt = true;
@@ -67,7 +71,7 @@ try {
   assert.equal(await update(), "redundant");
   corrupt = false;
   assert.equal(await update(), "installed");
-  assert.equal(await page.locator("#vegan-toggle").isChecked(), true);
+  assert.equal(await page.locator("#jar").inputValue(), "jar-1l");
   const other = await context.newPage();
   await other.goto(url);
   assert.match(await other.locator('script[src*="app.js"]').getAttribute("src"), /aaaaaaaaaaaa/);
@@ -81,7 +85,7 @@ try {
   assert.ok(await probe.evaluate(() => caches.has("other-app")));
   await context.setOffline(true);
   await probe.goto(url);
-  await probe.locator("#vegan-toggle").waitFor();
+  await probe.locator("#jar").waitFor();
   assert.match(await probe.locator('script[src*="app.js"]').getAttribute("src"), /bbbbbbbbbbbb/);
   console.log("Installability, offline deep links, failed and successful multi-tab updates passed.");
 } finally {

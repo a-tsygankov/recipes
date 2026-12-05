@@ -1,19 +1,57 @@
 :root{color-scheme:light;--bg:#f4efe7;--paper:#fffcf7;--ink:#252822;--muted:#62655a;--line:#ded7cb;--accent:#a34529;--green:#3e5546;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5}a{color:var(--green);text-underline-offset:3px}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #a34529;outline-offset:4px}.shell{max-width:1200px;padding:0 28px;margin:auto}.top{position:sticky;top:0;z-index:5;background:#f4efe7f5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav{min-height:70px;display:flex;align-items:center;gap:28px;justify-content:space-between}.brand{font-size:13px;letter-spacing:.12em;text-decoration:none;color:var(--ink);white-space:nowrap}.brandmark{border-radius:5px;vertical-align:middle;margin-right:5px}.nav nav{display:flex;gap:20px;flex-wrap:wrap}.nav nav a{text-decoration:none;font-size:14px;font-weight:650}.languages{display:flex;border:1px solid var(--line);border-radius:30px;padding:3px;gap:2px}.languages button{border:0;border-radius:24px;background:transparent;padding:6px 12px;font-size:13px;font-weight:700}.languages button[aria-pressed=true]{background:var(--green);color:white}.hero{padding:58px 0 30px;max-width:780px}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.14em;font-weight:750;text-transform:uppercase;margin:0 0 12px}h1,h2,h3,p{margin-top:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.08}h1{font-size:clamp(38px,6.5vw,72px);letter-spacing:-.035em;margin-bottom:20px}h2{font-size:clamp(27px,4vw,38px);margin-bottom:16px}.lede{max-width:66ch;color:var(--muted);font-size:17px}.controls{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 16px}.search{flex:1 1 280px;display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 15px}.search input{width:100%;border:0;background:transparent;min-width:0;outline:none}.controls select{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 16px}.count{font-size:14px;color:var(--muted);margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}.recipe-card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}.recipe-card:hover{transform:translateY(-3px);border-color:#aa9e8b}.photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e5ddcf}.card-body{padding:18px}.card-body h3{font-family:Georgia,serif;font-size:22px;font-weight:500;line-height:1.2;margin:9px 0 12px}.number{font-size:11px;color:var(--muted);letter-spacing:.12em}.meta{display:flex;gap:7px;flex-wrap:wrap}.chip{display:inline-flex;background:#e9eee7;color:#324f3d;padding:5px 9px;border-radius:5px;font-size:12px;font-weight:700}.chip.reg{background:#eee8dd;color:#5a5143}.breadcrumb{padding:28px 0 18px;font-size:14px}.detail{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:34px;align-items:start}.detail figure{margin:0}.detail .photo{border-radius:18px;aspect-ratio:4/3}.credit{font-size:12px;color:var(--muted);margin:8px 0;overflow-wrap:anywhere}.detail h1{font-size:clamp(35px,5vw,59px)}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}.stat span{font-size:12px;color:var(--muted);display:block}.stat strong{font-size:22px;display:block;margin-top:3px}.sections{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;margin:32px 0}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px}.panel ul,.panel ol{padding-left:21px;margin:0}.panel li{padding:5px 0}.panel li:has(input){list-style:none;display:flex;gap:10px;align-items:flex-start}.panel input[type=checkbox]{accent-color:var(--green);margin-top:5px}.panel label:has(input:checked){text-decoration:line-through;color:var(--muted)}.panel label{display:flex;gap:10px}.note{margin:28px 0;background:#eee5d6;border-left:3px solid var(--accent);padding:15px 19px;color:#574b3d;font-size:14px;border-radius:0 8px 8px 0}.note p:last-child{margin-bottom:0}details{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:16px 0 24px;padding:16px 20px}summary{cursor:pointer;font-weight:700;padding:4px 0}.table-wrap{overflow-x:auto;margin-top:12px}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}td a{font-weight:650}tr:last-child td{border-bottom:0}.table-group{margin:0 0 24px}.footer{display:flex;justify-content:space-between;margin-top:60px;padding-top:20px;padding-bottom:24px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.empty{padding:32px 0;color:var(--muted)}.small{font-size:13px;color:var(--muted)}@media(max-width:700px){.shell{padding-left:16px;padding-right:16px}.nav{gap:10px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}.nav nav{order:3;width:100%;padding-bottom:4px;gap:20px}.hero{padding:36px 0 16px}.detail,.sections{grid-template-columns:1fr;gap:18px}.panel{padding:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-body{padding:12px}.card-body h3{font-size:18px}.chip{font-size:11px;padding:4px 6px}.recipe-card{border-radius:12px}.detail figure{order:0}.top{position:static}}@media(max-width:340px){.grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-/* Responsive, labelled liquor-volume calculator */
+/* Units switch in the header, next to RU/EN */
+.units{display:flex;border:1px solid var(--line);border-radius:30px;padding:3px;gap:2px;margin-left:auto}
+.units button{border:0;border-radius:24px;background:transparent;padding:6px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.units button[aria-pressed=true]{background:var(--green);color:white}
+.nav .languages{margin-left:-16px}
+@media(max-width:700px){
+ .nav:after{content:"";order:2;flex-basis:100%;margin-top:-10px}
+ .nav nav{order:3;width:auto;flex:1 1 auto;gap:14px}
+ .nav .languages{order:1;margin-left:auto}
+ .units{order:4}
+}
+@media(max-width:400px){.units button,.languages button{padding:6px 7px;font-size:12px}.nav nav{gap:10px}.nav nav a{font-size:13px}}
+@media(max-width:350px){.nav{column-gap:6px}.nav nav{gap:8px}.units button,.languages button{padding:5px 6px}}
+
+/* Jar calculator panel */
 .calculator{margin:0 0 20px;padding:16px;background:#f4efe7;border:1px solid var(--line);border-radius:12px}
-.calculator h3{font-size:15px;font-weight:700;margin:0 0 12px;color:var(--green)}
-.volume-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
-.volume-heading output{font-size:25px;font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--green)}
-#liquor-volume{display:block;width:100%;height:32px;margin:8px 0 0;accent-color:var(--green);cursor:pointer}
-.volume-marks{position:relative;height:25px;margin:0 10px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-.volume-marks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
-.volume-marks span.first{transform:translateX(-10%)}.volume-marks span.last{transform:translateX(-75%)}
-.volume-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
-#volume-reset{background:none;border:0;padding:5px 0;color:var(--green);text-decoration:underline;text-underline-offset:3px}
-.calculator .small{margin:10px 0 0}
+.calculator .small{margin:6px 0 0}
+.ingredients-panel .calculator{container:jar/inline-size}
 .ingredients-panel ul{padding-left:0}
-@media(max-width:400px){.calculator{padding:12px}.volume-heading output{font-size:21px}}
+.recipe-page [hidden]{display:none!important}
+.jar-row{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.jar-row label,.headspace-heading label,.custom-row label{font-size:14px;font-weight:650;white-space:nowrap}
+.jar-row select{flex:1 1 150px;min-width:0;max-width:100%;min-height:44px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px}
+.custom-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px}
+.custom-row input{width:120px;min-height:44px;font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.custom-row p{flex:1 1 100%;margin:0}
+.headspace-row{display:grid;grid-template-columns:minmax(0,1fr) 170px;grid-template-areas:"control mini" "info mini";align-items:start;gap:0 16px;margin-top:10px}
+.headspace-control{grid-area:control;min-width:0}
+.headspace-heading{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.headspace-heading output{font-size:21px;font-weight:750;line-height:1.2;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
+#headspace{display:block;width:100%;height:44px;margin:0;accent-color:var(--green);cursor:pointer;touch-action:pan-y}
+.headspace-marks{position:relative;height:18px;margin:-6px 8px 0;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.headspace-marks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.headspace-marks .m1{transform:translateX(-80%)}
+.headspace-marks .m2{transform:translateX(-20%)}
+.headspace-marks span.active{color:var(--green);font-weight:800}
+.headspace-info{grid-area:info;margin:4px 0 0;font-size:12px;color:var(--muted)}
+.jar-mini{grid-area:mini;align-self:center;width:100%;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--paper);cursor:zoom-in}
+.jar-mini svg{display:block;width:100%;height:auto}
+.jar-lines{margin-top:10px;font-size:14px}
+.jar-lines p{margin:0 0 6px}
+.vodka-line{font-weight:700;color:var(--green)}
+.jar-note{font-size:13px;color:#574b3d;background:#eee5d6;border-left:3px solid var(--accent);padding:6px 10px;border-radius:0 8px 8px 0}
+.jar-dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink)}
+.jar-dialog::backdrop{background:#25282299}
+.jar-dialog h2{font-size:22px;margin:0 0 8px}
+.jar-full svg{display:block;width:100%;height:auto;max-height:62vh}
+.jar-dialog form{display:flex;justify-content:flex-end;margin:8px 0 0}
+.jar-dialog button{min-height:44px;padding:0 20px;border:0;border-radius:22px;background:var(--green);color:#fff;font-weight:700}
+/* Narrow panel (phones, and the two-column page from 761 px): slider full width, the info beside the mini jar. */
+@container jar (max-width:420px){.headspace-row{grid-template-columns:minmax(0,1fr) 112px;grid-template-areas:"control control" "info mini";gap:4px 12px}.headspace-info{align-self:center;font-size:13px}}
+@media(max-width:400px){.calculator{padding:12px}}
 
 /* Recipe detail: mobile-first hierarchy, compact controls, accessible targets. */
 .recipe-page .detail{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"photo heading" "photo timing";gap:12px 30px;align-items:start}
@@ -30,47 +68,24 @@
 .recipe-page .breadcrumb{padding:18px 0 14px}
 .recipe-safety{background:#eee5d6;border:0;border-left:3px solid var(--accent);border-radius:0 9px 9px 0;padding:10px 13px;margin:18px 0;color:#574b3d;font-size:13px}
 .recipe-safety summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:650;padding:0;list-style:none}
-.recipe-safety summary::-webkit-details-marker,.vegan-guidance summary::-webkit-details-marker,.calculator-help summary::-webkit-details-marker{display:none}
-.recipe-safety summary:after,.vegan-guidance summary:after,.calculator-help summary:after{content:"+";margin-left:auto;flex:none;font-size:19px;font-weight:500}
-.recipe-safety[open] summary:after,.vegan-guidance[open] summary:after,.calculator-help[open] summary:after{content:"−"}
+.recipe-safety summary::-webkit-details-marker,.calculator-help summary::-webkit-details-marker{display:none}
+.recipe-safety summary:after,.calculator-help summary:after{content:"+";margin-left:auto;flex:none;font-size:19px;font-weight:500}
+.recipe-safety[open] summary:after,.calculator-help[open] summary:after{content:"−"}
 .recipe-safety p{margin:7px 0 2px}
 .ingredients-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
 .ingredients-heading h2{margin:0;flex:1 1 auto;min-width:0}
-.panel .vegan-control{display:inline-flex;align-items:center;justify-content:flex-end;gap:10px;flex:0 0 auto;min-height:44px;cursor:pointer;position:relative;padding:2px 0;color:var(--ink);text-decoration:none}
-.panel .vegan-control:has(input:checked){text-decoration:none;color:var(--green)}
-.vegan-label{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;gap:2px}
-.vegan-label strong{font-size:14px;font-weight:700}
-#vegan-status{font-size:11px;color:var(--muted);white-space:nowrap}
-.vegan-track{position:relative;width:48px;height:28px;flex:none;border-radius:20px;background:#777b70;transition:background .15s}
-.vegan-track:after{content:"";position:absolute;width:22px;height:22px;top:3px;left:3px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px #0002}
-.panel .vegan-control input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
-.vegan-control input:checked+.vegan-track{background:var(--green)}
-.vegan-control input:checked+.vegan-track:after{transform:translateX(20px)}
-.vegan-control input:focus-visible+.vegan-track{outline:3px solid var(--accent);outline-offset:3px}
-.vegan-guidance{font-size:13px;color:var(--muted);padding:0 10px;margin:0 0 12px;background:#eff2eb;border:1px solid #d9e2d6;border-radius:9px}
-.vegan-guidance summary,.calculator-help summary{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;list-style:none;padding:0}
-.vegan-guidance p{margin:4px 0 8px}.vegan-guidance a{display:inline-block;margin-bottom:8px}
+.calculator-help summary{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;list-style:none;padding:0}
 .recipe-page .calculator{margin:0 0 10px;padding:12px 14px;background:#f4efe7}
-.recipe-page .volume-heading{min-height:28px}
-.recipe-page .volume-heading output{font-size:23px}
-.recipe-page #liquor-volume{height:44px;margin:0;touch-action:pan-y}
-.recipe-page .volume-marks{height:20px;font-size:11px;margin:0 9px}
-.recipe-page .volume-marks span.active{color:var(--green);font-weight:800}
-.recipe-page .volume-foot{gap:4px 10px}
-.recipe-page #volume-reset{min-height:44px;padding:0}
-.calculator-help{padding:0;margin:0;border:0;background:transparent;font-size:12px;color:var(--muted);border-radius:0}
+.calculator-help{padding:0;margin:4px 0 0;border:0;background:transparent;font-size:12px;color:var(--muted);border-radius:0}
 .calculator-help p{margin:0 0 5px}
 .recipe-page .ingredients-panel ul{padding:0;margin:0;list-style:none}
 .panel li.ingredient-row{display:block;padding:0;border-bottom:1px solid #ebe5dc}
 .panel li.ingredient-row:last-child{border-bottom:0}
-.panel .ingredient-check{display:flex;align-items:center;gap:11px;min-height:44px;padding:7px 0;cursor:pointer}
+.panel .ingredient-check{display:flex;align-items:center;gap:10px;min-height:44px;padding:7px 0;cursor:pointer}
 .panel .ingredient-check input{width:19px;height:19px;flex:none;margin:0;accent-color:var(--green)}
 .panel .ingredient-check span{overflow-wrap:normal;word-break:normal;hyphens:none;min-width:0}
-.vegan-options{margin:0 0 10px 29px;padding:8px 10px;border-left:2px solid #78947e;background:#eff2eb;border-radius:0 8px 8px 0;min-width:0}
-.vegan-options p{margin:4px 0 0;font-size:12px;color:var(--muted);overflow-wrap:normal}
-.vegan-options select{width:100%;max-width:100%;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:7px;font-size:14px;min-height:44px}
-.vegan-options .alternative-label{display:block;font-size:12px;color:var(--green);margin-bottom:4px}
-.vegan-guidance[hidden],.vegan-options[hidden]{display:none!important}
+.ingredient-icon{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:none;font-size:17px;line-height:1}
+img.ingredient-icon{object-fit:contain}
 .prep-flow{display:grid;gap:12px}
 .prep-step{margin:0}
 .method-options{display:grid;gap:8px}
@@ -92,42 +107,23 @@
  .recipe-page .panel{padding:14px}
  .recipe-page .panel h2{font-size:27px}
  .recipe-page .calculator{padding:10px 12px}
- .recipe-page .volume-heading output{font-size:21px}
- .recipe-page .volume-marks{font-size:10px}
  .recipe-page .recipe-safety{margin:12px 0}
  .recipe-page .breadcrumb{padding:12px 0}
 }
 @media(max-width:350px){
  .ingredients-heading{gap:6px}
  .recipe-page .panel h2{font-size:24px}
- .vegan-label strong{font-size:13px}
- #vegan-status{font-size:10px}
- .panel .vegan-control{gap:6px}
- .recipe-page .volume-marks{font-size:9px}
+ .headspace-marks{font-size:10px}
 }
 
 /* Bilingual typography: preserve complete words; reflow controls before squeezing labels. */
 body{word-break:normal;overflow-wrap:normal;hyphens:none}
-h1,h2,h3,button,label,summary,.chip,.stat strong,.stat span,.nav a,.vegan-options p{
+h1,h2,h3,button,label,summary,.chip,.stat strong,.stat span,.nav a{
   word-break:normal;overflow-wrap:normal;hyphens:none
 }
 .ingredients-heading h2{flex:1 0 auto;min-width:min-content;max-width:100%;white-space:nowrap}
-.panel .vegan-control{max-width:100%;flex-shrink:0}
-.vegan-label{min-width:max-content}
-.vegan-label strong,#vegan-status{white-space:nowrap;word-break:keep-all}
-.vegan-track{flex-shrink:0}
-.recipe-page .volume-heading{flex-wrap:wrap}
-.recipe-page .volume-heading label{min-width:min-content}
-.recipe-page .volume-heading output,.recipe-page .volume-marks span,#volume-reset{white-space:nowrap;flex-shrink:0}
-.recipe-page .volume-foot{flex-wrap:wrap}
-.recipe-page .vegan-options select{font-size:16px}
 @media(max-width:480px){
- .ingredients-heading{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
  .ingredients-heading h2{font-size:clamp(24px,6.5vw,27px)}
- .panel .vegan-control{width:100%;justify-content:space-between;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#f4efe7}
- .vegan-label{align-items:flex-start}
- .vegan-label strong{font-size:14px}
- #vegan-status{font-size:12px}
 }
 /* Recipe photo gallery */
 .gallery{margin:0}
