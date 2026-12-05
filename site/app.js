@@ -53,7 +53,7 @@ show(0)}
 function wireImages(){root.querySelectorAll("img[data-slug]").forEach(img=>img.addEventListener("error",()=>{let r=recipes.find(x=>x.slug===img.dataset.slug);if(r){img.src=artwork(r);img.alt=r.name[lang]+" — "+t("illustration");let c=$("#credit");if(c)c.textContent=t("illustration")}}, {once:true}))}
 function table(list){return '<div class="table-wrap"><table><thead><tr>'+["recipe","temperature","duration","traditional"].map(k=>'<th scope="col">'+t(k)+'</th>').join("")+'</tr></thead><tbody>'+list.map(r=>'<tr><td><a href="'+url(r.slug)+'">'+esc(r.name[lang])+'</a></td><td>'+temp(r)+'</td><td>'+hours(r)+'</td><td>'+esc(r.regular[lang])+'</td></tr>').join("")+'</tbody></table></div>'}
 function cards(){let terms=query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);let list=recipes.filter(r=>(!filter||(filter==='cold'?isCold(r):!isCold(r)&&String(r.temp)===filter))&&terms.every(s=>haystack(r).includes(s)));$("#count").textContent=t("found")+": "+list.length+" / "+recipes.length;$("#grid").innerHTML=list.length?list.map(r=>'<a class="recipe-card" href="'+url(r.slug)+'">'+image(r)+'<div class="card-body"><span class="number">NO. '+String(r.id).padStart(2,"0")+'</span><h3>'+esc(r.name[lang])+'</h3><div class="meta"><span class="chip">'+(isCold(r)?coldLabel():temp(r))+'</span><span class="chip reg">'+(isCold(r)?coldTime(r):hours(r))+'</span></div></div></a>').join(""):'<p class="empty">'+t("empty")+'</p>';wireImages()}
-function catalog(){root.innerHTML='<section class="hero"><p class="eyebrow">'+t("eyebrow")+'</p><h1>'+t("title")+'</h1><p class="lede">'+t("intro")+'</p></section><div class="controls"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="'+t("search")+'" placeholder="'+t("search")+'" value="'+esc(query)+'"></label><select id="filter" aria-label="'+t("temperature")+'"><option value="">'+t("all")+'</option>'+[...new Set(infusions().map(r=>r.temp))].sort((a,b)=>a-b).map(n=>'<option value="'+n+'" '+(String(n)===filter?'selected':'')+'>'+temp({temp:n})+'</option>').join("")+'<option value="cold" '+(filter==="cold"?"selected":"")+'>'+coldLabel()+'</option></select></div><p id="count" class="count" aria-live="polite"></p><section class="grid" id="grid"></section>'+note();$("#search").addEventListener("input",e=>{query=e.target.value;history.replaceState(null,"",catUrl());cards()});$("#filter").addEventListener("change",e=>{filter=e.target.value;history.replaceState(null,"",catUrl());cards()});cards()}
+function catalog(){root.innerHTML='<section class="hero"><p class="eyebrow">'+t("eyebrow")+'</p><h1>'+t("title")+'</h1><p class="lede">'+t("intro")+'</p></section><div class="controls"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="'+t("search")+'" placeholder="'+t("search")+'" value="'+esc(query)+'"></label><select id="filter" aria-label="'+t("temperature")+'"><option value="">'+t("all")+'</option>'+[...new Set(infusions().map(r=>r.temp))].sort((a,b)=>a-b).map(n=>'<option value="'+n+'" '+(String(n)===filter?'selected':'')+'>'+temp({temp:n})+'</option>').join("")+'<option value="cold" '+(filter==="cold"?"selected":"")+'>'+coldLabel()+'</option></select></div><p id="count" class="count" aria-live="polite"></p><section class="grid" id="grid"></section>'+note();$("#search").addEventListener("input",e=>{query=e.target.value;cards();replaceUrl(catUrl())});$("#filter").addEventListener("change",e=>{filter=e.target.value;cards();replaceUrl(catUrl())});cards()}
 function recipeSafety(){
   return '<details class="recipe-safety"><summary>'+t("safetyShort")+'</summary><p><strong>'+t("safetyTitle")+'</strong></p><p>'+t("safety")+'</p></details>';
 }
@@ -119,7 +119,16 @@ function haystack(r){if(!searchText.has(r.slug))searchText.set(r.slug,[r.slug,r.
 
 // Units switch in the header.
 function unitsButtons(){for(const u of SYSTEMS){const b=$("#units-"+u);b.textContent=t({metric:"unitsMetric",us:"unitsUs",cups:"unitsCups"}[u]);b.setAttribute("aria-pressed",String(prefs?.units===u))}$("#units").setAttribute("aria-label",t("units"))}
-const syncUrl=()=>history.replaceState(null,"",prefsToSearch(prefs,location.search)||location.pathname);
+// WebKit throws SecurityError after 100 replaceState calls in a short window: a lost URL update must never stop the page.
+const replaceUrl=u=>{try{history.replaceState(null,"",u)}catch{}};
+const syncUrl=()=>replaceUrl(prefsToSearch(prefs,location.search)||location.pathname);
+// Slider drags and keystrokes write the URL once they pause (trailing, 300 ms); other changes write it at once.
+let urlTimer=0;
+const syncUrlSoon=()=>{clearTimeout(urlTimer);urlTimer=setTimeout(()=>{urlTimer=0;syncUrl()},300)};
+const syncUrlNow=()=>{clearTimeout(urlTimer);urlTimer=0;syncUrl()};
+// A pending write goes out before anything reads the URL (language switch, reload): URL values win over storage.
+const flushUrl=()=>{if(urlTimer)syncUrlNow()};
+addEventListener("pagehide",flushUrl);
 
 // Jar panel (infusions).
 const FLOZ_ML=29.57, MARKS=[1,2,5,10,25];
@@ -180,21 +189,24 @@ function updatePanel(r){
   updateRecipe(r,batch.rows);
 }
 function wirePanel(r){
-  const changed=()=>{savePrefs(store,prefs,r.slug);syncUrl();updatePanel(r)};
+  // The panel updates first, so a failing storage or URL write cannot freeze the amounts.
+  const changed=(soon=false)=>{updatePanel(r);savePrefs(store,prefs,r.slug);if(soon)syncUrlSoon();else syncUrlNow()};
   $("#jar").addEventListener("change",e=>{prefs.jar=e.target.value;changed()});
   const custom=final=>e=>{
     const v=Number(e.target.value),us=prefs.units==="us",ml=Math.round(us?v*FLOZ_ML:v);
-    if(e.target.value!==""&&ml>=100&&ml<=10000){prefs.customMl=ml;changed()}
+    if(e.target.value!==""&&ml>=100&&ml<=10000){prefs.customMl=ml;changed(!final)}
     if(final){e.target.blur();updatePanel(r)}
   };
   $("#custom-ml").addEventListener("input",custom(false));
   $("#custom-ml").addEventListener("change",custom(true));
-  $("#headspace").addEventListener("input",e=>{prefs.headspace=Number(e.target.value);changed()});
+  // Keyboard steps fire both input and change in WebKit, so neither writes the URL at once.
+  $("#headspace").addEventListener("input",e=>{prefs.headspace=Number(e.target.value);changed(true)});
   const dialog=$("#jar-dialog");
   $("#jar-view").addEventListener("click",()=>{updateDialog(jarOf());dialog.showModal()});
-  dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
-  refresh=()=>{savePrefs(store,prefs,r.slug);syncUrl();updatePanel(r)};
-  syncUrl();updatePanel(r);
+  // Close on a click on the backdrop only: the dialog's own padding is also e.target===dialog.
+  dialog.addEventListener("click",e=>{if(e.target!==dialog)return;const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()});
+  refresh=()=>{updatePanel(r);savePrefs(store,prefs,r.slug);syncUrlNow()};
+  updatePanel(r);syncUrlNow();
 }
 
 function detail(r){
@@ -214,15 +226,15 @@ function coldDetail(r){
   $("#servings").addEventListener("change",e=>{
     servings=Number(e.target.value);$("#serving-count").textContent=servings;
     updateRecipe(r,rows());root.querySelectorAll(".ingredient-check input").forEach(c=>{c.checked=false});
-    const q=new URLSearchParams(location.search);if(servings===r.servings)q.delete("servings");else q.set("servings",String(servings));history.replaceState(null,"","?"+q);syncUrl();
+    const q=new URLSearchParams(location.search);if(servings===r.servings)q.delete("servings");else q.set("servings",String(servings));replaceUrl("?"+q);syncUrlNow();
   });
-  refresh=()=>{savePrefs(store,prefs,r.slug);syncUrl();updateRecipe(r,rows())};
+  refresh=()=>{updateRecipe(r,rows());savePrefs(store,prefs,r.slug);syncUrlNow()};
   wireImages();wireGallery(r);wireIcons();wireRows(r);updateRecipe(r,rows());document.title=r.name[lang]+" · Infusion Lab";
 }
 function temps(){let groups=[...new Set(infusions().map(r=>r.temp))].sort((a,b)=>a-b);root.innerHTML='<section class="hero"><p class="eyebrow">SOUS VIDE / '+infusions().length+'</p><h1>'+t("tableTitle")+'</h1><p class="lede">'+t("tableIntro")+'</p></section>'+note()+groups.map(n=>{let list=recipes.filter(r=>r.temp===n);return '<details class="table-group" open><summary>'+temp({temp:n})+' · '+list.length+' '+t("count")+'</summary>'+table(list)+'</details>'}).join("");document.title=t("tableTitle")+" · Infusion Lab"}
 function render(){document.documentElement.lang=lang;document.title=t("title")+" · Infusion Lab";$("#ru").setAttribute("aria-pressed",String(lang==="ru"));$("#en").setAttribute("aria-pressed",String(lang==="en"));$("#catalog-nav").textContent=t("catalog");$("#temps-nav").textContent=t("temps");$("#catalog-nav").href=catUrl();$("#home").href=catUrl();$("#temps-nav").href=url(null,"temperatures");let p=new URLSearchParams(location.search),slug=p.get("recipe");refresh=null;prefs=loadPrefs(store,location.search,jars.map(j=>j.id),slug||undefined);unitsButtons();if(slug){let r=recipes.find(x=>x.slug===slug);if(r)detail(r);else root.innerHTML='<p class="empty">'+t("notFound")+' · <a href="'+catUrl()+'">'+t("back")+'</a></p>'}else if(p.get("view")==="temperatures")temps();else catalog()}
-for(const l of ["ru","en"])$("#"+l).addEventListener("click",()=>{lang=l;try{localStorage.setItem("infusion-lang",l)}catch{}let p=new URLSearchParams(location.search);p.set("lang",l);history.replaceState(null,"","?"+p);if(recipes.length)render()});
-for(const u of SYSTEMS)$("#units-"+u).addEventListener("click",()=>{if(!prefs)return;prefs.units=u;unitsButtons();if(refresh)refresh();else{savePrefs(store,prefs,slugNow());syncUrl()}});
+for(const l of ["ru","en"])$("#"+l).addEventListener("click",()=>{flushUrl();lang=l;try{localStorage.setItem("infusion-lang",l)}catch{}let p=new URLSearchParams(location.search);p.set("lang",l);replaceUrl("?"+p);if(recipes.length)render()});
+for(const u of SYSTEMS)$("#units-"+u).addEventListener("click",()=>{if(!prefs)return;prefs.units=u;unitsButtons();if(refresh)refresh();else{savePrefs(store,prefs,slugNow());syncUrlNow()}});
 const getJson=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
 let data=null;
 try{data=await Promise.all([getJson("./recipes.json"),fetch("./photos.json").then(r=>r.ok?r.json():{}).catch(()=>({})),getJson("./ingredients.json"),getJson("./jars.json")])}catch(e){root.textContent=t("failed");console.error(e)}

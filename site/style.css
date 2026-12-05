@@ -4,6 +4,8 @@
 .units{display:flex;border:1px solid var(--line);border-radius:30px;padding:3px;gap:2px;margin-left:auto}
 .units button{border:0;border-radius:24px;background:transparent;padding:6px 10px;font-size:13px;font-weight:700;white-space:nowrap}
 .units button[aria-pressed=true]{background:var(--green);color:white}
+/* 44 px touch targets for the header switches (README); the pill padding shrinks on narrow phones instead. */
+.units button,.languages button{min-height:44px;min-width:44px}
 .nav .languages{margin-left:-16px}
 @media(max-width:700px){
  .nav:after{content:"";order:2;flex-basis:100%;margin-top:-10px}
@@ -12,7 +14,7 @@
  .units{order:4}
 }
 @media(max-width:400px){.units button,.languages button{padding:6px 7px;font-size:12px}.nav nav{gap:10px}.nav nav a{font-size:13px}}
-@media(max-width:350px){.nav{column-gap:6px}.nav nav{gap:8px}.units button,.languages button{padding:5px 6px}}
+@media(max-width:350px){.nav{column-gap:4px}.nav nav{gap:6px}.units button,.languages button{padding:5px 4px}.units,.languages{padding:0;gap:0}}
 
 /* Jar calculator panel */
 .calculator{margin:0 0 20px;padding:16px;background:#f4efe7;border:1px solid var(--line);border-radius:12px}
@@ -38,7 +40,7 @@
 .headspace-marks span.active{color:var(--green);font-weight:800}
 .headspace-info{grid-area:info;margin:4px 0 0;font-size:12px;color:var(--muted)}
 .jar-mini{grid-area:mini;align-self:center;width:100%;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--paper);cursor:zoom-in}
-.jar-mini svg{display:block;width:100%;height:auto}
+.jar-mini svg{display:block;width:100%;height:110px}
 .jar-lines{margin-top:10px;font-size:14px}
 .jar-lines p{margin:0 0 6px}
 .vodka-line{font-weight:700;color:var(--green)}
@@ -50,7 +52,7 @@
 .jar-dialog form{display:flex;justify-content:flex-end;margin:8px 0 0}
 .jar-dialog button{min-height:44px;padding:0 20px;border:0;border-radius:22px;background:var(--green);color:#fff;font-weight:700}
 /* Narrow panel (phones, and the two-column page from 761 px): slider full width, the info beside the mini jar. */
-@container jar (max-width:420px){.headspace-row{grid-template-columns:minmax(0,1fr) 112px;grid-template-areas:"control control" "info mini";gap:4px 12px}.headspace-info{align-self:center;font-size:13px}}
+@container jar (max-width:420px){.headspace-row{grid-template-columns:minmax(0,1fr) 112px;grid-template-areas:"control control" "info mini";gap:4px 12px}.headspace-info{align-self:center;font-size:13px}.jar-mini svg{height:84px}}
 @media(max-width:400px){.calculator{padding:12px}}
 
 /* Recipe detail: mobile-first hierarchy, compact controls, accessible targets. */

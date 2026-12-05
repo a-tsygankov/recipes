@@ -51,3 +51,7 @@ test("custom jar reproduces the requested volume", () => {
     assert.ok(Math.abs(profileVolume(j.profile) - ml) / ml < 0.01);
   }
 });
+
+test("every preset's brimMl is its rounded profile volume (panel, fill and drawing agree)", () => {
+  for (const j of jars) assert.equal(j.brimMl, Math.round(profileVolume(j.profile)), j.id);
+});

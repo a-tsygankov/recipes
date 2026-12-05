@@ -7,30 +7,40 @@ import { customJar } from "../site/jar.mjs";
 const jars = JSON.parse(readFileSync(new URL("../site/jars.json", import.meta.url), "utf8"));
 const wm64 = jars.find(j => j.id === "ball-wm-64");
 
-test("mini svg is inline markup with a viewBox and the line's depth and volume", () => {
+const label = s => s.match(/aria-label="([^"]*)"/)[1];
+
+test("mini svg is inline markup with a viewBox; its aria-label states the line's depth and volume", () => {
   const s = jarSvg(wm64, 0.05, { lang: "ru", size: "mini" });
   assert.ok(s.startsWith("<svg"));
   assert.match(s, /viewBox="/);
-  assert.match(s, /2,[12] см/);
-  assert.ok(s.includes("1858 мл"));
+  assert.match(label(s), /2,[12] см/);
+  assert.ok(label(s).includes("1858 мл"));
   assert.match(s, /role="img"/);
-  assert.match(s, /aria-label="[^"]*5 %/);
+  assert.match(label(s), /5 %/);
   assert.doesNotMatch(s, /<\?xml/);
   assert.doesNotMatch(s.slice(0, s.indexOf(">")), /\s(width|height)=/);
 });
 
+test("mini drawing has no text labels (the info line says it); the full one keeps them", () => {
+  for (const jar of [wm64, customJar(1500)]) {
+    assert.doesNotMatch(jarSvg(jar, 0.05, { lang: "ru", size: "mini", units: "us" }), /<text/, jar.id);
+    assert.match(jarSvg(jar, 0.05, { lang: "ru", size: "full", units: "us" }), /<text/, jar.id);
+  }
+});
+
 test("english labels use cm and ml with a decimal point", () => {
-  const s = jarSvg(wm64, 0.05, { lang: "en", size: "mini" });
-  assert.match(s, /2\.[12] cm/);
-  assert.ok(s.includes("1858 ml"));
+  const s = jarSvg(wm64, 0.05, { lang: "en", size: "full" });
+  assert.match(s, />2\.[12] cm</);
+  assert.ok(s.includes(">1858 ml<"));
   assert.doesNotMatch(s, /см|мл/);
+  assert.match(label(jarSvg(wm64, 0.05, { lang: "en", size: "mini" })), /2\.[12] cm below the rim, 1858 ml below the line/);
 });
 
 test("us units add inches and fluid ounces", () => {
-  const s = jarSvg(wm64, 0.05, { lang: "en", size: "mini", units: "us" });
+  const s = jarSvg(wm64, 0.05, { lang: "en", size: "full", units: "us" });
   assert.match(s, /0\.8\d″/);
   assert.match(s, /fl oz/);
-  const r = jarSvg(wm64, 0.05, { lang: "ru", size: "mini", units: "us" });
+  const r = jarSvg(wm64, 0.05, { lang: "ru", size: "full", units: "us" });
   assert.match(r, /0,8\d″/);
 });
 
@@ -61,4 +71,10 @@ test("every preset renders without NaN at 0, 5 and 30 %", () => {
     const s = jarSvg(j, h, { lang: "en", size, units: "us" });
     assert.doesNotMatch(s, /NaN|undefined|Infinity/, `${j.id} ${h} ${size}`);
   }
+});
+
+test("the drawing labels the computed profile volume, not a stored brimMl", () => {
+  const jar = { ...wm64, brimMl: 1 };
+  const s = jarSvg(jar, 0.05, { lang: "ru", size: "full" });
+  assert.match(s, /aria-label="[^"]*под линией 1858 мл/);
 });

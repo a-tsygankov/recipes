@@ -50,6 +50,45 @@ for(const engine of [chromium,webkit]){
    assert.ok(markGap>0,"headspace marks overlap at "+width+"px: "+markGap);
    assert.equal(await page.locator(".recipe-safety").getAttribute("open"),null);
    assert.equal(await page.locator("#sous-vide-hint").isVisible(),false);
+   // Header switches are 44 px touch targets at every width.
+   const small=await page.locator(".units button,.languages button").evaluateAll(els=>els.map(e=>e.getBoundingClientRect()).filter(r=>r.width<44||r.height<44).length);
+   assert.equal(small,0,"header buttons under 44 px at "+width+"px");
+   if(width===375){
+    // WebKit throws SecurityError after 100 history.replaceState calls in 30 s; the amounts must keep updating anyway.
+    const slider=page.locator("#headspace");await slider.focus();await page.keyboard.press("Home");
+    const atZero=await vodka(page);
+    for(let i=0;i<65;i++){await page.keyboard.press("ArrowRight");await page.keyboard.press("ArrowLeft")}
+    await page.keyboard.press("End");
+    assert.equal(await page.locator("#headspace-value").innerText(),"30 %",engine.name()+": "+errors.join("; "));
+    const atThirty=await vodka(page);
+    assert.notEqual(atThirty,atZero,"amounts frozen after 130 slider input events");
+    await page.waitForFunction(()=>/head=30/.test(location.search),null,{timeout:5000});
+    const fresh=await browser.newPage({viewport:{width,height:900}});
+    await fresh.goto(base+"/?recipe=blueberry&lang=ru&jar=ball-wm-64&head=30&units=metric");
+    await fresh.locator("#jar").waitFor({state:"visible"});
+    assert.equal(atThirty,await vodka(fresh));
+    await fresh.close();
+    await page.keyboard.press("Home");await page.keyboard.press("ArrowRight");await page.keyboard.press("ArrowRight");await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowRight");await page.keyboard.press("ArrowRight");
+    assert.equal(await page.locator("#headspace").inputValue(),"5");
+    // A language switch right after a drag keeps the new value (the pending URL write goes out first).
+    await page.evaluate(()=>{const s=document.querySelector("#headspace");s.value="6";s.dispatchEvent(new Event("input",{bubbles:true}));document.querySelector("#en").click()});
+    await page.locator("#jar").waitFor({state:"visible"});
+    assert.equal(await page.locator("#headspace").inputValue(),"6");
+    await page.locator("#ru").click();await page.locator("#jar").waitFor({state:"visible"});
+    await page.locator("#headspace").focus();await page.keyboard.press("ArrowLeft");
+    assert.equal(await page.locator("#headspace").inputValue(),"5");
+    // The jar dialog stays open on a tap inside it (its padding too) and closes on the backdrop.
+    await page.locator("#jar-view").click();
+    const dialog=page.locator("#jar-dialog"),box=await dialog.boundingBox();
+    await page.mouse.click(box.x+4,box.y+4);
+    assert.equal(await dialog.evaluate(d=>d.open),true,"dialog closed by a tap on its padding");
+    await page.mouse.click(box.x+box.width/2,box.y+box.height-3);
+    assert.equal(await dialog.evaluate(d=>d.open),true,"dialog closed by a tap on its bottom padding");
+    await page.mouse.click(2,2);
+    assert.equal(await dialog.evaluate(d=>d.open),false,"backdrop tap did not close the dialog");
+    assert.deepEqual(errors,[]);
+   }
    if(width===430){await page.locator(".ingredients-heading").scrollIntoViewIfNeeded();await page.screenshot({path:"ui-test-artifacts/"+engine.name()+"-430-jar.png"});}
    await page.locator("#jar").selectOption("recipe");
    assert.equal(await vodka(page),"500 мл водки (40%)");

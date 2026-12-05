@@ -1,5 +1,5 @@
 // Inline SVG drawing of a jar with the headspace line(s). Pure: returns a string.
-import { radiusAt, depthForHeadspace } from "./jar.mjs";
+import { radiusAt, depthForHeadspace, profileVolume } from "./jar.mjs";
 import { formatNumber } from "./units.mjs";
 
 const INK = "#252822", LINE = "#ded7cb", GREEN = "#3e5546", PAPER = "#fffcf7";
@@ -21,7 +21,8 @@ const n1 = v => v.toFixed(1);
 export function jarSvg(jar, headspace, { lang = "ru", size = "mini", units = "metric" } = {}) {
   const L = lang === "ru" ? "ru" : "en", t = T[L];
   const p = jar.profile, full = size === "full", us = units === "us", custom = !!jar.custom;
-  const brim = jar.brimMl;
+  // The same brimful volume the panel and the fill use (stored brimMl is its rounded value).
+  const brim = profileVolume(p);
   const S = full ? 14 : 8;
   const fs = full ? 12 : 11;
   const maxR = Math.max(p.neckR, p.bodyR) + GLASS;
@@ -57,14 +58,14 @@ export function jarSvg(jar, headspace, { lang = "ru", size = "mini", units = "me
   const innerPath = `M${n1(X(-R(0)))} ${n1(Y(0))} ${side(inner, -1)} ${side(rev(inner), 1)} Z`;
 
   const o = [];
-  // labels
+  // Labels only in the full drawing: the mini one sits next to the info line that says the same.
   const lineCount = custom ? 2 : 3;
   const gap = fs + 2, spacing = lineCount * gap + 6;
   const labelX = CX + maxR * S + 22;
   let last = -1e9;
   for (const e of entries) { e.ly = Math.max(Y(e.d) + 4, last + spacing); last = e.ly; }
-  const bottom = Math.max(Y(p.depth + BOTTOM_GLASS), last + lineCount * gap) + 8;
-  const width = labelX + (full ? 170 : 150) + 4;
+  const bottom = full ? Math.max(Y(p.depth + BOTTOM_GLASS), last + lineCount * gap) + 8 : Y(p.depth + BOTTOM_GLASS) + 4;
+  const width = full ? labelX + 174 : CX + maxR * S + 8;
 
   o.push(`<path d="${outer}" fill="${GLASS_FILL}" stroke="${GLASS_EDGE}" stroke-width="1.2"/>`);
   o.push(`<path d="${innerPath}" fill="${PAPER}" stroke="${THREAD}" stroke-width="1"/>`);
@@ -88,6 +89,7 @@ export function jarSvg(jar, headspace, { lang = "ru", size = "mini", units = "me
     const col = e.cur ? GREEN : GLASS_EDGE, w = e.cur ? 2.2 : 1;
     const rx = R(e.d) + GLASS + 0.2;
     o.push(`<line x1="${n1(X(-R(e.d)))}" y1="${n1(Y(e.d))}" x2="${n1(X(rx))}" y2="${n1(Y(e.d))}" stroke="${col}" stroke-width="${w}"${e.cur ? "" : ' stroke-dasharray="4 3"'}/>`);
+    if (!full) continue;
     o.push(`<polyline points="${n1(X(rx))},${n1(Y(e.d))} ${n1(labelX - 6)},${n1(e.ly - fs * 0.35)} ${n1(labelX - 2)},${n1(e.ly - fs * 0.35)}" fill="none" stroke="${col}" stroke-width="1"/>`);
     const pct = `${formatNumber(Math.round(e.f * 1000) / 10, L)} ${t.pct}`;
     const lines = [];
