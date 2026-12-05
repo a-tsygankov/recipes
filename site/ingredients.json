@@ -1,0 +1,2190 @@
+{
+  "agave-syrup": {
+    "emoji": "🍯",
+    "gPerCup": 331,
+    "gPerTsp": 6.9,
+    "kind": "dissolves",
+    "measure": "weight",
+    "mlPerG": 0.71,
+    "name": {
+      "en": {
+        "one": "agave syrup",
+        "other": "agave syrup"
+      },
+      "ru": {
+        "acc": "сироп агавы",
+        "gen": "сиропа агавы",
+        "ins": "сиропом агавы",
+        "nom": "сироп агавы"
+      }
+    },
+    "source": "FDC 170277",
+    "svg": false,
+    "us": "cups",
+    "vegan": true
+  },
+  "allspice": {
+    "countStep": 1,
+    "emoji": "🟤",
+    "gPerPiece": 0.2,
+    "gPerTsp": 2,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "allspice berry",
+        "other": "allspice berries"
+      },
+      "ru": {
+        "acc": "душистый перец",
+        "few": "горошины душистого перца",
+        "gen": "душистого перца",
+        "ins": "душистым перцем",
+        "many": "горошин душистого перца",
+        "nom": "душистый перец",
+        "one": "горошина душистого перца"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "count",
+    "vegan": true
+  },
+  "apple": {
+    "countStep": 0.5,
+    "emoji": "🍎",
+    "gPerCup": 125,
+    "gPerPiece": 182,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "apple",
+        "other": "apples"
+      },
+      "ru": {
+        "acc": "яблоко",
+        "few": "яблока",
+        "gen": "яблока",
+        "ins": "яблоком",
+        "many": "яблок",
+        "nom": "яблоко",
+        "one": "яблоко"
+      }
+    },
+    "source": "FDC 171688",
+    "svg": false,
+    "us": "count",
+    "vegan": true
+  },
+  "apricot": {
+    "alts": [
+      {
+        "factor": 0.3333333333333333,
+        "note": {
+          "en": "Dried apricots are sweeter and more caramel-like; use a third of the weight and a little less sugar.",
+          "ru": "Курага слаще и карамельнее, пахнет сушёным; плода нужно втрое меньше, сахара можно убавить."
+        },
+        "to": "dried-apricot"
+      }
+    ],
+    "emoji": "🍑",
+    "gPerCup": 155,
+    "gPerPiece": 35,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "apricot",
+        "other": "apricots"
+      },
+      "ru": {
+        "acc": "абрикос",
+        "gen": "абрикоса",
+        "ins": "абрикосом",
+        "nom": "абрикос"
+      }
+    },
+    "source": "FDC 171697",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "basil": {
+    "alts": [
+      {
+        "factor": 0.1111111111111111,
+        "note": {
+          "en": "Dried basil tastes of hay and tea, without the fresh brightness.",
+          "ru": "Сушёный базилик пахнет сеном и чаем, свежей яркости нет."
+        },
+        "to": "dried-herbs",
+        "unit": "g"
+      }
+    ],
+    "countStep": 1,
+    "emoji": "🌿",
+    "gPerPiece": 0.5,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "basil leaf",
+        "other": "basil leaves"
+      },
+      "ru": {
+        "acc": "лист базилика",
+        "few": "листа базилика",
+        "gen": "листа базилика",
+        "ins": "листом базилика",
+        "many": "листьев базилика",
+        "nom": "лист базилика",
+        "one": "лист базилика"
+      }
+    },
+    "source": "FDC 172232",
+    "svg": false,
+    "us": "count",
+    "vegan": true
+  },
+  "beet-sugar": {
+    "emoji": "🍬",
+    "gPerCup": 200,
+    "gPerTsp": 4.2,
+    "kind": "dissolves",
+    "measure": "weight",
+    "mlPerG": 0.63,
+    "name": {
+      "en": {
+        "one": "beet sugar",
+        "other": "beet sugar"
+      },
+      "ru": {
+        "acc": "свекольный сахар",
+        "gen": "свекольного сахара",
+        "ins": "свекольным сахаром",
+        "nom": "свекольный сахар"
+      }
+    },
+    "source": "FDC 169655",
+    "svg": false,
+    "us": "cups",
+    "vegan": true
+  },
+  "black-pepper": {
+    "countStep": 1,
+    "emoji": "⚫",
+    "gPerPiece": 0.06,
+    "gPerTsp": 2.9,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "black peppercorn",
+        "other": "black peppercorns"
+      },
+      "ru": {
+        "acc": "чёрный перец",
+        "few": "горошины чёрного перца",
+        "gen": "чёрного перца",
+        "ins": "чёрным перцем",
+        "many": "горошин чёрного перца",
+        "nom": "чёрный перец",
+        "one": "горошина чёрного перца"
+      }
+    },
+    "source": "estimate (piece); FDC 170931 (tsp)",
+    "svg": false,
+    "us": "count",
+    "vegan": true
+  },
+  "blackberry": {
+    "emoji": "🫐",
+    "forms": {
+      "fresh": {
+        "default": true,
+        "gPerCup": 144
+      },
+      "frozen": {
+        "gPerCup": 151
+      }
+    },
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "blackberries",
+        "other": "blackberries"
+      },
+      "ru": {
+        "acc": "ежевику",
+        "gen": "ежевики",
+        "ins": "ежевикой",
+        "nom": "ежевика"
+      }
+    },
+    "source": "FDC 173946",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "blackcurrant": {
+    "emoji": "🫐",
+    "forms": {
+      "fresh": {
+        "default": true,
+        "gPerCup": 112
+      },
+      "frozen": {
+        "gPerCup": 115
+      }
+    },
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "blackcurrants",
+        "other": "blackcurrants"
+      },
+      "ru": {
+        "acc": "чёрную смородину",
+        "gen": "чёрной смородины",
+        "ins": "чёрной смородиной",
+        "nom": "чёрная смородина"
+      }
+    },
+    "source": "FDC 173963; frozen estimate",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "blueberry": {
+    "emoji": "🫐",
+    "forms": {
+      "fresh": {
+        "default": true,
+        "gPerCup": 148
+      },
+      "frozen": {
+        "gPerCup": 155
+      }
+    },
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "blueberries",
+        "other": "blueberries"
+      },
+      "ru": {
+        "acc": "чернику",
+        "gen": "черники",
+        "ins": "черникой",
+        "nom": "черника"
+      }
+    },
+    "source": "FDC 171711",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "bottled-lemon-juice": {
+    "emoji": "🍋",
+    "gPerCup": 242,
+    "kind": "liquid",
+    "measure": "volume",
+    "mlPerG": 0.98,
+    "name": {
+      "en": {
+        "one": "bottled lemon juice",
+        "other": "bottled lemon juice"
+      },
+      "ru": {
+        "acc": "магазинный лимонный сок",
+        "gen": "магазинного лимонного сока",
+        "ins": "магазинным лимонным соком",
+        "nom": "магазинный лимонный сок"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "cups",
+    "vegan": true
+  },
+  "bottled-lime-juice": {
+    "emoji": "🍋",
+    "gPerCup": 242,
+    "kind": "liquid",
+    "measure": "volume",
+    "mlPerG": 0.98,
+    "name": {
+      "en": {
+        "one": "bottled lime juice",
+        "other": "bottled lime juice"
+      },
+      "ru": {
+        "acc": "магазинный сок лайма",
+        "gen": "магазинного сока лайма",
+        "ins": "магазинным соком лайма",
+        "nom": "магазинный сок лайма"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "cups",
+    "vegan": true
+  },
+  "brown-sugar": {
+    "emoji": "🍬",
+    "gPerCup": 220,
+    "gPerTsp": 4.6,
+    "kind": "dissolves",
+    "measure": "weight",
+    "mlPerG": 0.63,
+    "name": {
+      "en": {
+        "one": "brown sugar",
+        "other": "brown sugar"
+      },
+      "ru": {
+        "acc": "коричневый сахар",
+        "gen": "коричневого сахара",
+        "ins": "коричневым сахаром",
+        "nom": "коричневый сахар"
+      }
+    },
+    "source": "FDC 168833",
+    "svg": false,
+    "us": "cups",
+    "vegan": true
+  },
+  "cacao-nibs": {
+    "emoji": "🍫",
+    "gPerCup": 120,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "cacao nibs",
+        "other": "cacao nibs"
+      },
+      "ru": {
+        "acc": "какао-крупку",
+        "gen": "какао-крупки",
+        "ins": "какао-крупкой",
+        "nom": "какао-крупка"
+      }
+    },
+    "source": "KA",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "cane-sugar": {
+    "alts": [
+      {
+        "factor": 1,
+        "note": {
+          "en": "A little more neutral, same sucrose sweetness.",
+          "ru": "Вкус чуть нейтральнее, сахарозная сладость та же."
+        },
+        "to": "sugar"
+      },
+      {
+        "factor": 1,
+        "note": {
+          "en": "Adds a caramel and molasses note.",
+          "ru": "Добавит карамельно-патоковый привкус."
+        },
+        "to": "brown-sugar"
+      }
+    ],
+    "emoji": "🍬",
+    "gPerCup": 200,
+    "gPerTsp": 4.2,
+    "kind": "dissolves",
+    "measure": "weight",
+    "mlPerG": 0.63,
+    "name": {
+      "en": {
+        "one": "cane sugar",
+        "other": "cane sugar"
+      },
+      "ru": {
+        "acc": "тростниковый сахар",
+        "gen": "тростникового сахара",
+        "ins": "тростниковым сахаром",
+        "nom": "тростниковый сахар"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "cups",
+    "vegan": true
+  },
+  "caramelized-sugar": {
+    "emoji": "🍯",
+    "gPerCup": 200,
+    "gPerTsp": 4.2,
+    "kind": "dissolves",
+    "measure": "weight",
+    "mlPerG": 0.63,
+    "name": {
+      "en": {
+        "one": "caramelized sugar",
+        "other": "caramelized sugar"
+      },
+      "ru": {
+        "acc": "жжёный сахар",
+        "gen": "жжёного сахара",
+        "ins": "жжёным сахаром",
+        "nom": "жжёный сахар"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "cups",
+    "vegan": true
+  },
+  "cardamom": {
+    "countStep": 1,
+    "emoji": "🫛",
+    "gPerPiece": 0.3,
+    "gPerTsp": 2,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "cardamom pod",
+        "other": "cardamom pods"
+      },
+      "ru": {
+        "acc": "кардамон",
+        "few": "коробочки кардамона",
+        "gen": "кардамона",
+        "ins": "кардамоном",
+        "many": "коробочек кардамона",
+        "nom": "кардамон",
+        "one": "коробочка кардамона"
+      }
+    },
+    "source": "estimate; FDC 170919 (tsp)",
+    "svg": false,
+    "us": "count",
+    "vegan": true
+  },
+  "chili": {
+    "countStep": 0.25,
+    "emoji": "🌶️",
+    "gPerPiece": 5,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "small chili",
+        "other": "small chilies"
+      },
+      "ru": {
+        "acc": "острый перец чили",
+        "few": "острых перчика",
+        "gen": "острого перца чили",
+        "ins": "острым перцем чили",
+        "many": "острых перчиков",
+        "nom": "острый перец чили",
+        "one": "острый перчик"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "count",
+    "vegan": true
+  },
+  "cinnamon-stick": {
+    "countStep": 0.5,
+    "emoji": "🪵",
+    "gPerPiece": 3,
+    "gPerTsp": 2.6,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "cinnamon stick",
+        "other": "cinnamon sticks"
+      },
+      "ru": {
+        "acc": "палочку корицы",
+        "few": "палочки корицы",
+        "gen": "палочки корицы",
+        "ins": "палочкой корицы",
+        "many": "палочек корицы",
+        "nom": "палочка корицы",
+        "one": "палочка корицы"
+      }
+    },
+    "source": "Viet World Kitchen; FDC 171320 (tsp)",
+    "svg": false,
+    "us": "count",
+    "vegan": true
+  },
+  "citric-acid": {
+    "emoji": "🧂",
+    "gPerTsp": 4.5,
+    "kind": "dissolves",
+    "measure": "weight",
+    "mlPerG": 0.6,
+    "name": {
+      "en": {
+        "one": "citric acid",
+        "other": "citric acid"
+      },
+      "ru": {
+        "acc": "лимонную кислоту",
+        "gen": "лимонной кислоты",
+        "ins": "лимонной кислотой",
+        "nom": "лимонная кислота"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "spoons",
+    "vegan": true
+  },
+  "clove": {
+    "countStep": 1,
+    "emoji": "🟤",
+    "gPerPiece": 0.1,
+    "gPerTsp": 1.8,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "clove",
+        "other": "cloves"
+      },
+      "ru": {
+        "acc": "гвоздику",
+        "few": "бутона гвоздики",
+        "gen": "гвоздики",
+        "ins": "гвоздикой",
+        "many": "бутонов гвоздики",
+        "nom": "гвоздика",
+        "one": "бутон гвоздики"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "count",
+    "vegan": true
+  },
+  "coconut-cream": {
+    "emoji": "🥥",
+    "gPerCup": 240,
+    "kind": "liquid",
+    "measure": "volume",
+    "mlPerG": 0.99,
+    "name": {
+      "en": {
+        "one": "coconut cream",
+        "other": "coconut cream"
+      },
+      "ru": {
+        "acc": "кокосовые сливки",
+        "gen": "кокосовых сливок",
+        "ins": "кокосовыми сливками",
+        "nom": "кокосовые сливки"
+      }
+    },
+    "source": "FDC 170580",
+    "svg": false,
+    "us": "cups",
+    "vegan": true
+  },
+  "coconut-flakes": {
+    "emoji": "🥥",
+    "gPerCup": 53,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "coconut flakes",
+        "other": "coconut flakes"
+      },
+      "ru": {
+        "acc": "кокосовую стружку",
+        "gen": "кокосовой стружки",
+        "ins": "кокосовой стружкой",
+        "nom": "кокосовая стружка"
+      }
+    },
+    "source": "KA; displacement estimate",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "coffee-beans": {
+    "emoji": "☕",
+    "gPerCup": 85,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 1.5,
+    "name": {
+      "en": {
+        "one": "coffee beans",
+        "other": "coffee beans"
+      },
+      "ru": {
+        "acc": "кофейные зёрна",
+        "gen": "кофейных зёрен",
+        "ins": "кофейными зёрнами",
+        "nom": "кофейные зёрна"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "cognac": {
+    "emoji": "🥃",
+    "gPerCup": 224,
+    "kind": "liquid",
+    "measure": "volume",
+    "mlPerG": 1.06,
+    "name": {
+      "en": {
+        "one": "cognac",
+        "other": "cognac"
+      },
+      "ru": {
+        "acc": "коньяк",
+        "gen": "коньяка",
+        "ins": "коньяком",
+        "nom": "коньяк"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "cups",
+    "vegan": true
+  },
+  "coriander-seed": {
+    "emoji": "🌱",
+    "gPerTsp": 1.8,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "coriander seeds",
+        "other": "coriander seeds"
+      },
+      "ru": {
+        "acc": "семена кориандра",
+        "gen": "семян кориандра",
+        "ins": "семенами кориандра",
+        "nom": "семена кориандра"
+      }
+    },
+    "source": "FDC 170922",
+    "svg": false,
+    "us": "spoons",
+    "vegan": true
+  },
+  "cranberry": {
+    "emoji": "🫐",
+    "forms": {
+      "fresh": {
+        "default": true,
+        "gPerCup": 100
+      },
+      "frozen": {
+        "gPerCup": 99
+      }
+    },
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "cranberries",
+        "other": "cranberries"
+      },
+      "ru": {
+        "acc": "клюкву",
+        "gen": "клюквы",
+        "ins": "клюквой",
+        "nom": "клюква"
+      }
+    },
+    "source": "FDC 171722",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "cucumber": {
+    "emoji": "🥒",
+    "gPerCup": 104,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "cucumber",
+        "other": "cucumber"
+      },
+      "ru": {
+        "acc": "огурец",
+        "gen": "огурца",
+        "ins": "огурцом",
+        "nom": "огурец"
+      }
+    },
+    "source": "FDC 168409",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "dill": {
+    "alts": [
+      {
+        "factor": 0.18181818181818182,
+        "note": {
+          "en": "Dried dill is milder and loses its freshness.",
+          "ru": "Сушёный укроп мягче и теряет свежесть."
+        },
+        "to": "dried-herbs",
+        "unit": "g"
+      }
+    ],
+    "emoji": "🌿",
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "dill",
+        "other": "dill"
+      },
+      "ru": {
+        "acc": "укроп",
+        "gen": "укропа",
+        "ins": "укропом",
+        "nom": "укроп"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "weight",
+    "vegan": true
+  },
+  "dried-apricot": {
+    "emoji": "🍑",
+    "gPerCup": 130,
+    "gPerPiece": 3.5,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.75,
+    "name": {
+      "en": {
+        "one": "dried apricots",
+        "other": "dried apricots"
+      },
+      "ru": {
+        "acc": "курагу",
+        "gen": "кураги",
+        "ins": "курагой",
+        "nom": "курага"
+      }
+    },
+    "source": "FDC 173941",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "dried-citrus-peel": {
+    "emoji": "🍊",
+    "gPerTsp": 1,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.75,
+    "name": {
+      "en": {
+        "one": "dried citrus peel",
+        "other": "dried citrus peel"
+      },
+      "ru": {
+        "acc": "сушёную цедру цитрусовых",
+        "gen": "сушёной цедры цитрусовых",
+        "ins": "сушёной цедрой цитрусовых",
+        "nom": "сушёная цедра цитрусовых"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "spoons",
+    "vegan": true
+  },
+  "dried-ginger": {
+    "emoji": "🫚",
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.75,
+    "name": {
+      "en": {
+        "one": "dried ginger",
+        "other": "dried ginger"
+      },
+      "ru": {
+        "acc": "сушёный имбирь",
+        "gen": "сушёного имбиря",
+        "ins": "сушёным имбирём",
+        "nom": "сушёный имбирь"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "weight",
+    "vegan": true
+  },
+  "dried-herbs": {
+    "emoji": "🌿",
+    "gPerTsp": 0.7,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "dried herbs",
+        "other": "dried herbs"
+      },
+      "ru": {
+        "acc": "сушёные травы",
+        "gen": "сушёных трав",
+        "ins": "сушёными травами",
+        "nom": "сушёные травы"
+      }
+    },
+    "source": "FDC 172232 (basil, dried)",
+    "svg": false,
+    "us": "spoons",
+    "vegan": true
+  },
+  "earl-grey-tea": {
+    "alts": [
+      {
+        "factor": 0.5,
+        "note": {
+          "en": "Bagged tea is finer and turns tannic sooner: steep for less time.",
+          "ru": "Пакетированный чай мельче и быстрее горчит: настаивайте меньше."
+        },
+        "to": "tea-bag",
+        "unit": "pc"
+      }
+    ],
+    "emoji": "🍵",
+    "gPerTsp": 2,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "Earl Grey tea",
+        "other": "Earl Grey tea"
+      },
+      "ru": {
+        "acc": "чай эрл грей",
+        "gen": "чая эрл грей",
+        "ins": "чаем эрл грей",
+        "nom": "чай эрл грей"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "spoons",
+    "vegan": true
+  },
+  "fennel-seed": {
+    "emoji": "🌱",
+    "gPerTsp": 2,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "fennel seeds",
+        "other": "fennel seeds"
+      },
+      "ru": {
+        "acc": "семена фенхеля",
+        "gen": "семян фенхеля",
+        "ins": "семенами фенхеля",
+        "nom": "семена фенхеля"
+      }
+    },
+    "source": "FDC 171323",
+    "svg": false,
+    "us": "spoons",
+    "vegan": true
+  },
+  "ginger": {
+    "alts": [
+      {
+        "factor": 0.25,
+        "note": {
+          "en": "Sharper and earthier, without the fresh brightness; ground ginger would cloud the drink.",
+          "ru": "Вкус острее и землистее, без свежей яркости; молотый имбирь мутит настойку."
+        },
+        "to": "dried-ginger"
+      }
+    ],
+    "emoji": "🫚",
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "ginger",
+        "other": "ginger"
+      },
+      "ru": {
+        "acc": "имбирь",
+        "gen": "имбиря",
+        "ins": "имбирём",
+        "nom": "имбирь"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "weight",
+    "vegan": true
+  },
+  "grapefruit-pulp": {
+    "emoji": "🍊",
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "grapefruit pulp",
+        "other": "grapefruit pulp"
+      },
+      "ru": {
+        "acc": "мякоть грейпфрута",
+        "gen": "мякоти грейпфрута",
+        "ins": "мякотью грейпфрута",
+        "nom": "мякоть грейпфрута"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "weight",
+    "vegan": true
+  },
+  "grapefruit-zest": {
+    "alts": [
+      {
+        "factor": 0.2,
+        "note": {
+          "en": "Dried peel is more bitter and marmalade-like (grapefruit); use a fifth of the fresh weight.",
+          "ru": "Сушёная цедра горчит сильнее и пахнет мармеладом (грейпфрут); по весу берите 1/5 от свежей."
+        },
+        "to": "dried-citrus-peel"
+      },
+      {
+        "factor": 1.2,
+        "note": {
+          "en": "When the zest is given per fruit: about 1.2 g dried peel per fruit.",
+          "ru": "Если цедра указана на фрукт: около 1,2 г сушёной цедры на один плод."
+        },
+        "to": "dried-citrus-peel",
+        "unit": "g"
+      }
+    ],
+    "countStep": 1,
+    "emoji": "🍊",
+    "gPerFruit": 15,
+    "gPerPiece": 1,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "grapefruit zest",
+        "other": "grapefruit zest"
+      },
+      "ru": {
+        "acc": "грейпфрутовую цедру",
+        "few": "грейпфрутовой цедры",
+        "gen": "грейпфрутовой цедры",
+        "ins": "грейпфрутовой цедрой",
+        "many": "грейпфрутовых цедр",
+        "nom": "грейпфрутовая цедра",
+        "one": "грейпфрутовая цедра"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "count",
+    "vegan": true
+  },
+  "honey": {
+    "alts": [
+      {
+        "factor": 1,
+        "note": {
+          "en": "Milder than honey, without the floral notes.",
+          "ru": "Нейтральнее мёда, без цветочных нот."
+        },
+        "to": "agave-syrup"
+      },
+      {
+        "factor": 1.4,
+        "note": {
+          "en": "Less sweet, hence more of it, with a maple flavor.",
+          "ru": "Слабее по сладости, поэтому больше, и с кленовым привкусом."
+        },
+        "to": "maple-syrup"
+      },
+      {
+        "factor": 0.9,
+        "note": {
+          "en": "Sweetness only, without honey's aroma.",
+          "ru": "Только сладость, без аромата мёда."
+        },
+        "to": "sugar"
+      }
+    ],
+    "emoji": "🍯",
+    "gPerCup": 339,
+    "gPerTsp": 7,
+    "kind": "dissolves",
+    "measure": "weight",
+    "mlPerG": 0.69,
+    "name": {
+      "en": {
+        "one": "honey",
+        "other": "honey"
+      },
+      "ru": {
+        "acc": "мёд",
+        "gen": "мёда",
+        "ins": "мёдом",
+        "nom": "мёд"
+      }
+    },
+    "source": "FDC 169640",
+    "svg": false,
+    "us": "cups",
+    "vegan": false
+  },
+  "horseradish": {
+    "emoji": "🌿",
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "horseradish",
+        "other": "horseradish"
+      },
+      "ru": {
+        "acc": "хрен",
+        "gen": "хрена",
+        "ins": "хреном",
+        "nom": "хрен"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "weight",
+    "vegan": true
+  },
+  "juniper": {
+    "countStep": 1,
+    "emoji": "🫐",
+    "gPerPiece": 0.05,
+    "gPerTsp": 1.75,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "juniper berries",
+        "other": "juniper berries"
+      },
+      "ru": {
+        "acc": "ягоды можжевельника",
+        "gen": "ягод можжевельника",
+        "ins": "ягодами можжевельника",
+        "nom": "ягоды можжевельника"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "spoons",
+    "vegan": true
+  },
+  "lemon-juice": {
+    "alts": [
+      {
+        "factor": 1,
+        "note": {
+          "en": "Bottled juice tastes flatter and cooked; use 1.25 times as much for equal acidity.",
+          "ru": "Магазинный сок плоский и «вареный» на вкус; для равной кислотности берите в 1,25 раза больше."
+        },
+        "to": "bottled-lemon-juice"
+      },
+      {
+        "factor": 0.05,
+        "note": {
+          "en": "Acid only, no lemon aroma; 0.05 g per ml of juice, and add the same volume of water.",
+          "ru": "Только кислота, без аромата лимона; на каждый мл сока 0,05 г кислоты и столько же воды по объёму."
+        },
+        "to": "citric-acid",
+        "unit": "g"
+      }
+    ],
+    "emoji": "🍋",
+    "gPerCup": 242,
+    "kind": "liquid",
+    "measure": "volume",
+    "mlPerG": 0.98,
+    "name": {
+      "en": {
+        "one": "lemon juice",
+        "other": "lemon juice"
+      },
+      "ru": {
+        "acc": "лимонный сок",
+        "gen": "лимонного сока",
+        "ins": "лимонным соком",
+        "nom": "лимонный сок"
+      }
+    },
+    "source": "FDC 167747",
+    "svg": false,
+    "us": "cups",
+    "vegan": true
+  },
+  "lemon-zest": {
+    "alts": [
+      {
+        "factor": 0.2,
+        "note": {
+          "en": "Dried peel is more bitter and marmalade-like (lemon); use a fifth of the fresh weight.",
+          "ru": "Сушёная цедра горчит сильнее и пахнет мармеладом (лимон); по весу берите 1/5 от свежей."
+        },
+        "to": "dried-citrus-peel"
+      },
+      {
+        "factor": 1.2,
+        "note": {
+          "en": "When the zest is given per fruit: about 1.2 g dried peel per fruit.",
+          "ru": "Если цедра указана на фрукт: около 1,2 г сушёной цедры на один плод."
+        },
+        "to": "dried-citrus-peel",
+        "unit": "g"
+      }
+    ],
+    "countStep": 1,
+    "emoji": "🍋",
+    "gPerFruit": 6,
+    "gPerPiece": 1,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "lemon zest",
+        "other": "lemon zest"
+      },
+      "ru": {
+        "acc": "лимонную цедру",
+        "few": "лимонной цедры",
+        "gen": "лимонной цедры",
+        "ins": "лимонной цедрой",
+        "many": "лимонных цедр",
+        "nom": "лимонная цедра",
+        "one": "лимонная цедра"
+      }
+    },
+    "source": "FDC 167749",
+    "svg": false,
+    "us": "count",
+    "vegan": true
+  },
+  "lime-juice": {
+    "alts": [
+      {
+        "factor": 1,
+        "note": {
+          "en": "Bottled juice tastes flatter and cooked; use 1.25 times as much for equal acidity.",
+          "ru": "Магазинный сок плоский и «вареный» на вкус; для равной кислотности берите в 1,25 раза больше."
+        },
+        "to": "bottled-lime-juice"
+      },
+      {
+        "factor": 0.05,
+        "note": {
+          "en": "Acid only, no lime aroma; 0.05 g per ml of juice, and add the same volume of water.",
+          "ru": "Только кислота, без аромата лайма; на каждый мл сока 0,05 г кислоты и столько же воды по объёму."
+        },
+        "to": "citric-acid",
+        "unit": "g"
+      }
+    ],
+    "emoji": "🍋",
+    "gPerCup": 242,
+    "kind": "liquid",
+    "measure": "volume",
+    "mlPerG": 0.98,
+    "name": {
+      "en": {
+        "one": "lime juice",
+        "other": "lime juice"
+      },
+      "ru": {
+        "acc": "сок лайма",
+        "gen": "сока лайма",
+        "ins": "соком лайма",
+        "nom": "сок лайма"
+      }
+    },
+    "source": "FDC 168156",
+    "svg": false,
+    "us": "cups",
+    "vegan": true
+  },
+  "lime-zest": {
+    "alts": [
+      {
+        "factor": 0.2,
+        "note": {
+          "en": "Dried peel is more bitter and marmalade-like (lime); use a fifth of the fresh weight.",
+          "ru": "Сушёная цедра горчит сильнее и пахнет мармеладом (лайм); по весу берите 1/5 от свежей."
+        },
+        "to": "dried-citrus-peel"
+      },
+      {
+        "factor": 1.2,
+        "note": {
+          "en": "When the zest is given per fruit: about 1.2 g dried peel per fruit.",
+          "ru": "Если цедра указана на фрукт: около 1,2 г сушёной цедры на один плод."
+        },
+        "to": "dried-citrus-peel",
+        "unit": "g"
+      }
+    ],
+    "countStep": 1,
+    "emoji": "🍋",
+    "gPerFruit": 4,
+    "gPerPiece": 1,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "lime zest",
+        "other": "lime zest"
+      },
+      "ru": {
+        "acc": "цедру лайма",
+        "few": "цедры лайма",
+        "gen": "цедры лайма",
+        "ins": "цедрой лайма",
+        "many": "цедр лайма",
+        "nom": "цедра лайма",
+        "one": "цедра лайма"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "count",
+    "vegan": true
+  },
+  "mandarin": {
+    "countStep": 0.5,
+    "emoji": "🍊",
+    "gPerPiece": 88,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "mandarin",
+        "other": "mandarins"
+      },
+      "ru": {
+        "acc": "мандарин",
+        "few": "мандарина",
+        "gen": "мандарина",
+        "ins": "мандарином",
+        "many": "мандаринов",
+        "nom": "мандарин",
+        "one": "мандарин"
+      }
+    },
+    "source": "FDC 169105",
+    "svg": false,
+    "us": "count",
+    "vegan": true
+  },
+  "mango": {
+    "emoji": "🥭",
+    "gPerCup": 165,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "mango",
+        "other": "mango"
+      },
+      "ru": {
+        "acc": "манго",
+        "gen": "манго",
+        "ins": "манго",
+        "nom": "манго"
+      }
+    },
+    "source": "FDC 169910",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "maple-syrup": {
+    "emoji": "🍁",
+    "gPerCup": 315,
+    "gPerTsp": 6.7,
+    "kind": "dissolves",
+    "measure": "weight",
+    "mlPerG": 0.72,
+    "name": {
+      "en": {
+        "one": "maple syrup",
+        "other": "maple syrup"
+      },
+      "ru": {
+        "acc": "кленовый сироп",
+        "gen": "кленового сиропа",
+        "ins": "кленовым сиропом",
+        "nom": "кленовый сироп"
+      }
+    },
+    "source": "FDC 169661",
+    "svg": false,
+    "us": "cups",
+    "vegan": true
+  },
+  "mint": {
+    "alts": [
+      {
+        "factor": 0.18181818181818182,
+        "note": {
+          "en": "Dried mint is much more tea-like and less fresh.",
+          "ru": "Сушёная мята заметно чайная и менее свежая."
+        },
+        "to": "dried-herbs",
+        "unit": "g"
+      }
+    ],
+    "countStep": 1,
+    "emoji": "🌿",
+    "gPerPiece": 0.15,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "mint leaf",
+        "other": "mint leaves"
+      },
+      "ru": {
+        "acc": "лист мяты",
+        "few": "листа мяты",
+        "gen": "листа мяты",
+        "ins": "листом мяты",
+        "many": "листьев мяты",
+        "nom": "лист мяты",
+        "one": "лист мяты"
+      }
+    },
+    "source": "FDC 173475",
+    "svg": false,
+    "us": "count",
+    "vegan": true
+  },
+  "oak-chips": {
+    "emoji": "🪵",
+    "gPerTsp": 1,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 1.3,
+    "name": {
+      "en": {
+        "one": "oak chips",
+        "other": "oak chips"
+      },
+      "ru": {
+        "acc": "дубовую щепу",
+        "gen": "дубовой щепы",
+        "ins": "дубовой щепой",
+        "nom": "дубовая щепа"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "spoons",
+    "vegan": true
+  },
+  "orange-zest": {
+    "alts": [
+      {
+        "factor": 0.2,
+        "note": {
+          "en": "Dried peel is more bitter and marmalade-like (orange); use a fifth of the fresh weight.",
+          "ru": "Сушёная цедра горчит сильнее и пахнет мармеладом (апельсин); по весу берите 1/5 от свежей."
+        },
+        "to": "dried-citrus-peel"
+      },
+      {
+        "factor": 1.2,
+        "note": {
+          "en": "When the zest is given per fruit: about 1.2 g dried peel per fruit.",
+          "ru": "Если цедра указана на фрукт: около 1,2 г сушёной цедры на один плод."
+        },
+        "to": "dried-citrus-peel",
+        "unit": "g"
+      }
+    ],
+    "countStep": 1,
+    "emoji": "🍊",
+    "gPerFruit": 7,
+    "gPerPiece": 1,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "orange zest",
+        "other": "orange zest"
+      },
+      "ru": {
+        "acc": "апельсиновую цедру",
+        "few": "апельсиновой цедры",
+        "gen": "апельсиновой цедры",
+        "ins": "апельсиновой цедрой",
+        "many": "апельсиновых цедр",
+        "nom": "апельсиновая цедра",
+        "one": "апельсиновая цедра"
+      }
+    },
+    "source": "FDC 169103",
+    "svg": false,
+    "us": "count",
+    "vegan": true
+  },
+  "pear": {
+    "emoji": "🍐",
+    "gPerCup": 140,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "pear",
+        "other": "pears"
+      },
+      "ru": {
+        "acc": "грушу",
+        "gen": "груши",
+        "ins": "грушей",
+        "nom": "груша"
+      }
+    },
+    "source": "FDC 169118",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "pine-nut": {
+    "emoji": "🌰",
+    "gPerCup": 135,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "pine nuts",
+        "other": "pine nuts"
+      },
+      "ru": {
+        "acc": "кедровые орехи",
+        "gen": "кедровых орехов",
+        "ins": "кедровыми орехами",
+        "nom": "кедровые орехи"
+      }
+    },
+    "source": "FDC 170591",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "pineapple": {
+    "emoji": "🍍",
+    "gPerCup": 165,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "pineapple",
+        "other": "pineapple"
+      },
+      "ru": {
+        "acc": "ананас",
+        "gen": "ананаса",
+        "ins": "ананасом",
+        "nom": "ананас"
+      }
+    },
+    "source": "FDC 169124",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "plant-creamer": {
+    "emoji": "🥛",
+    "gPerCup": 240,
+    "kind": "liquid",
+    "measure": "volume",
+    "mlPerG": 1,
+    "name": {
+      "en": {
+        "one": "plant-based creamer",
+        "other": "plant-based creamer"
+      },
+      "ru": {
+        "acc": "растительные сливки",
+        "gen": "растительных сливок",
+        "ins": "растительными сливками",
+        "nom": "растительные сливки"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "cups",
+    "vegan": true
+  },
+  "plum": {
+    "emoji": "🍑",
+    "gPerCup": 165,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "plum",
+        "other": "plums"
+      },
+      "ru": {
+        "acc": "сливу",
+        "gen": "сливы",
+        "ins": "сливой",
+        "nom": "слива"
+      }
+    },
+    "source": "FDC 169949",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "pomegranate": {
+    "emoji": "🍎",
+    "gPerCup": 174,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "pomegranate arils",
+        "other": "pomegranate arils"
+      },
+      "ru": {
+        "acc": "зёрна граната",
+        "gen": "зёрен граната",
+        "ins": "зёрнами граната",
+        "nom": "зёрна граната"
+      }
+    },
+    "source": "FDC 169134",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "prune": {
+    "emoji": "🍇",
+    "gPerCup": 174,
+    "gPerPiece": 9.5,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.75,
+    "name": {
+      "en": {
+        "one": "prunes",
+        "other": "prunes"
+      },
+      "ru": {
+        "acc": "чернослив",
+        "gen": "чернослива",
+        "ins": "черносливом",
+        "nom": "чернослив"
+      }
+    },
+    "source": "FDC 168162",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "quince": {
+    "emoji": "🍐",
+    "gPerPiece": 92,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "quince",
+        "other": "quince"
+      },
+      "ru": {
+        "acc": "айву",
+        "gen": "айвы",
+        "ins": "айвой",
+        "nom": "айва"
+      }
+    },
+    "source": "FDC 168163",
+    "svg": false,
+    "us": "weight",
+    "vegan": true
+  },
+  "raspberry": {
+    "emoji": "🍓",
+    "forms": {
+      "fresh": {
+        "default": true,
+        "gPerCup": 123
+      },
+      "frozen": {
+        "gPerCup": 140
+      }
+    },
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "raspberries",
+        "other": "raspberries"
+      },
+      "ru": {
+        "acc": "малину",
+        "gen": "малины",
+        "ins": "малиной",
+        "nom": "малина"
+      }
+    },
+    "source": "FDC 167755",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "rose-petals": {
+    "emoji": "🌹",
+    "gPerTsp": 0.3,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "rose petals",
+        "other": "rose petals"
+      },
+      "ru": {
+        "acc": "лепестки розы",
+        "gen": "лепестков розы",
+        "ins": "лепестками розы",
+        "nom": "лепестки розы"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "spoons",
+    "vegan": true
+  },
+  "rosemary": {
+    "alts": [
+      {
+        "factor": 0.3333333333333333,
+        "note": {
+          "en": "Dried rosemary is more resinous and sharper.",
+          "ru": "Сушёный розмарин смолистее и резче."
+        },
+        "to": "dried-herbs",
+        "unit": "g"
+      }
+    ],
+    "countStep": 0.5,
+    "emoji": "🌿",
+    "gPerPiece": 1.5,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "rosemary sprig",
+        "other": "rosemary sprigs"
+      },
+      "ru": {
+        "acc": "розмарин",
+        "few": "веточки розмарина",
+        "gen": "розмарина",
+        "ins": "розмарином",
+        "many": "веточек розмарина",
+        "nom": "розмарин",
+        "one": "веточка розмарина"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "count",
+    "vegan": true
+  },
+  "salt": {
+    "emoji": "🧂",
+    "gPerTsp": 6,
+    "kind": "dissolves",
+    "measure": "taste",
+    "mlPerG": 0.46,
+    "name": {
+      "en": {
+        "one": "salt",
+        "other": "salt"
+      },
+      "ru": {
+        "acc": "соль",
+        "gen": "соли",
+        "ins": "солью",
+        "nom": "соль"
+      }
+    },
+    "source": "FDC 173468",
+    "svg": false,
+    "us": "spoons",
+    "vegan": true
+  },
+  "sour-cherry": {
+    "alts": [
+      {
+        "factor": 1,
+        "note": {
+          "en": "Sweet cherries carry about 4 g more sugar per 100 g and half the acid: keep the sugar at the lower end and add 1–2 tsp lemon juice per 300 g.",
+          "ru": "Черешня слаще (+4 г сахара на 100 г) и вдвое менее кислая: сахара берите по нижней границе и добавьте 1–2 ч. л. лимонного сока на 300 г."
+        },
+        "to": "sweet-cherry"
+      }
+    ],
+    "emoji": "🍒",
+    "forms": {
+      "fresh": {
+        "default": true,
+        "gPerCup": 155
+      },
+      "frozen": {
+        "gPerCup": 155
+      }
+    },
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "sour cherries",
+        "other": "sour cherries"
+      },
+      "ru": {
+        "acc": "вишню",
+        "gen": "вишни",
+        "ins": "вишней",
+        "nom": "вишня"
+      }
+    },
+    "source": "FDC 171718; fresh estimate",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "star-anise": {
+    "countStep": 1,
+    "emoji": "⭐",
+    "gPerPiece": 1.5,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "star anise",
+        "other": "star anise"
+      },
+      "ru": {
+        "acc": "бадьян",
+        "few": "звезды бадьяна",
+        "gen": "бадьяна",
+        "ins": "бадьяном",
+        "many": "звёзд бадьяна",
+        "nom": "бадьян",
+        "one": "звезда бадьяна"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "count",
+    "vegan": true
+  },
+  "strawberry": {
+    "emoji": "🍓",
+    "forms": {
+      "fresh": {
+        "default": true,
+        "gPerCup": 144
+      },
+      "frozen": {
+        "gPerCup": 149
+      }
+    },
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "strawberries",
+        "other": "strawberries"
+      },
+      "ru": {
+        "acc": "клубнику",
+        "gen": "клубники",
+        "ins": "клубникой",
+        "nom": "клубника"
+      }
+    },
+    "source": "FDC 167762",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "sugar": {
+    "alts": [
+      {
+        "factor": 1,
+        "note": {
+          "en": "Same sucrose sweetness; coarser crystals dissolve a little slower.",
+          "ru": "Тот же сахарозный вкус; крупные кристаллы растворяются чуть медленнее."
+        },
+        "to": "cane-sugar"
+      },
+      {
+        "factor": 1,
+        "note": {
+          "en": "Adds a caramel and molasses note.",
+          "ru": "Добавит карамельно-патоковый привкус."
+        },
+        "to": "brown-sugar"
+      },
+      {
+        "factor": 1,
+        "note": {
+          "en": "Practically the same as white sugar.",
+          "ru": "Практически не отличается от белого сахара."
+        },
+        "to": "beet-sugar"
+      }
+    ],
+    "emoji": "🍬",
+    "gPerCup": 200,
+    "gPerTsp": 4.2,
+    "kind": "dissolves",
+    "measure": "weight",
+    "mlPerG": 0.63,
+    "name": {
+      "en": {
+        "one": "sugar",
+        "other": "sugar"
+      },
+      "ru": {
+        "acc": "сахар",
+        "gen": "сахара",
+        "ins": "сахаром",
+        "nom": "сахар"
+      }
+    },
+    "source": "FDC 169655",
+    "svg": false,
+    "us": "cups",
+    "vegan": true
+  },
+  "sweet-cherry": {
+    "emoji": "🍒",
+    "forms": {
+      "fresh": {
+        "default": true,
+        "gPerCup": 154
+      },
+      "frozen": {
+        "gPerCup": 150
+      }
+    },
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "sweet cherries",
+        "other": "sweet cherries"
+      },
+      "ru": {
+        "acc": "черешню",
+        "gen": "черешни",
+        "ins": "черешней",
+        "nom": "черешня"
+      }
+    },
+    "source": "FDC 171719; frozen estimate",
+    "svg": false,
+    "us": "weight+cups",
+    "vegan": true
+  },
+  "tea-bag": {
+    "countStep": 1,
+    "emoji": "🍵",
+    "gPerPiece": 2,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "tea bag",
+        "other": "tea bags"
+      },
+      "ru": {
+        "acc": "чайный пакетик",
+        "few": "чайных пакетика",
+        "gen": "чайного пакетика",
+        "ins": "чайным пакетиком",
+        "many": "чайных пакетиков",
+        "nom": "чайный пакетик",
+        "one": "чайный пакетик"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "count",
+    "vegan": true
+  },
+  "vanilla-extract": {
+    "emoji": "🌿",
+    "kind": "liquid",
+    "measure": "volume",
+    "mlPerG": 1,
+    "name": {
+      "en": {
+        "one": "vanilla extract",
+        "other": "vanilla extract"
+      },
+      "ru": {
+        "acc": "ванильный экстракт",
+        "gen": "ванильного экстракта",
+        "ins": "ванильным экстрактом",
+        "nom": "ванильный экстракт"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "spoons",
+    "vegan": true
+  },
+  "vanilla-paste": {
+    "emoji": "🌿",
+    "kind": "dissolves",
+    "measure": "volume",
+    "mlPerG": 0.77,
+    "name": {
+      "en": {
+        "one": "vanilla paste",
+        "other": "vanilla paste"
+      },
+      "ru": {
+        "acc": "ванильную пасту",
+        "gen": "ванильной пасты",
+        "ins": "ванильной пастой",
+        "nom": "ванильная паста"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "spoons",
+    "vegan": true
+  },
+  "vanilla-pod": {
+    "alts": [
+      {
+        "factor": 1,
+        "note": {
+          "en": "Extract is milder and has no seeds; about a tablespoon per pod.",
+          "ru": "Экстракт мягче и без чёрных зёрен; на стручок примерно столовая ложка."
+        },
+        "to": "vanilla-extract",
+        "unit": "tbsp"
+      },
+      {
+        "factor": 1,
+        "note": {
+          "en": "Paste keeps the seeds and is slightly sweet; a tablespoon per pod.",
+          "ru": "Паста сохраняет зёрна, чуть сладковата; на стручок столовая ложка."
+        },
+        "to": "vanilla-paste",
+        "unit": "tbsp"
+      }
+    ],
+    "countStep": 0.25,
+    "emoji": "🌿",
+    "gPerPiece": 4,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "vanilla pod",
+        "other": "vanilla pods"
+      },
+      "ru": {
+        "acc": "стручок ванили",
+        "few": "стручка ванили",
+        "gen": "стручка ванили",
+        "ins": "стручком ванили",
+        "many": "стручков ванили",
+        "nom": "стручок ванили",
+        "one": "стручок ванили"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "count",
+    "vegan": true
+  },
+  "vegan-ice-cream": {
+    "emoji": "🍨",
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "vegan ice cream",
+        "other": "vegan ice cream"
+      },
+      "ru": {
+        "acc": "веганское мороженое",
+        "gen": "веганского мороженого",
+        "ins": "веганским мороженым",
+        "nom": "веганское мороженое"
+      }
+    },
+    "source": "estimate",
+    "svg": false,
+    "us": "weight",
+    "vegan": true
+  },
+  "vodka": {
+    "emoji": "🥃",
+    "gPerCup": 224,
+    "kind": "liquid",
+    "measure": "volume",
+    "mlPerG": 1.055,
+    "name": {
+      "en": {
+        "one": "vodka",
+        "other": "vodka"
+      },
+      "ru": {
+        "acc": "водку",
+        "gen": "водки",
+        "ins": "водкой",
+        "nom": "водка"
+      }
+    },
+    "source": "OIML table (0.948 g/ml)",
+    "svg": false,
+    "us": "weight",
+    "vegan": true
+  },
+  "water": {
+    "emoji": "💧",
+    "gPerCup": 236.6,
+    "kind": "liquid",
+    "measure": "volume",
+    "mlPerG": 1.002,
+    "name": {
+      "en": {
+        "one": "water",
+        "other": "water"
+      },
+      "ru": {
+        "acc": "воду",
+        "gen": "воды",
+        "ins": "водой",
+        "nom": "вода"
+      }
+    },
+    "source": "definition",
+    "svg": false,
+    "us": "cups",
+    "vegan": true
+  },
+  "xanthan-gum": {
+    "emoji": "🧂",
+    "gPerTsp": 3,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.7,
+    "name": {
+      "en": {
+        "one": "xanthan gum",
+        "other": "xanthan gum"
+      },
+      "ru": {
+        "acc": "ксантановую камедь",
+        "gen": "ксантановой камеди",
+        "ins": "ксантановой камедью",
+        "nom": "ксантановая камедь"
+      }
+    },
+    "source": "retail label",
+    "svg": false,
+    "us": "spoons",
+    "vegan": true
+  }
+}
