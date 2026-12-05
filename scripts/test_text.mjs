@@ -1,0 +1,112 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { resolveRow, rowAlternatives, veganStatus } from "../site/subs.mjs";
+import { rowLabel, defaultLabel, prepText } from "../site/text.mjs";
+
+const cat = JSON.parse(readFileSync(new URL("../site/ingredients.json", import.meta.url), "utf8"));
+const M = lang => ({ lang, system: "metric" });
+const label = (row, choices, lang, system = "metric") =>
+  rowLabel(resolveRow(row, cat, choices), row, cat, { lang, system });
+
+const honeyRow = { id: "honey", qty: 15, unit: "g" };
+
+test("substitutes scale the amount and are named in the right case", () => {
+  assert.equal(label(honeyRow, { alts: { honey: "maple-syrup" } }, "ru"), "21 г кленового сиропа");
+  assert.equal(label(honeyRow, { alts: { honey: "sugar" } }, "en"), "14 g sugar");
+  assert.equal(label(honeyRow, { alts: { honey: "bacon" } }, "en"), "15 g honey"); // unknown alt ignored
+  assert.equal(label(honeyRow, {}, "ru"), "15 г мёда");
+});
+
+test("an alt can change the unit", () => {
+  const pod = { id: "vanilla-pod", qty: 0.5, unit: "pod" };
+  const ext = resolveRow(pod, cat, { alts: { "vanilla-pod": "vanilla-extract" } });
+  assert.equal(ext.unit, "tbsp");
+  assert.equal(ext.qty, 0.5);
+  assert.equal(ext.id, "vanilla-extract");
+  assert.equal(ext.sourceId, "vanilla-pod");
+  assert.equal(ext.alt, "vanilla-extract");
+  assert.ok(ext.note.en);
+  assert.equal(label(pod, {}, "ru"), "½ стручка ванили");
+});
+
+test("ranges scale at both ends and agree with the numeral", () => {
+  const row = { id: "mandarin", qty: [3, 4], unit: "pc" };
+  assert.equal(label(row, {}, "ru"), "3–4 мандарина");
+  assert.equal(label(row, {}, "en"), "3–4 mandarins");
+  assert.equal(label({ id: "mandarin", qty: 5, unit: "pc" }, {}, "ru"), "5 мандаринов");
+  assert.equal(label({ id: "mandarin", qty: 1, unit: "pc" }, {}, "ru"), "1 мандарин");
+  const r = resolveRow({ id: "honey", qty: [10, 20], unit: "g" }, cat, { alts: { honey: "maple-syrup" } });
+  assert.deepEqual(r.qty, [14, 28]);
+});
+
+test("zest alts are picked by the row's unit", () => {
+  const byWeight = resolveRow({ id: "lemon-zest", qty: 10, unit: "g" }, cat, { alts: { "lemon-zest": "dried-citrus-peel" } });
+  assert.equal(byWeight.factor, 0.2);
+  assert.equal(byWeight.qty, 2);
+  const byFruit = resolveRow({ id: "lemon-zest", qty: 5, unit: "pc" }, cat, { alts: { "lemon-zest": "dried-citrus-peel" } });
+  assert.equal(byFruit.factor, 1.2);
+  assert.equal(byFruit.unit, "g");
+  assert.equal(byFruit.qty, 6);
+  assert.equal(rowAlternatives({ id: "lemon-zest", qty: 5, unit: "pc" }, cat).filter(a => a.to === "dried-citrus-peel").length, 1);
+  assert.equal(rowAlternatives({ id: "lemon-zest", qty: 10, unit: "g" }, cat).filter(a => a.to === "dried-citrus-peel").length, 1);
+});
+
+test("forms default to the one marked default, and choices apply", () => {
+  const id = Object.keys(cat).find(k => cat[k].forms);
+  const def = Object.keys(cat[id].forms).find(f => cat[id].forms[f].default);
+  assert.equal(resolveRow({ id, qty: 100, unit: "g" }, cat, {}).form, def);
+  const other = Object.keys(cat[id].forms).find(f => f !== def);
+  assert.equal(resolveRow({ id, qty: 100, unit: "g" }, cat, { forms: { [id]: other } }).form, other);
+  assert.equal(resolveRow({ id, qty: 100, unit: "g" }, cat, { forms: { [id]: "nope" } }).form, def);
+  assert.equal(resolveRow(honeyRow, cat, {}).form, undefined);
+});
+
+test("row alts put the listed ids first", () => {
+  const alts = rowAlternatives({ id: "honey", qty: 15, unit: "g", alts: ["sugar"] }, cat);
+  assert.equal(alts[0].to, "sugar");
+  assert.deepEqual(alts.map(a => a.to).sort(), ["agave-syrup", "maple-syrup", "sugar"]);
+  assert.deepEqual(rowAlternatives(honeyRow, cat).map(a => a.to), ["agave-syrup", "maple-syrup", "sugar"]);
+});
+
+test("bottled juice notes do not contradict the factor", () => {
+  for (const id of ["lemon-juice", "lime-juice"]) {
+    const a = cat[id].alts.find(x => /bottled/.test(x.to));
+    assert.equal(a.factor, 1);
+    assert.doesNotMatch(a.note.en + a.note.ru, /1[.,]25/);
+  }
+});
+
+test("templates apply only when no alt is chosen", () => {
+  const row = { id: "lemon-zest", qty: 5, unit: "pc", text: { en: "Zest of {n} {pl:lemon|lemons}", ru: "Цедра {n} {pl:лимон|лимона|лимонов}" } };
+  assert.equal(label(row, {}, "en"), "Zest of 5 lemons");
+  assert.equal(label({ ...row, qty: 1 }, {}, "en"), "Zest of 1 lemon");
+  assert.equal(label({ ...row, qty: 3 }, {}, "ru"), "Цедра 3 лимона");
+  const tpl = { id: "vodka", qty: 500, unit: "ml", role: "base", text: { en: "{q} vodka (40%)", ru: "{q} водки (40%)" } };
+  assert.equal(label(tpl, {}, "ru"), "500 мл водки (40%)");
+  assert.equal(label({ ...honeyRow, text: { en: "{q} of honey" } }, { alts: { honey: "sugar" } }, "en"), "14 g sugar");
+});
+
+test("defaultLabel", () => {
+  assert.equal(defaultLabel("agave-syrup", "15 г", 15, cat, "ru"), "15 г сиропа агавы");
+  assert.equal(defaultLabel("mandarin", "3", 3, cat, "ru"), "3 мандарина");
+  assert.equal(defaultLabel("mandarin", "1", 1, cat, "en"), "1 mandarin");
+  assert.equal(defaultLabel("mandarin", "2", 2, cat, "en"), "2 mandarins");
+});
+
+test("prepText swaps tokens for the chosen name in the right case", () => {
+  const r = { ingredients: [{ id: "vodka", qty: 500, unit: "ml", role: "base" }, honeyRow] };
+  const p = { ...r, prep: { ru: "Смешайте с водкой, {honey:ins} и соком.", en: "Mix with {honey:one} and juice." } };
+  assert.equal(prepText(p, cat, { alts: { honey: "agave-syrup" } }, "ru"), "Смешайте с водкой, сиропом агавы и соком.");
+  assert.equal(prepText(p, cat, {}, "ru"), "Смешайте с водкой, мёдом и соком.");
+  assert.equal(prepText(p, cat, { alts: { honey: "sugar" } }, "en"), "Mix with sugar and juice.");
+  assert.equal(prepText(p, cat, { alts: { honey: "bacon" } }, "en"), "Mix with honey and juice.");
+});
+
+test("veganStatus", () => {
+  const vodka = { id: "vodka", qty: 500, unit: "ml", role: "base" };
+  assert.equal(veganStatus({ ingredients: [vodka, honeyRow] }, cat), "can-be-vegan");
+  assert.equal(veganStatus({ ingredients: [vodka, { id: "sugar", qty: 50, unit: "g" }] }, cat), "vegan");
+  const nonVeganNoAlt = Object.keys(cat).find(k => !cat[k].vegan && !(cat[k].alts || []).some(a => cat[a.to].vegan));
+  if (nonVeganNoAlt) assert.equal(veganStatus({ ingredients: [vodka, { id: nonVeganNoAlt, qty: 1, unit: "g" }] }, cat), "no");
+});

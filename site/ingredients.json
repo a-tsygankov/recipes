@@ -1143,8 +1143,8 @@
       {
         "factor": 1,
         "note": {
-          "en": "Bottled juice tastes flatter and cooked; use 1.25 times as much for equal acidity.",
-          "ru": "Магазинный сок плоский и «вареный» на вкус; для равной кислотности берите в 1,25 раза больше."
+          "en": "Flatter taste, about a quarter less acid; add a little more to taste.",
+          "ru": "Вкус площе, кислоты примерно на четверть меньше; можно добавить чуть больше по вкусу."
         },
         "to": "bottled-lemon-juice"
       },
@@ -1232,8 +1232,8 @@
       {
         "factor": 1,
         "note": {
-          "en": "Bottled juice tastes flatter and cooked; use 1.25 times as much for equal acidity.",
-          "ru": "Магазинный сок плоский и «вареный» на вкус; для равной кислотности берите в 1,25 раза больше."
+          "en": "Flatter taste, about a quarter less acid; add a little more to taste.",
+          "ru": "Вкус площе, кислоты примерно на четверть меньше; можно добавить чуть больше по вкусу."
         },
         "to": "bottled-lime-juice"
       },
