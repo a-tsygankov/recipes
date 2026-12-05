@@ -164,7 +164,7 @@ assert.deepEqual([1,2,5,11,1.5].map(pluralRu), ["one","few","many","one","few"])
   source? }
 ```
 
-Content: every ingredient used by the 33 recipes (the id list in `docs/ingredient-icons.md` "Expected ids" plus `sour-cherry`, `sweet-cherry`, `blueberry` etc. as needed), with numbers from `docs/ingredient-data.md`. Where that file says "unsourced estimate", set `source: "estimate"`. Piece weights where no source exists (`source: "estimate"`): strip of zest 1 g, clove 0.1 g, allspice berry 0.2 g, black peppercorn 0.06 g, star anise 1.5 g, small chili 5 g, rosemary sprig 1.5 g, vanilla pod 4 g, juniper 0.05 g/berry if counted.
+Content: every ingredient used by the 33 recipes (the id list in `docs/ingredient-icons/README.md` "Expected ids" plus `sour-cherry`, `sweet-cherry`, `blueberry` etc. as needed), with numbers from `docs/ingredient-data.md`. Where that file says "unsourced estimate", set `source: "estimate"`. Piece weights where no source exists (`source: "estimate"`): strip of zest 1 g, clove 0.1 g, allspice berry 0.2 g, black peppercorn 0.06 g, star anise 1.5 g, small chili 5 g, rosemary sprig 1.5 g, vanilla pod 4 g, juniper 0.05 g/berry if counted.
 
 `vegan: false` only for `honey`. `forms` with `frozen` on: cranberry, sour-cherry, sweet-cherry, blackcurrant, strawberry, raspberry, blackberry, blueberry (the current `frozen: true` recipes).
 
@@ -407,4 +407,4 @@ What changes:
 - [ ] **Step 1:** Run the full suite the way CI does: `python scripts/test_catalogue.py`, `python scripts/test_styles.py`, `node --input-type=module --check < site/app.js`, `node --test scripts/test_jar.mjs scripts/test_units.mjs scripts/test_ingredients.mjs scripts/test_text.mjs scripts/test_recipes_text.mjs scripts/test_fill.mjs scripts/test_prefs.mjs scripts/test_jar_view.mjs`; confirm `pages.yml` runs exactly these. Report counts.
 - [ ] **Step 2:** `GITHUB_SHA=0123456789ab python scripts/version_assets.py` on a scratch copy of `site/` and confirm every `./*.mjs` import inside every module got `?v=0123456789ab` and `sw.js` lists `ingredients.json` and `jars.json`.
 - [ ] **Step 3:** Browser pane pass on all 33 recipes in ru at 375 px with the default jar: no console errors, no `NaN`/`undefined`/`{` in rendered rows or prep.
-- [ ] **Step 4:** Report to the owner: what changed, test counts, anything left (SVG icons per `docs/ingredient-icons.md`). Push / PR / merge only on the owner's request.
+- [ ] **Step 4:** Report to the owner: what changed, test counts, anything left (SVG icons per `docs/ingredient-icons/README.md`). Push / PR / merge only on the owner's request.

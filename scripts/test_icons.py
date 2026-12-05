@@ -216,7 +216,8 @@ class IconTests(unittest.TestCase):
         flagged = {i for i, e in CATALOGUE.items() if e.get("svg") is True}
         self.assertEqual(sorted(flagged - files), [], "svg: true without a file")
         self.assertEqual(sorted(files - set(CATALOGUE)), [], "icon files without a catalogue id")
-        self.assertEqual(sorted(set(CATALOGUE) - flagged), [], "ids still without svg: true")
+        # A new ingredient may start emoji-only ("svg": false); a file for it must wait until the flag is set.
+        self.assertEqual(sorted(files - flagged), [], "icon files whose entry is not svg: true")
         self.assertEqual([p.name for p in ICONS.iterdir() if p.suffix != ".svg"], [])
 
     def test_each_icon(self):
