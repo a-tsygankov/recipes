@@ -1,6 +1,6 @@
 // Text for ingredient rows and preparation steps. Pure module.
 import { formatAmount, pluralRu, UNITS } from "./units.mjs";
-import { resolveRow } from "./subs.mjs";
+import { resolveRow, rowAlternatives } from "./subs.mjs";
 
 // Units that count whole things; the ingredient's own name already says what is counted.
 const COUNT_UNITS = ["pc", "pod", "stick", "strip", "leaf", "sprig"];
@@ -59,22 +59,33 @@ export function rowLabel(resolved, row, cat, {lang = "en", system = "metric"} = 
   const countedByUnit = ing.measure === "count" && COUNT_UNITS.includes(resolved.unit);
   const num = countedByUnit ? full.replace(UNIT_TAIL, "") : full;
   const n = shownNumber(num);
-  const template = row.text?.[lang];
-  if (!resolved.alt && template) return fill(template, full, num, n, lang);
+  // A substitute may bring its own template ("{q} pitted sweet cherries"); otherwise it drops the row's.
+  const template = resolved.alt ? resolved.text?.[lang] : row.text?.[lang];
+  if (template) return fill(template, full, num, n, lang);
   const text = defaultLabel(resolved.id, countedByUnit ? num : full, n, cat, lang);
-  // A substitute drops the row's template, but an optional row stays optional.
+  // A substitute without a template of its own drops the row's, but an optional row stays optional.
   return resolved.alt && row.optional ? `${text} ${OPTIONAL[lang] ?? OPTIONAL.en}` : text;
 }
 
-// Replaces {<sourceId>:<case>} (ru: nom|gen|acc|ins; en: one|other) with the
-// name of the chosen substitute, or of the ingredient itself.
+// Prep text with two kinds of parts for a row's ingredient (by its source id):
+//   {<id>:<case>}  its name (ru: nom|gen|acc|ins; en: one|other), or the chosen substitute's;
+//   {<id>|clause}  the clause as written, or the chosen substitute's `prep` clause
+//                  (for a step that does not apply to it: "split the vanilla" -> "add the vanilla extract").
+// A part that starts a sentence is capitalized.
 export function prepText(recipe, cat, choices, lang) {
   const src = recipe.prep?.[lang] ?? "";
-  return src.replace(/\{([a-z0-9-]+):([a-z]+)\}/g, (whole, id, kase) => {
+  return src.replace(/\{([a-z0-9-]+)(?::([a-z]+)|\|([^{}]*))\}/g, (whole, id, kase, clause, at) => {
     if (!cat[id]) return whole;
     const row = recipe.ingredients?.find(r => r.id === id) ?? {id};
-    const to = resolveRow(row, cat, choices).id;
-    const names = cat[to].name[lang];
-    return names[kase] ?? names.nom ?? names.one ?? whole;
+    const resolved = resolveRow(row, cat, choices);
+    let out;
+    if (clause !== undefined) {
+      const alt = resolved.alt && rowAlternatives(row, cat).find(a => a.to === resolved.alt);
+      out = alt?.prep?.[lang] ?? clause;
+    } else {
+      const names = cat[resolved.id].name[lang];
+      out = names[kase] ?? names.nom ?? names.one ?? whole;
+    }
+    return /^\s*$|[.!?]\s*$/.test(src.slice(0, at)) ? out.charAt(0).toUpperCase() + out.slice(1) : out;
   });
 }

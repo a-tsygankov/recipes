@@ -21,20 +21,27 @@ function pickByUnit(list, rowUnit) {
 
 // Applicable alternatives of a row, one per target. Without row.alts: the
 // catalogue list. With row.alts: exactly those entries, in that order; a string
-// id picks the ingredient's catalogue alt, an object {to, factor, unit?, note}
-// is a row-specific alt. Unknown string ids are dropped.
+// id picks the ingredient's catalogue alt, an object {to, factor?, unit?, note?,
+// prep?, text?} is a row-specific alt whose fields override the catalogue's alt
+// to the same target (if any). Unknown string ids are dropped.
+// `prep` ({ru, en}) replaces the row's {id|clause} parts in prep text; `text`
+// ({ru, en}) is the row label template while the substitute is chosen.
 export function rowAlternatives(row, cat) {
   const all = cat[row.id]?.alts ?? [];
-  const norm = a => (a.unit ? {to: a.to, factor: a.factor, unit: a.unit, note: a.note}
-    : {to: a.to, factor: a.factor, note: a.note});
-  const fromCatalogue = to => {
+  const norm = a => ({to: a.to, factor: a.factor, ...(a.unit ? {unit: a.unit} : {}), note: a.note,
+    ...(a.prep ? {prep: a.prep} : {}), ...(a.text ? {text: a.text} : {})});
+  const pick = to => {
     const same = all.filter(a => a.to === to);
-    return same.length ? norm(pickByUnit(same, row.unit)) : null;
+    return same.length ? pickByUnit(same, row.unit) : null;
+  };
+  const fromCatalogue = to => {
+    const a = pick(to);
+    return a ? norm(a) : null;
   };
   if (!row.alts) return [...new Set(all.map(a => a.to))].map(fromCatalogue);
   const out = [];
   for (const e of row.alts) {
-    const alt = typeof e === "string" ? fromCatalogue(e) : (e && e.to ? norm(e) : null);
+    const alt = typeof e === "string" ? fromCatalogue(e) : (e && e.to ? norm({...pick(e.to), ...e}) : null);
     if (alt && !out.some(o => o.to === alt.to)) out.push(alt);
   }
   return out;
@@ -61,6 +68,7 @@ export function resolveRow(row, cat, choices = {}) {
     form: defaultForm(cat[id], row.form ?? choices.forms?.[sourceId]),
     alt: alt ? alt.to : null,
     note: alt ? alt.note : null,
+    text: alt?.text ?? null,
     factor,
   };
 }

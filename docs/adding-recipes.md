@@ -105,13 +105,13 @@ There is no `vegan` or `frozen` field on an infusion. Both are derived from the 
 |---|---|
 | `id` | Ingredient id in `site/ingredients.json` (required). The label, plural forms, units, substitutes and icon all come from it. |
 | `qty` | A number or a range `[min, max]` for the 500 ml recipe. Fractions as decimals: `0.5`, `0.25`, `0.125`. |
-| `unit` | `g`, `ml`, `tsp`, `tbsp`, `pc` (pieces), or a named piece: `pod`, `stick`, `strip`, `leaf`, `sprig`, `pinch`. Rows measured in spoons stay in spoons in every unit system. |
+| `unit` | `g`, `ml`, `tsp`, `tbsp`, `pc` (pieces), or a named piece: `pod`, `stick`, `strip`, `leaf`, `sprig`, `pinch`. Rows measured in spoons stay spoon measures in every unit system: from 3 tsp they read as tbsp, and in the US and cups modes from 4 tbsp as cups. |
 | `role` | `"base"` on the liquor row: exactly one per infusion, the first row, `500` `ml` of `vodka`. Cold drinks have none. |
 | `stage` | `"finish"` for syrup, caramel or anything else added **after straining** (limoncello sugar and water, cacao sugar, water and salt). Default: infused. Finish rows scale with the recipe and count toward the "finished drink fits the jar" check. |
 | `optional` | `true` for an optional row. Say so in the row's `text` too ("(по желанию)" / "(optional)"); when a substitute replaces the row's text, the page appends that marker itself. |
 | `measure` | `"taste"` for an unmeasured row: a pinch of salt (`"unit": "pinch"`), a small piece or strip of zest (`"unit": "strip"`). Taste rows never scale and take no room in the jar. |
 | `form` | Pins the form of an ingredient with `forms` when the row's text names it, e.g. `"form": "frozen"` for the milkshake's "frozen strawberries". The page then shows no fresh/frozen switch on that row and ignores a stored or linked form choice. Leave it out to let the reader choose (rows whose ingredient has `forms.frozen` get the switch). |
-| `alts` | Substitutes offered on this row, in display order. Strings are ids from that ingredient's `alts` in the catalogue (a test fails on any other id); an object `{"to", "factor", "unit"?, "note": {"ru", "en"}}` is a row-specific substitute. Without `alts` the row offers the catalogue's whole list. |
+| `alts` | Substitutes offered on this row, in display order. Strings are ids from that ingredient's `alts` in the catalogue (a test fails on any other id); an object `{"to", "factor"?, "unit"?, "note"?, "prep"?, "text"?}` is a row-specific substitute: its fields override the catalogue's substitute to the same `to` (so `{"to": "sweet-cherry", "text": {…}}` keeps the catalogue's factor and note), and without one it needs `factor` and `note`. `text` (both languages) is the row's template while that substitute is chosen. Without `alts` the row offers the catalogue's whole list. |
 | `text` | A template replacing the default label, in both languages (see below). |
 
 **Default label.** Without `text` a row reads "amount + name": `40–70 г сахара` / `40–70 g sugar`, counted
@@ -131,14 +131,15 @@ whenever it says what the recipe means.
 Examples from the current recipes:
 
 ```json
-{"id": "sour-cherry", "qty": 300, "unit": "g", "alts": ["sweet-cherry"], "text": {"ru": "{q} вишни без косточек", "en": "{q} pitted sour cherries"}}
+{"id": "sour-cherry", "qty": 300, "unit": "g", "alts": [{"to": "sweet-cherry", "text": {"ru": "{q} черешни без косточек", "en": "{q} pitted sweet cherries"}}], "text": {"ru": "{q} вишни без косточек", "en": "{q} pitted sour cherries"}}
 {"id": "lemon-zest", "qty": 5, "unit": "pc", "text": {"ru": "Цедра {n} {pl:лимона|лимонов|лимонов|лимона}", "en": "Zest of {n} {pl:lemon|lemons}"}}
 {"id": "vanilla-pod", "qty": 0.5, "unit": "pod", "optional": true, "text": {"ru": "{n} {pl:стручок|стручка|стручков} ванили (опционально)", "en": "{n} vanilla {pl:pod|pods} (optional)"}}
 {"id": "salt", "qty": 1, "unit": "pinch", "stage": "finish", "measure": "taste", "text": {"ru": "щепотка соли", "en": "pinch of salt"}}
 ```
 
 A template is used only while the row shows its own ingredient; when the reader picks a substitute, the row
-falls back to the default label of the substitute. So keep the key fact (amount and ingredient) in the
+falls back to the default label of the substitute, unless the row's `alts` object for it brings its own `text`
+(the cherry row above keeps "pitted" for sweet cherries). So keep the key fact (amount and ingredient) in the
 ingredient itself, not only in the words around it. Write a number into `text` only through `{q}` or `{n}`: a
 literal "100 г" would not scale. An alternative ingredient ("300 g fresh apricots or 100 g dried") is a
 substitute, not text.
@@ -150,8 +151,8 @@ Recipe 4 (Вишнёвка, "Sour cherry") uses `sour-cherry` and offers `sweet-
 
 ### Preparation tokens
 
-Where `prep` names an ingredient the reader can swap (honey, lemon or lime juice), write a token instead of the
-word: `{<row id>:<form>}`. Russian forms are cases `nom`, `gen`, `acc`, `ins`; English forms are `one`, `other`.
+Where `prep` names an ingredient the reader can swap (honey, juice, zest, vanilla, herbs, ginger, tea, apricots,
+cherries: anything whose row offers a substitute), write a token instead of the word: `{<row id>:<form>}`. Russian forms are cases `nom`, `gen`, `acc`, `ins`; English forms are `one`, `other`.
 The token shows the chosen substitute in that form:
 
 ```json
@@ -162,8 +163,23 @@ The token shows the chosen substitute in that form:
 ```
 
 → «…смешайте с водкой, мёдом и лимонным соком», or «…сиропом агавы и лимонным соком» when agave syrup is
-chosen. The token's id must be one of the recipe's rows. Don't start a sentence with a token: it renders in
-lower case.
+chosen. The token's id must be one of the recipe's rows. A token or clause that starts a sentence is
+capitalized.
+
+When the step itself does not fit the substitute ("split the vanilla" with vanilla extract, "remove the zest"
+with dried peel), wrap the clause: `{<row id>|clause as written}`. With the row's own ingredient the clause shows
+as written; with a substitute it is replaced by that substitute's `prep` clause from the catalogue (`alts[].prep`,
+both languages, lower case, no final period), so write the clause so either reading fits the sentence:
+
+```json
+"ru": "Грубо раздробите кофе, {vanilla-pod|разрежьте ваниль}, залейте водкой.",
+"en": "Coarsely crack coffee beans, {vanilla-pod|split vanilla}, cover with vodka."
+```
+
+→ «…кофе, добавьте ванильный экстракт, залейте водкой» when vanilla extract is chosen. Sugar's substitutes
+(cane, brown, beet) are kinds of sugar, so "сахар" / "sugar" may stay a plain word. `test_recipes_text.mjs`
+fails when a swappable ingredient is named outside a token or clause, when a clause's row has a substitute
+without a `prep` clause, or when a substitute's prep still names the replaced ingredient.
 
 ### New ingredients
 
@@ -180,7 +196,8 @@ entry keyed by a stable lowercase kebab-case English id, following the existing 
   with `source` (use `"estimate"` when unsourced). See `docs/ingredient-data.md`.
 - `vegan` (`true` unless an animal product), `forms` for berries that also come frozen (`fresh` with
   `"default": true`, and `frozen`), and `alts` for substitutes (`to`, `factor`, optional `unit`, `note` in both
-  languages).
+  languages, and `prep` in both languages: the clause that replaces the recipes' `{id|…}` preparation clauses
+  for that substitute, e.g. "add the vanilla extract").
 - `emoji` and `svg`: start with `"svg": false` and add the icon as described next.
 
 `node --test scripts/test_ingredients.mjs` checks the entry.
@@ -323,8 +340,9 @@ node --input-type=module --check < site/app.js
 
 `test_catalogue.py` also checks the photo manifest: every recipe has 3–6 photos, each entry has an
 attribution and a Creative Commons license URL, and `site/photos/` holds exactly the files listed.
-`test_recipes_text.mjs` checks the rows (ids, one base row, row `alts`), the vegan status, and that `prep`
-tokens resolve with every vegan substitute.
+`test_recipes_text.mjs` checks the rows (ids, one base row, row `alts`), the vegan status, that `prep`
+tokens resolve with every vegan substitute, and that every single substitute's prep no longer names the
+ingredient it replaces.
 
 To read the rows as the page will show them for the 500 ml recipe, in both languages:
 

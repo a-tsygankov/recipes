@@ -45,6 +45,7 @@ test("alts point to existing ids, factors are positive finite numbers, notes in 
       assert.ok(cat[a.to], `${id} -> ${a.to}`);
       assert.ok(Number.isFinite(a.factor) && a.factor > 0, `${id} -> ${a.to} factor`);
       assert.ok(a.note?.ru && a.note?.en, `${id} -> ${a.to} note`);
+      if (a.prep) assert.ok(a.prep.ru && a.prep.en, `${id} -> ${a.to} prep`);
     }
   }
 });
@@ -77,4 +78,10 @@ test("substitute table", () => {
   for (const z of ["lemon-zest", "lime-zest", "orange-zest", "grapefruit-zest"])
     assert.deepEqual(pairs(z), [["dried-citrus-peel", 0.2, null], ["dried-citrus-peel", 1.2, "g"]]);
   assert.deepEqual(cat.basil.alts.map(a => a.factor), [1 / 9]);
+});
+
+test("beet sugar uses the standard Russian term «свекловичный» in every case", () => {
+  assert.deepEqual(cat["beet-sugar"].name.ru, {
+    nom: "свекловичный сахар", gen: "свекловичного сахара", acc: "свекловичный сахар", ins: "свекловичным сахаром",
+  });
 });

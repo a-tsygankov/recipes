@@ -75,13 +75,16 @@ test("row alts name only substitutes the catalogue knows for that ingredient", (
       const known = new Set((cat[row.id].alts ?? []).map(a => a.to));
       for (const a of row.alts) {
         if (typeof a === "string") assert.ok(known.has(a), `${r.slug}: ${row.id} alt ${a}`);
-        else {
-          assert.ok(cat[a.to], `${r.slug}: ${row.id} alt ${a.to}`);
-          assert.ok(Number.isFinite(a.factor) && a.factor > 0, `${r.slug}: ${row.id} alt ${a.to} factor`);
-          assert.ok(a.note?.ru && a.note?.en, `${r.slug}: ${row.id} alt ${a.to} note`);
-        }
+        else assert.ok(cat[a.to], `${r.slug}: ${row.id} alt ${a.to}`);
       }
-      assert.equal(rowAlternatives(row, cat).length, row.alts.length, `${r.slug}: ${row.id} alts resolve`);
+      const resolved = rowAlternatives(row, cat);
+      assert.equal(resolved.length, row.alts.length, `${r.slug}: ${row.id} alts resolve`);
+      // An object alt overrides the catalogue's alt to the same target; on its own it needs factor and note.
+      for (const a of resolved) {
+        assert.ok(Number.isFinite(a.factor) && a.factor > 0, `${r.slug}: ${row.id} alt ${a.to} factor`);
+        assert.ok(a.note?.ru && a.note?.en, `${r.slug}: ${row.id} alt ${a.to} note`);
+        for (const k of ["prep", "text"]) if (a[k]) assert.ok(a[k].ru && a[k].en, `${r.slug}: ${row.id} alt ${a.to} ${k}`);
+      }
     }
   }
 });
@@ -139,4 +142,76 @@ test("substitutable ingredients are named by token in prep", () => {
   const r = recipes.find(x => x.slug === "horseradish");
   assert.match(prepText(r, cat, { alts: { honey: "maple-syrup" } }, "ru"), /кленовым сиропом/);
   assert.match(prepText(r, cat, { alts: { honey: "agave-syrup" } }, "en"), /agave syrup/);
+});
+
+// Words that name a substitutable ingredient in prep text. Sugar's substitutes are
+// kinds of sugar, so "сахар" / "sugar" stays true for them and is not listed.
+const ZEST = { ru: /цедр/i, en: /zest/i }, JUICE = { ru: /сок/i, en: /juice/i };
+const PREP_WORDS = {
+  apricot: { ru: /абрикос/i, en: /apricot/i }, basil: { ru: /базилик/i, en: /basil/i },
+  dill: { ru: /укроп/i, en: /dill/i }, "earl-grey-tea": { ru: /чай(?!н)|эрл/i, en: /\btea\b|earl grey/i },
+  ginger: { ru: /имбир/i, en: /ginger/i }, honey: { ru: /мёд/i, en: /honey/i },
+  "lemon-zest": ZEST, "lime-zest": ZEST, "orange-zest": ZEST, "grapefruit-zest": ZEST,
+  "lemon-juice": JUICE, "lime-juice": JUICE, mint: { ru: /мят/i, en: /\bmint/i },
+  rosemary: { ru: /розмарин/i, en: /rosemary/i },
+  "sour-cherry": { ru: /вишн|вишен/i, en: /\bsour\b|\btart\b|montmorency|morello/i },
+  "vanilla-pod": { ru: /ванил/i, en: /vanilla/i },
+};
+const SUGARS = new Set(["sugar", "cane-sugar"]);
+const PREP_PART = /\{([a-z0-9-]+)(?::[a-z]+|\|[^{}]*)\}/g;
+const swappable = r => r.ingredients.filter(row => rowAlternatives(row, cat).length && !SUGARS.has(row.id));
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+test("every substitutable ingredient has its prep words listed for this check", () => {
+  for (const r of recipes) for (const row of swappable(r)) assert.ok(PREP_WORDS[row.id], `${r.slug}: ${row.id}`);
+});
+
+test("prep names substitutable ingredients only through {id:case} tokens or {id|clause} parts", () => {
+  for (const r of recipes) for (const lang of LANGS) {
+    const plain = r.prep[lang].replace(PREP_PART, "");
+    for (const row of swappable(r)) assert.doesNotMatch(plain, PREP_WORDS[row.id][lang], `${r.slug} ${lang}: ${row.id} named outside a token`);
+  }
+});
+
+test("a substitute's clause exists, in both languages, wherever prep has a clause for the row", () => {
+  for (const r of recipes) for (const lang of LANGS) {
+    for (const [, id] of r.prep[lang].matchAll(/\{([a-z0-9-]+)\|/g)) {
+      const row = r.ingredients.find(x => x.id === id);
+      assert.ok(row, `${r.slug} ${lang}: {${id}|…} is not a row`);
+      for (const a of rowAlternatives(row, cat)) assert.ok(a.prep?.ru && a.prep?.en, `${r.slug}: ${id} -> ${a.to} prep`);
+    }
+  }
+});
+
+test("every single substitute renders prep without naming the replaced ingredient where it was replaced", () => {
+  let checked = 0;
+  for (const r of recipes) for (const row of swappable(r)) for (const alt of rowAlternatives(row, cat)) for (const lang of LANGS) {
+    // Only this row's tokens and clauses: other rows (a second zest) keep their own names.
+    const own = { ...r, prep: { [lang]: r.prep[lang].replace(PREP_PART, (m, id) => (id === row.id ? m : "")) } };
+    const choices = { alts: { [row.id]: alt.to } };
+    const text = prepText(own, cat, choices, lang);
+    assert.doesNotMatch(prepText(r, cat, choices, lang), /[{}|]/, `${r.slug} ${lang} ${alt.to}`);
+    const names = Object.values(cat[alt.to].name[lang]);
+    const rest = [...names, alt.prep?.[lang] ?? ""].filter(Boolean).sort((a, b) => b.length - a.length)
+      .reduce((s, n) => s.replace(new RegExp(escRe(n), "gi"), ""), text);
+    assert.doesNotMatch(rest, PREP_WORDS[row.id][lang], `${r.slug} ${lang} ${row.id} -> ${alt.to}: ${text}`);
+    checked++;
+  }
+  assert.ok(checked > 60, String(checked));
+});
+
+test("substitute clauses read in place: capitalized at a sentence start, as written otherwise", () => {
+  const by = slug => recipes.find(r => r.slug === slug);
+  assert.match(prepText(by("ginger-lemon"), cat, { alts: { ginger: "dried-ginger" } }, "ru"), /^Возьмите сушёный имбирь/);
+  assert.match(prepText(by("ginger-lemon"), cat, {}, "ru"), /^Нарежьте имбирь тонко, снимите цедру/);
+  assert.match(prepText(by("coffee-vanilla"), cat, { alts: { "vanilla-pod": "vanilla-extract" } }, "en"), /beans, add the vanilla extract, cover/);
+  assert.match(prepText(by("blueberry"), cat, { alts: { "lemon-zest": "dried-citrus-peel" } }, "ru"), /Сушёную цедру цитрусовых уберите/);
+  assert.doesNotMatch(prepText(by("cherry"), cat, { alts: { "sour-cherry": "sweet-cherry" } }, "en"), /Montmorency/);
+});
+
+test("the sweet cherry substitute still says pitted", () => {
+  const r = recipes.find(x => x.slug === "cherry"), i = r.ingredients.findIndex(x => x.id === "sour-cherry");
+  const row = r.ingredients[i], choices = { alts: { "sour-cherry": "sweet-cherry" } };
+  assert.equal(rowLabel(resolveRow(row, cat, choices), row, cat, { lang: "ru" }), "300 г черешни без косточек");
+  assert.equal(rowLabel(resolveRow(row, cat, choices), row, cat, { lang: "en" }), "300 g pitted sweet cherries");
 });

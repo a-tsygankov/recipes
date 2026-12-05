@@ -87,6 +87,10 @@
           "en": "Dried apricots are sweeter and more caramel-like; use a third of the weight and a little less sugar.",
           "ru": "Курага слаще и карамельнее, пахнет сушёным; плода нужно втрое меньше, сахара можно убавить."
         },
+        "prep": {
+          "en": "halve the dried apricots",
+          "ru": "разрежьте курагу пополам"
+        },
         "to": "dried-apricot"
       }
     ],
@@ -120,6 +124,10 @@
         "note": {
           "en": "Dried basil tastes of hay and tea, without the fresh brightness.",
           "ru": "Сушёный базилик пахнет сеном и чаем, свежей яркости нет."
+        },
+        "prep": {
+          "en": "infuse the dried basil separately and blend to taste",
+          "ru": "сушёный базилик настаивайте отдельно и добавляйте по вкусу"
         },
         "to": "dried-herbs",
         "unit": "g"
@@ -164,10 +172,10 @@
         "other": "beet sugar"
       },
       "ru": {
-        "acc": "свекольный сахар",
-        "gen": "свекольного сахара",
-        "ins": "свекольным сахаром",
-        "nom": "свекольный сахар"
+        "acc": "свекловичный сахар",
+        "gen": "свекловичного сахара",
+        "ins": "свекловичным сахаром",
+        "nom": "свекловичный сахар"
       }
     },
     "source": "FDC 169655",
@@ -766,6 +774,10 @@
           "en": "Dried dill is milder and loses its freshness.",
           "ru": "Сушёный укроп мягче и теряет свежесть."
         },
+        "prep": {
+          "en": "add the dried dill",
+          "ru": "добавьте сушёный укроп"
+        },
         "to": "dried-herbs",
         "unit": "g"
       }
@@ -891,6 +903,10 @@
           "en": "Bagged tea is finer and turns tannic sooner: steep for less time.",
           "ru": "Пакетированный чай мельче и быстрее горчит: настаивайте меньше."
         },
+        "prep": {
+          "en": "infuse the tea bags separately, for a shorter time",
+          "ru": "чайные пакетики настаивайте отдельно, но меньше по времени"
+        },
         "to": "tea-bag",
         "unit": "pc"
       }
@@ -948,6 +964,10 @@
           "en": "Sharper and earthier, without the fresh brightness; ground ginger would cloud the drink.",
           "ru": "Вкус острее и землистее, без свежей яркости; молотый имбирь мутит настойку."
         },
+        "prep": {
+          "en": "use the dried ginger pieces whole",
+          "ru": "возьмите сушёный имбирь целыми кусочками"
+        },
         "to": "dried-ginger"
       }
     ],
@@ -1002,6 +1022,10 @@
           "en": "Dried peel is more bitter and marmalade-like (grapefruit); use a fifth of the fresh weight.",
           "ru": "Сушёная цедра горчит сильнее и пахнет мармеладом (грейпфрут); по весу берите 1/5 от свежей."
         },
+        "prep": {
+          "en": "take the dried peel",
+          "ru": "возьмите сушёную цедру"
+        },
         "to": "dried-citrus-peel"
       },
       {
@@ -1009,6 +1033,10 @@
         "note": {
           "en": "When the zest is given per fruit: about 1.2 g dried peel per fruit.",
           "ru": "Если цедра указана на фрукт: около 1,2 г сушёной цедры на один плод."
+        },
+        "prep": {
+          "en": "take the dried peel",
+          "ru": "возьмите сушёную цедру"
         },
         "to": "dried-citrus-peel",
         "unit": "g"
@@ -1188,6 +1216,10 @@
           "en": "Dried peel is more bitter and marmalade-like (lemon); use a fifth of the fresh weight.",
           "ru": "Сушёная цедра горчит сильнее и пахнет мармеладом (лимон); по весу берите 1/5 от свежей."
         },
+        "prep": {
+          "en": "take the dried peel",
+          "ru": "возьмите сушёную цедру"
+        },
         "to": "dried-citrus-peel"
       },
       {
@@ -1195,6 +1227,10 @@
         "note": {
           "en": "When the zest is given per fruit: about 1.2 g dried peel per fruit.",
           "ru": "Если цедра указана на фрукт: около 1,2 г сушёной цедры на один плод."
+        },
+        "prep": {
+          "en": "take the dried peel",
+          "ru": "возьмите сушёную цедру"
         },
         "to": "dried-citrus-peel",
         "unit": "g"
@@ -1277,6 +1313,10 @@
           "en": "Dried peel is more bitter and marmalade-like (lime); use a fifth of the fresh weight.",
           "ru": "Сушёная цедра горчит сильнее и пахнет мармеладом (лайм); по весу берите 1/5 от свежей."
         },
+        "prep": {
+          "en": "take the dried peel",
+          "ru": "возьмите сушёную цедру"
+        },
         "to": "dried-citrus-peel"
       },
       {
@@ -1284,6 +1324,10 @@
         "note": {
           "en": "When the zest is given per fruit: about 1.2 g dried peel per fruit.",
           "ru": "Если цедра указана на фрукт: около 1,2 г сушёной цедры на один плод."
+        },
+        "prep": {
+          "en": "take the dried peel",
+          "ru": "возьмите сушёную цедру"
         },
         "to": "dried-citrus-peel",
         "unit": "g"
@@ -1398,6 +1442,10 @@
           "en": "Dried mint is much more tea-like and less fresh.",
           "ru": "Сушёная мята заметно чайная и менее свежая."
         },
+        "prep": {
+          "en": "add the dried mint and don't over-infuse it",
+          "ru": "добавьте сушёную мяту и не передерживайте её"
+        },
         "to": "dried-herbs",
         "unit": "g"
       }
@@ -1459,6 +1507,10 @@
           "en": "Dried peel is more bitter and marmalade-like (orange); use a fifth of the fresh weight.",
           "ru": "Сушёная цедра горчит сильнее и пахнет мармеладом (апельсин); по весу берите 1/5 от свежей."
         },
+        "prep": {
+          "en": "take the dried peel",
+          "ru": "возьмите сушёную цедру"
+        },
         "to": "dried-citrus-peel"
       },
       {
@@ -1466,6 +1518,10 @@
         "note": {
           "en": "When the zest is given per fruit: about 1.2 g dried peel per fruit.",
           "ru": "Если цедра указана на фрукт: около 1,2 г сушёной цедры на один плод."
+        },
+        "prep": {
+          "en": "take the dried peel",
+          "ru": "возьмите сушёную цедру"
         },
         "to": "dried-citrus-peel",
         "unit": "g"
@@ -1745,6 +1801,10 @@
           "en": "Dried rosemary is more resinous and sharper.",
           "ru": "Сушёный розмарин смолистее и резче."
         },
+        "prep": {
+          "en": "infuse the dried rosemary separately and blend to taste",
+          "ru": "сушёный розмарин настаивайте отдельно и добавляйте по вкусу"
+        },
         "to": "dried-herbs",
         "unit": "g"
       }
@@ -1805,6 +1865,10 @@
         "note": {
           "en": "Sweet cherries carry about 4 g more sugar per 100 g and half the acid: keep the sugar at the lower end and add 1–2 tsp lemon juice per 300 g.",
           "ru": "Черешня слаще (+4 г сахара на 100 г) и вдвое менее кислая: сахара берите по нижней границе и добавьте 1–2 ч. л. лимонного сока на 300 г."
+        },
+        "prep": {
+          "en": "sweet cherries are sweeter and less tart, so keep the sugar at the lower end",
+          "ru": "черешня слаще и менее кислая, поэтому сахара берите по нижней границе"
         },
         "to": "sweet-cherry"
       }
@@ -2058,6 +2122,10 @@
           "en": "Extract is milder and has no seeds; about a tablespoon per pod.",
           "ru": "Экстракт мягче и без чёрных зёрен; на стручок примерно столовая ложка."
         },
+        "prep": {
+          "en": "add the vanilla extract",
+          "ru": "добавьте ванильный экстракт"
+        },
         "to": "vanilla-extract",
         "unit": "tbsp"
       },
@@ -2066,6 +2134,10 @@
         "note": {
           "en": "Paste keeps the seeds and is slightly sweet; a tablespoon per pod.",
           "ru": "Паста сохраняет зёрна, чуть сладковата; на стручок столовая ложка."
+        },
+        "prep": {
+          "en": "add the vanilla paste",
+          "ru": "добавьте ванильную пасту"
         },
         "to": "vanilla-paste",
         "unit": "tbsp"

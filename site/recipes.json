@@ -53,8 +53,8 @@
       {"id": "water", "qty": [150, 200], "unit": "ml", "stage": "finish"}
     ],
     "prep": {
-      "ru": "Снимите только жёлтую цедру, залейте водкой. После экстракции сварите сироп из сахара и воды, остудите и смешайте с фильтратом.",
-      "en": "Remove only the yellow zest and cover with vodka. After infusion, make syrup from sugar and water, cool, and mix with the filtered spirit."
+      "ru": "{lemon-zest|Снимите только жёлтую цедру}, залейте водкой. После экстракции сварите сироп из сахара и воды, остудите и смешайте с фильтратом.",
+      "en": "{lemon-zest|Remove only the yellow zest} and cover with vodka. After infusion, make syrup from sugar and water, cool, and mix with the filtered spirit."
     },
     "photoQuery": "limoncello liqueur"
   },
@@ -107,12 +107,12 @@
     },
     "ingredients": [
       {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
-      {"id": "sour-cherry", "qty": 300, "unit": "g", "alts": ["sweet-cherry"], "text": {"ru": "{q} вишни без косточек", "en": "{q} pitted sour cherries"}},
+      {"id": "sour-cherry", "qty": 300, "unit": "g", "alts": [{"to": "sweet-cherry", "text": {"ru": "{q} черешни без косточек", "en": "{q} pitted sweet cherries"}}], "text": {"ru": "{q} вишни без косточек", "en": "{q} pitted sour cherries"}},
       {"id": "sugar", "qty": [70, 120], "unit": "g"}
     ],
     "prep": {
-      "ru": "Удалите косточки (замороженную вишню обычно продают уже без них). Добавьте сахар и водку.",
-      "en": "Pit the cherries (frozen sour cherries are usually sold pitted). Add sugar and vodka. Use sour (tart) cherries such as Montmorency or Morello: sweet cherries give a flatter, sweeter infusion."
+      "ru": "Удалите косточки (замороженную {sour-cherry:acc} обычно продают уже без них). Добавьте сахар и водку.",
+      "en": "Pit the cherries (frozen {sour-cherry:other} are usually sold pitted). Add sugar and vodka. {sour-cherry|Use sour (tart) cherries such as Montmorency or Morello: sweet cherries give a flatter, sweeter infusion}."
     },
     "photoQuery": "sour cherries"
   },
@@ -201,8 +201,8 @@
       {"id": "orange-zest", "qty": 1, "unit": "strip", "measure": "taste", "alts": [{"to": "dried-citrus-peel", "factor": 0.2, "unit": "g", "note": {"ru": "Сушёная цедра горчит сильнее; вместо кусочка свежей хватит щепотки сушёной (около 0,2 г).", "en": "Dried peel is more bitter; a pinch of it (about 0.2 g) replaces a small piece of fresh zest."}}], "text": {"ru": "кусочек апельсиновой цедры", "en": "small piece of orange zest"}}
     ],
     "prep": {
-      "ru": "Промойте орехи горячей водой, остудите, добавьте цедру, сахар и водку.",
-      "en": "Rinse nuts in hot water, cool, add zest, sugar and vodka."
+      "ru": "Промойте орехи горячей водой, остудите, добавьте {orange-zest:acc}, сахар и водку.",
+      "en": "Rinse nuts in hot water, cool, add {orange-zest:one}, sugar and vodka."
     },
     "photoQuery": "pine nuts in shell"
   },
@@ -231,8 +231,8 @@
       {"id": "honey", "qty": [20, 30], "unit": "g"}
     ],
     "prep": {
-      "ru": "Нарежьте имбирь тонко, снимите цедру без белой части, добавьте {honey:acc} и водку.",
-      "en": "Thinly slice ginger, remove zest without pith, add {honey:one} and vodka."
+      "ru": "{ginger|Нарежьте имбирь тонко}, {lemon-zest|снимите цедру без белой части}, добавьте {honey:acc} и водку.",
+      "en": "{ginger|Thinly slice ginger}, {lemon-zest|remove zest without pith}, add {honey:one} and vodka."
     },
     "photoQuery": "ginger lemon"
   },
@@ -261,8 +261,8 @@
       {"id": "sugar", "qty": [50, 100], "unit": "g"}
     ],
     "prep": {
-      "ru": "Грубо раздробите кофе, разрежьте ваниль, залейте водкой. Добавьте сахар и профильтруйте.",
-      "en": "Coarsely crack coffee beans, split vanilla, cover with vodka. Add sugar and filter."
+      "ru": "Грубо раздробите кофе, {vanilla-pod|разрежьте ваниль}, залейте водкой. Добавьте сахар и профильтруйте.",
+      "en": "Coarsely crack coffee beans, {vanilla-pod|split vanilla}, cover with vodka. Add sugar and filter."
     },
     "photoQuery": "coffee beans vanilla"
   },
@@ -443,8 +443,8 @@
       {"id": "lime-zest", "qty": 1, "unit": "strip", "measure": "taste", "alts": [{"to": "dried-citrus-peel", "factor": 0.2, "unit": "g", "note": {"ru": "Сушёная цедра горчит сильнее; вместо кусочка свежей хватит щепотки сушёной (около 0,2 г).", "en": "Dried peel is more bitter; a pinch of it (about 0.2 g) replaces a small piece of fresh zest."}}], "text": {"ru": "немного цедры лайма", "en": "small amount of lime zest"}}
     ],
     "prep": {
-      "ru": "Разрежьте клубнику, добавьте водку, сахар и цедру. Базилик лучше экстрагировать отдельно и добавить по вкусу после охлаждения.",
-      "en": "Slice strawberries; add vodka, sugar and zest. Infuse basil separately and blend to taste after cooling."
+      "ru": "Разрежьте клубнику, добавьте водку, сахар и {lime-zest:acc}. {basil|Базилик лучше экстрагировать отдельно и добавить по вкусу после охлаждения}.",
+      "en": "Slice strawberries; add vodka, sugar and {lime-zest:one}. {basil|Infuse basil separately and blend to taste after cooling}."
     },
     "photoQuery": "strawberry basil"
   },
@@ -474,8 +474,8 @@
       {"id": "lime-juice", "qty": 20, "unit": "ml"}
     ],
     "prep": {
-      "ru": "Снимите цедру без белой части, добавьте мяту и водку. Не передерживайте мяту. Сахар и {lime-juice:acc} добавьте по вкусу.",
-      "en": "Remove zest without pith, add mint and vodka. Avoid over-infusing mint. Add sugar and {lime-juice:one} to taste."
+      "ru": "{lime-zest|Снимите цедру без белой части}, залейте водкой. {mint|Добавьте мяту и не передерживайте её}. Сахар и {lime-juice:acc} добавьте по вкусу.",
+      "en": "{lime-zest|Remove zest without pith} and cover with vodka. {mint|Add mint and avoid over-infusing it}. Add sugar and {lime-juice:one} to taste."
     },
     "photoQuery": "mint lime"
   },
@@ -505,8 +505,8 @@
       {"id": "water", "qty": 50, "unit": "ml", "stage": "finish", "text": {"ru": "{q} воды для сиропа", "en": "{q} water for syrup"}}
     ],
     "prep": {
-      "ru": "Залейте кокос и ваниль водкой. После охлаждения удалите застывший жир, профильтруйте и добавьте охлаждённый сироп. Можно взять белый ром вместо водки.",
-      "en": "Cover coconut and vanilla with vodka. Chill, remove solidified fat, filter, then add cooled syrup. White rum can replace vodka."
+      "ru": "Залейте кокос водкой, {vanilla-pod|добавьте ваниль}. После охлаждения удалите застывший жир, профильтруйте и добавьте охлаждённый сироп. Можно взять белый ром вместо водки.",
+      "en": "Cover coconut with vodka and {vanilla-pod|add vanilla}. Chill, remove solidified fat, filter, then add cooled syrup. White rum can replace vodka."
     },
     "photoQuery": "coconut flakes coconut"
   },
@@ -569,8 +569,8 @@
       {"id": "black-pepper", "qty": 2, "unit": "pc"}
     ],
     "prep": {
-      "ru": "Слегка раздавите ягоды и специи, добавьте цедру и водку. Сахар не нужен. Не используйте неизвестные виды можжевельника.",
-      "en": "Lightly crush berries and spices, add zest and vodka. No sugar needed. Do not use unidentified juniper species."
+      "ru": "Слегка раздавите ягоды и специи, добавьте {lemon-zest:acc}, {orange-zest:acc} и водку. Сахар не нужен. Не используйте неизвестные виды можжевельника.",
+      "en": "Lightly crush berries and spices, add {lemon-zest:one}, {orange-zest:one} and vodka. No sugar needed. Do not use unidentified juniper species."
     },
     "photoQuery": "Juniperus communis berries"
   },
@@ -606,8 +606,8 @@
       {"id": "caramelized-sugar", "qty": [30, 50], "unit": "g", "stage": "finish", "text": {"ru": "{q} карамелизированного сахара", "en": "{q} caramelized sugar"}}
     ],
     "prep": {
-      "ru": "Смешайте цедру и пищевые пряности с водкой. После фильтрации добавьте карамель. Авторская версия, не оригинальный рецепт.",
-      "en": "Combine zest and culinary spices with vodka. After filtering, add caramel. An original adaptation, not the commercial formula."
+      "ru": "Смешайте {orange-zest:acc}, {lemon-zest:acc} и пищевые пряности с водкой. После фильтрации добавьте карамель. Авторская версия, не оригинальный рецепт.",
+      "en": "Combine {orange-zest:one}, {lemon-zest:one} and culinary spices with vodka. After filtering, add caramel. An original adaptation, not the commercial formula."
     },
     "photoQuery": "star anise cinnamon cardamom spices"
   },
@@ -637,8 +637,8 @@
       {"id": "sugar", "qty": [30, 50], "unit": "g"}
     ],
     "prep": {
-      "ru": "Нарежьте груши с кожурой, удалите сердцевину. Раздавите кардамон, добавьте ваниль, сахар и водку.",
-      "en": "Slice unpeeled pears, remove cores. Crack cardamom and add vanilla, sugar and vodka."
+      "ru": "Нарежьте груши с кожурой, удалите сердцевину. Раздавите кардамон, {vanilla-pod|добавьте ваниль}, сахар и водку.",
+      "en": "Slice unpeeled pears, remove cores. Crack cardamom and {vanilla-pod|add vanilla}, sugar and vodka."
     },
     "photoQuery": "pear fruit cardamom"
   },
@@ -668,8 +668,8 @@
       {"id": "orange-zest", "qty": 0.25, "unit": "pc", "text": {"ru": "цедра {n} {pl:апельсина|апельсинов|апельсинов|апельсина}", "en": "zest of {n} {pl:orange|oranges}"}}
     ],
     "prep": {
-      "ru": "Удалите косточки и нарежьте абрикосы. Добавьте сахар, ваниль, цедру и водку. Часть водки можно заменить бренди.",
-      "en": "Pit and slice apricots. Add sugar, vanilla, zest and vodka. Brandy may replace part of the vodka."
+      "ru": "{apricot|Удалите косточки и нарежьте абрикосы}. {vanilla-pod|Добавьте ваниль}, сахар, {orange-zest:acc} и водку. Часть водки можно заменить бренди.",
+      "en": "{apricot|Pit and slice apricots}. {vanilla-pod|Add vanilla}, sugar, {orange-zest:one} and vodka. Brandy may replace part of the vodka."
     },
     "photoQuery": "apricot fruit"
   },
@@ -700,8 +700,8 @@
       {"id": "orange-zest", "qty": 1, "unit": "strip", "measure": "taste", "alts": [{"to": "dried-citrus-peel", "factor": 0.2, "unit": "g", "note": {"ru": "Сушёная цедра горчит сильнее; вместо кусочка свежей хватит щепотки сушёной (около 0,2 г).", "en": "Dried peel is more bitter; a pinch of it (about 0.2 g) replaces a small piece of fresh zest."}}], "text": {"ru": "немного апельсиновой цедры", "en": "small amount of orange zest"}}
     ],
     "prep": {
-      "ru": "Смешайте ягоды, {honey:acc}, ваниль, цедру и водку. Можно заменить 20% объёма водки коньяком.",
-      "en": "Combine berries, {honey:one}, vanilla, zest and vodka. Optionally replace 20% of the vodka with cognac."
+      "ru": "Смешайте ягоды, {honey:acc}, {orange-zest:acc} и водку, {vanilla-pod|добавьте ваниль}. Можно заменить 20% объёма водки коньяком.",
+      "en": "Combine berries, {honey:one}, {orange-zest:one} and vodka; {vanilla-pod|add vanilla}. Optionally replace 20% of the vodka with cognac."
     },
     "photoQuery": "raspberries blackberries"
   },
@@ -731,8 +731,8 @@
       {"id": "lemon-zest", "qty": 0.25, "unit": "pc", "text": {"ru": "цедра {n} {pl:лимона|лимонов|лимонов|лимона}", "en": "zest of {n} {pl:lemon|lemons}"}}
     ],
     "prep": {
-      "ru": "Слегка разомните ягоды, смешайте с водкой, сахаром и цедрой. Чай отдельно экстрагируйте 15–30 минут, процедите и добавьте по вкусу.",
-      "en": "Lightly crush berries; mix with vodka, sugar and zest. Infuse tea separately for 15–30 minutes, strain, and blend to taste."
+      "ru": "Слегка разомните ягоды, смешайте с водкой, сахаром и {lemon-zest:ins}. {earl-grey-tea|Чай отдельно экстрагируйте 15–30 минут}, процедите и добавьте по вкусу.",
+      "en": "Lightly crush berries; mix with vodka, sugar and {lemon-zest:one}. {earl-grey-tea|Infuse tea separately for 15–30 minutes}, strain, and blend to taste."
     },
     "photoQuery": "blueberries fruit"
   },
@@ -762,8 +762,8 @@
       {"id": "lemon-zest", "qty": 0.25, "unit": "pc", "text": {"ru": "цедра {n} {pl:лимона|лимонов|лимонов|лимона}", "en": "zest of {n} {pl:lemon|lemons}"}}
     ],
     "prep": {
-      "ru": "Удалите белые перегородки, слегка разомните зёрна, добавьте сахар, корицу, цедру и водку.",
-      "en": "Remove white membranes, lightly crush arils, add sugar, cinnamon, zest and vodka."
+      "ru": "Удалите белые перегородки, слегка разомните зёрна, добавьте сахар, корицу, {lemon-zest:acc} и водку.",
+      "en": "Remove white membranes, lightly crush arils, add sugar, cinnamon, {lemon-zest:one} and vodka."
     },
     "photoQuery": "pomegranate arils"
   },
@@ -825,8 +825,8 @@
       {"id": "salt", "qty": 1, "unit": "pinch", "stage": "finish", "measure": "taste", "text": {"ru": "щепотка соли", "en": "pinch of salt"}}
     ],
     "prep": {
-      "ru": "Залейте дроблёные какао-бобы и ваниль водкой. После фильтрации добавьте охлаждённый сахарный сироп и соль.",
-      "en": "Cover cacao nibs and vanilla with vodka. After filtering add cooled sugar syrup and salt."
+      "ru": "Залейте дроблёные какао-бобы водкой, {vanilla-pod|добавьте ваниль}. После фильтрации добавьте охлаждённый сахарный сироп и соль.",
+      "en": "Cover cacao nibs with vodka and {vanilla-pod|add vanilla}. After filtering add cooled sugar syrup and salt."
     },
     "photoQuery": "cacao nibs"
   },
@@ -856,8 +856,8 @@
       {"id": "sugar", "qty": [10, 30], "unit": "g"}
     ],
     "prep": {
-      "ru": "Снимите цедру, очистите мякоть от белой части. Добавьте водку и сахар. Розмарин экстрагируйте отдельно и добавьте по вкусу.",
-      "en": "Remove zest and white pith from pulp. Add vodka and sugar. Infuse rosemary separately and blend to taste."
+      "ru": "{grapefruit-zest|Снимите цедру}, очистите мякоть от белой части. Добавьте водку и сахар. {rosemary|Розмарин экстрагируйте отдельно и добавьте по вкусу}.",
+      "en": "{grapefruit-zest|Remove the zest}, then trim the white pith from the pulp. Add vodka and sugar. {rosemary|Infuse rosemary separately and blend to taste}."
     },
     "photoQuery": "pink grapefruit rosemary"
   },
@@ -888,8 +888,8 @@
       {"id": "salt", "qty": 1, "unit": "pinch", "measure": "taste", "text": {"ru": "щепотка соли", "en": "pinch of salt"}}
     ],
     "prep": {
-      "ru": "Нарежьте огурец, добавьте укроп, специи, соль и водку. Предпочтительно холодное настаивание в холодильнике для свежего аромата.",
-      "en": "Slice cucumber, add dill, spices, salt and vodka. Refrigerated cold infusion is preferred to preserve freshness."
+      "ru": "Нарежьте огурец, {dill|добавьте укроп}, специи, соль и водку. Предпочтительно холодное настаивание в холодильнике для свежего аромата.",
+      "en": "Slice cucumber, {dill|add dill}, spices, salt and vodka. Refrigerated cold infusion is preferred to preserve freshness."
     },
     "photoQuery": "cucumber dill"
   },
@@ -919,8 +919,8 @@
       {"id": "cane-sugar", "qty": [20, 40], "unit": "g"}
     ],
     "prep": {
-      "ru": "Очистите манго, удалите косточку, нарежьте. Добавьте цедру, сахар и водку. Чили экстрагируйте отдельно и дозируйте по вкусу.",
-      "en": "Peel and pit mango, then cube. Add zest, sugar and vodka. Infuse chili separately and dose to taste."
+      "ru": "Очистите манго, удалите косточку, нарежьте. Добавьте {lime-zest:acc}, сахар и водку. Чили экстрагируйте отдельно и дозируйте по вкусу.",
+      "en": "Peel and pit mango, then cube. Add {lime-zest:one}, sugar and vodka. Infuse chili separately and dose to taste."
     },
     "photoQuery": "mango fruit chili"
   },
@@ -990,8 +990,8 @@
       {"id": "lemon-zest", "qty": 1, "unit": "strip", "measure": "taste", "alts": [{"to": "dried-citrus-peel", "factor": 0.2, "unit": "g", "note": {"ru": "Сушёная цедра горчит сильнее; вместо кусочка свежей хватит щепотки сушёной (около 0,2 г).", "en": "Dried peel is more bitter; a pinch of it (about 0.2 g) replaces a small piece of fresh zest."}}], "text": {"ru": "полоска лимонной цедры", "en": "strip of lemon zest"}}
     ],
     "prep": {
-      "ru": "Переберите и промойте ягоды, обсушите. Слегка разомните их: кожица плотная и без этого отдаёт цвет медленно. Добавьте сахар, цедру и водку. При обычном настаивании встряхивайте банку раз в 2–3 дня. Цедру уберите через неделю, чтобы не появилась горечь.",
-      "en": "Sort, rinse and dry the berries. Crush them lightly, since the firm skins release color slowly otherwise. Add sugar, zest and vodka. For the traditional method shake the jar every 2–3 days. Remove the zest after a week so it does not turn bitter."
+      "ru": "Переберите и промойте ягоды, обсушите. Слегка разомните их: кожица плотная и без этого отдаёт цвет медленно. Добавьте сахар, {lemon-zest:acc} и водку. При обычном настаивании встряхивайте банку раз в 2–3 дня. {lemon-zest:acc} уберите через неделю, чтобы не появилась горечь.",
+      "en": "Sort, rinse and dry the berries. Crush them lightly, since the firm skins release color slowly otherwise. Add sugar, {lemon-zest:one} and vodka. For the traditional method shake the jar every 2–3 days. Remove the {lemon-zest:one} after a week so it does not turn bitter."
     },
     "photoQuery": "blueberries"
   },
@@ -1020,8 +1020,8 @@
       {"id": "vanilla-pod", "qty": 0.5, "unit": "pod", "optional": true, "text": {"ru": "{n} {pl:стручок|стручка|стручков} ванили (по желанию)", "en": "{n} vanilla {pl:pod|pods} (optional)"}}
     ],
     "prep": {
-      "ru": "Переберите ягоды, промойте и обсушите. Слегка разомните, добавьте сахар, ваниль и водку. При обычном настаивании встряхивайте банку раз в 2–3 дня. Не держите ягоды в водке дольше 2–3 месяцев: плотная сердцевинка ежевики начинает давать горечь.",
-      "en": "Sort, rinse and dry the berries. Crush them lightly and add sugar, vanilla and vodka. For the traditional method shake the jar every 2–3 days. Don't leave the berries in the vodka for more than 2–3 months, because the firm core of each berry turns the infusion bitter."
+      "ru": "Переберите ягоды, промойте и обсушите. Слегка разомните, {vanilla-pod|добавьте ваниль}, сахар и водку. При обычном настаивании встряхивайте банку раз в 2–3 дня. Не держите ягоды в водке дольше 2–3 месяцев: плотная сердцевинка ежевики начинает давать горечь.",
+      "en": "Sort, rinse and dry the berries. Crush them lightly and {vanilla-pod|add vanilla}, sugar and vodka. For the traditional method shake the jar every 2–3 days. Don't leave the berries in the vodka for more than 2–3 months, because the firm core of each berry turns the infusion bitter."
     },
     "photoQuery": "blackberries"
   }
