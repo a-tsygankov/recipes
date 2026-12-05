@@ -124,7 +124,8 @@ Fields:
 
 - `qty`: a number or `[min, max]`. `unit`: `g`, `ml`, `tsp`, `tbsp`, `pc` (pieces) or a named piece unit (`pod`,
   `stick`, `strip`, `leaf`, `sprig`, `pinch`) defined in a small unit table with names and plural forms. Rows the
-  recipe measures in spoons (½ tsp coriander, 1 tsp lemon juice) stay in spoons in every unit system; their
+  recipe measures in spoons (½ tsp coriander, 1 tsp lemon juice) stay in spoons in metric, and outside metric
+  scale up to tablespoons and then cups as amounts grow (final review); their
   displacement uses `gPerTsp`/ml per tsp.
 - `text` (optional): a template overriding the ingredient's default label. Placeholders: `{q}` amount with unit
   in the active unit system, `{n}` the bare number, `{pl:a|b|c}` plural form chosen by the number (ru:
@@ -201,7 +202,7 @@ estimate is 1.93–1.98 L, so the help text suggests weighing the jar full of wa
 64 oz (default); Ball regular half-pint, pint and quart and wide pint and quart (brimful from Uline/Fillmore
 spec sheets); Ball wide 24 oz and 1 gallon with estimated brimful volumes, marked as estimates (owner asked for
 the typical American jars). Also standard glass twist-off jars **0.5 L, 1 L and 3 L** (the common Russian/European
-sizes; owner decided): brimful 560, 1060 and 3200 ml, heights 117/161/235 mm, bodies 88/104/153 mm (GOST
+sizes; owner decided): brimful 560, 1060 and 3200 ml (the calibrated 3 L profile gives 3204 ml), heights 117/161/235 mm, bodies 88/104/153 mm (GOST
 5717.2-2003); shoulder shape is approximate.
 **Custom jar:** the user enters the brimful volume (help text: fill with water to the rim and measure, or take
 the label volume +5–9 %); it is drawn as a generic jar with % and ml only, no depths.
@@ -374,7 +375,7 @@ could not source are marked "estimate" in that file and in a `source` field next
 - Ranges count at their upper end in the fill; pieces may take at most 60 % of the space under the line.
 - Recipes with syrup added after straining are sized so the finished drink fits in the same jar up to the rim; the
   headspace applies only while infusing (owner decided).
-- Spoon-measured rows stay in spoons in every unit system.
+- Spoon-measured rows stay in spoons in metric; US and cups modes move to tablespoons and cups as amounts grow.
 - No catalogue vegan filter until a recipe exists that cannot be made vegan.
 - Sweet and sour cherry are separate ingredients; recipe 4 is sour cherry.
 
