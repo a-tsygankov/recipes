@@ -99,3 +99,45 @@ test("roundCount and pluralRu", () => {
   assert.equal(pluralRu(11), "many");
   assert.equal(pluralRu(112), "many");
 });
+
+test("cups mode: the base liquor in ¼ cups plus fl oz", () => {
+  assert.equal(formatAmount({qty:1064, unit:"ml", ing:vodka, role:"base", system:"cups", lang:"en"}), "4½ cups (36 fl oz)");
+  assert.equal(formatAmount({qty:1064, unit:"ml", ing:vodka, role:"base", system:"cups", lang:"ru"}), "4½ чашки (36 жидк. унц.)");
+  assert.equal(formatAmount({qty:1110, unit:"ml", ing:vodka, role:"base", system:"cups", lang:"en"}), "4¾ cups (38 fl oz)");
+  assert.equal(formatAmount({qty:500, unit:"ml", ing:vodka, role:"base", system:"cups", lang:"en"}), "2 cups (17 fl oz)");
+  // A liquid that is not the base stays a plain cup measure.
+  assert.equal(formatAmount({qty:236.6, unit:"ml", ing:{kind:"liquid", us:"cups"}, system:"cups", lang:"en"}), "1 cup");
+});
+
+test("spoon rows: the spoon grid first, then the unit (≥ 3 tsp reads as tbsp)", () => {
+  const solid = {kind:"solid"};
+  assert.equal(formatAmount({qty:3.3, unit:"tsp", ing:solid, system:"metric", lang:"ru"}), "1 ст. л.");
+  assert.equal(formatAmount({qty:2.9, unit:"tsp", ing:solid, system:"metric", lang:"en"}), "1 tbsp");
+  assert.equal(formatAmount({qty:2.5, unit:"tsp", ing:solid, system:"metric", lang:"en"}), "2½ tsp");
+  assert.equal(formatAmount({qty:6.2, unit:"tsp", ing:solid, system:"us", lang:"en"}), "2 tbsp");
+  // A tbsp row never drops to tsp.
+  assert.equal(formatAmount({qty:0.5, unit:"tbsp", ing:solid, system:"us", lang:"en"}), "½ tbsp");
+});
+
+test("≥ 4 tbsp reads as cups (¼-cup grid) in US and cups modes; metric keeps spoons", () => {
+  const liquid = {kind:"liquid", us:"spoons"};
+  assert.equal(formatAmount({qty:4.2, unit:"tbsp", ing:liquid, system:"us", lang:"en"}), "¼ cup");
+  assert.equal(formatAmount({qty:4.2, unit:"tbsp", ing:liquid, system:"cups", lang:"ru"}), "¼ чашки");
+  assert.equal(formatAmount({qty:4.2, unit:"tbsp", ing:liquid, system:"metric", lang:"ru"}), "4¼ ст. л.");
+  assert.equal(formatAmount({qty:3.5, unit:"tbsp", ing:liquid, system:"us", lang:"en"}), "3½ tbsp");
+  // Sugar just under ¼ cup: "4 tbsp–⅜ cup" becomes "¼–⅜ cup".
+  assert.equal(formatAmount({qty:[48.5, 75], unit:"g", ing:sugar, system:"us", lang:"en"}), "¼–⅜ cup (49–75 g)");
+  assert.equal(formatAmount({qty:48.5, unit:"g", ing:sugar, system:"cups", lang:"en"}), "¼ cup");
+});
+
+test("both ends of a range use the larger end's unit", () => {
+  assert.equal(formatAmount({qty:[10, 20], unit:"g", ing:sugar, system:"us", lang:"en"}), "1–1½ tbsp (10–20 g)");
+  assert.equal(formatAmount({qty:[2.5, 3.5], unit:"tsp", ing:{kind:"solid"}, system:"metric", lang:"ru"}), "¾–1¼ ст. л.");
+});
+
+test("US spoon-measured weights beyond 4 tbsp switch to ounces", () => {
+  const juniper = {kind:"solid", gPerTsp:1.75, us:"spoons"};
+  assert.equal(formatAmount({qty:[36.75, 42], unit:"g", ing:juniper, system:"us", lang:"en"}), "1¼–1½ oz");
+  assert.equal(formatAmount({qty:[20, 30], unit:"g", ing:juniper, system:"us", lang:"en"}), "¾–1 oz");
+  assert.equal(formatAmount({qty:12, unit:"g", ing:juniper, system:"us", lang:"en"}), "2½ tbsp");
+});

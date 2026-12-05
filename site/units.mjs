@@ -29,6 +29,11 @@ const EXTRA = {
 };
 // Rounding step of countable units; `ing.countStep` overrides it (e.g. whole spice = 1).
 const COUNT_STEPS = {pc: 0.5, pod: 0.25, stick: 0.5, leaf: 1, sprig: 0.5, strip: 1, pinch: 1};
+// Step a counted row (pc or a named piece unit) is shown in, or null for weighed and measured units.
+// The fill (fill.mjs) rounds counted rows with the same rule, so its rows are the shown amounts.
+export function countStep(unit, ing = {}) {
+  return COUNT_STEPS[unit] ? (ing.countStep ?? COUNT_STEPS[unit]) : null;
+}
 
 const CUP_ML = 236.6, TSP_ML = 4.93, FLOZ_ML = 29.57, OZ_G = 28.3495;
 const CUP_TSP = CUP_ML / TSP_ML;
@@ -60,11 +65,13 @@ function fraction(n, lang) {
   return (whole ? String(whole) : "") + glyph;
 }
 const SPOON_FRACS = [0, 1 / 8, 1 / 4, 1 / 3, 1 / 2, 2 / 3, 3 / 4, 1];
+// Nearest spoon measure; from one spoon up, ⅛ is dropped ("1⅛ tbsp" is not a measure anyone takes).
 function roundSpoon(n) {
   if (n >= 10) return Math.round(n);
   const whole = Math.floor(n);
-  let best = SPOON_FRACS[0];
-  for (const f of SPOON_FRACS) if (Math.abs(n - whole - f) < Math.abs(n - whole - best) - 1e-12) best = f;
+  const fracs = whole >= 1 ? SPOON_FRACS.filter(f => f !== 1 / 8) : SPOON_FRACS;
+  let best = fracs[0];
+  for (const f of fracs) if (Math.abs(n - whole - f) < Math.abs(n - whole - best) - 1e-12) best = f;
   return Math.max(1 / 8, whole + best);
 }
 const grid = (n, step) => Math.round(n / step) * step;
@@ -89,14 +96,26 @@ function cupPiece(cups, lang, step) {
   const r = Math.max(step, grid(cups, step));
   return piece("cup", r, lang, fraction(r, lang), EXTRA);
 }
-function spoonPiece(tsp, lang) {
-  const tbsp = tsp / 3;
-  if (grid(tsp, 0.25) >= 3) {
-    const r = Math.max(0.5, grid(tbsp, 0.5));
-    return piece("tbsp", r, lang, fraction(r, lang));
+// Spoons for a volume given in tsp: round on the spoon grid first, then pick the
+// unit: from 3 tsp tbsp, from 4 tbsp `big()` (cups or ounces) when given.
+// `force` is the unit of the range's larger end, so both ends read alike.
+function spoonPiece(tsp, lang, big = null, force = null) {
+  const t = Math.max(1 / 8, grid(tsp, 0.25)), tb = Math.max(0.5, grid(tsp / 3, 0.5));
+  if (!force && t < 3) return piece("tsp", t, lang, fraction(t, lang));
+  if (big && (force ? force !== "tbsp" : tb >= 4)) return big();
+  return piece("tbsp", tb, lang, fraction(tb, lang));
+}
+// Rows the recipe measures in spoons stay in spoons, but read naturally: a tsp row
+// from 3 tsp in tbsp, and outside metric from 4 tbsp in cups (¼-cup grid).
+function spoonRow(v, unit, system, lang, force) {
+  const tsp = unit === "tbsp" ? v * 3 : v;
+  if (unit === "tsp" && !force) {
+    const r = roundSpoon(tsp);
+    if (r < 3) return piece("tsp", r, lang, fraction(r, lang));
   }
-  const r = Math.max(1 / 8, grid(tsp, 0.25));
-  return piece("tsp", r, lang, fraction(r, lang));
+  const tb = roundSpoon(tsp / 3);
+  if (system !== "metric" && (force === "cup" || (!force && tb >= 4))) return cupPiece(tsp / CUP_TSP, lang, 1 / 4);
+  return piece("tbsp", tb, lang, fraction(tb, lang));
 }
 function weightPiece(g, lang) {
   const oz = Math.max(0.25, Math.round(g / OZ_G * 4) / 4);
@@ -111,18 +130,16 @@ function flozPiece(ml, lang) {
   return piece("floz", r, lang, String(r), EXTRA);
 }
 
-// Returns {main, tail?} where tail = {pre, piece}.
-function render(v, unit, ing, form, role, system, lang) {
+// Returns {main, tail?} where tail = {pre, piece}. `force`: see spoonPiece.
+function render(v, unit, ing, form, role, system, lang, force = null) {
   const gPerCup = ing.forms?.[form]?.gPerCup ?? ing.gPerCup;
   const gPerTsp = ing.forms?.[form]?.gPerTsp ?? ing.gPerTsp;
   const liquor = ing.kind === "liquid" && role === "base";
   const metric = () => ({main: metricPiece(v, unit, lang, liquor && unit === "ml")});
-  if (unit === "tsp" || unit === "tbsp") {
-    const r = roundSpoon(v);
-    return {main: piece(unit, r, lang, fraction(r, lang))};
-  }
-  if (COUNT_STEPS[unit]) {
-    const r = roundCount(v, ing.countStep ?? COUNT_STEPS[unit]);
+  if (unit === "tsp" || unit === "tbsp") return {main: spoonRow(v, unit, system, lang, force)};
+  const step = countStep(unit, ing);
+  if (step) {
+    const r = roundCount(v, step);
     return {main: piece(unit, r, lang, fraction(r, lang))};
   }
   if (system === "metric" || (unit !== "g" && unit !== "ml")) return metric();
@@ -137,18 +154,26 @@ function render(v, unit, ing, form, role, system, lang) {
     if (tsp === null && cups !== null) tsp = cups * CUP_TSP;
   }
   const volume = () => (cups >= 0.25
-    ? cupPiece(cups, lang, 1 / 8) : spoonPiece(tsp, lang));
+    ? cupPiece(cups, lang, 1 / 8) : spoonPiece(tsp, lang, () => cupPiece(cups, lang, 1 / 4), force));
   const us = ing.us ?? "weight";
 
+  // The base liquor in cups mode: ¼ cups with fl oz, since bottles and jiggers are in ml or fl oz.
+  if (system === "cups" && liquor && unit === "ml") {
+    return {main: cupPiece(cups, lang, 1 / 4), tail: {pre: "", piece: flozPiece(v, lang)}};
+  }
   if (system === "cups") return cups === null ? metric() : {main: volume()};
   // system === "us"
   if (us === "cups") {
     return cups === null ? metric() : {main: volume(), tail: {pre: "", piece: metricPiece(v, unit, lang, liquor && unit === "ml")}};
   }
-  if (us === "spoons") return tsp === null ? metric() : {main: spoonPiece(tsp, lang)};
+  // Spoon-measured weights: past 4 tbsp, ounces read better ("7–8 tbsp" juniper).
+  if (us === "spoons") {
+    if (tsp === null) return metric();
+    return {main: spoonPiece(tsp, lang, unit === "g" ? () => weightPiece(v, lang) : null, force)};
+  }
   if (us === "weight" || us === "weight+cups") {
     if (unit === "ml") {
-      if (v / FLOZ_ML < 1) return {main: spoonPiece(tsp, lang)};
+      if (v / FLOZ_ML < 1 && force !== "floz") return {main: spoonPiece(tsp, lang, null, force)};
       return {main: flozPiece(v, lang), tail: {pre: "", piece: metricPiece(v, "ml", lang, liquor)}};
     }
     const main = weightPiece(v, lang);
@@ -164,10 +189,15 @@ function combine(lo, hi) {
   return `${text(lo)}–${text(hi)}`;
 }
 
+// Spoons sit below the units a range may grow into.
+const SPOON_KEYS = ["tsp", "tbsp"];
 export function formatAmount({qty, unit, ing = {}, form, role, system = "metric", lang = "en"}) {
   const [lo, hi] = Array.isArray(qty) ? qty : [qty, qty];
-  const a = render(lo, unit, ing, form, role, system, lang);
   const b = render(hi, unit, ing, form, role, system, lang);
+  let a = render(lo, unit, ing, form, role, system, lang);
+  // Both ends in the larger end's unit: "1–1½ tbsp", not "2½ tsp–1½ tbsp".
+  const ia = SPOON_KEYS.indexOf(a.main.key), ib = SPOON_KEYS.indexOf(b.main.key);
+  if (ia >= 0 && a.main.key !== b.main.key && (ib < 0 || ib > ia)) a = render(lo, unit, ing, form, role, system, lang, b.main.key);
   let out = combine(a.main, b.main);
   if (a.tail && b.tail) out += ` (${a.tail.pre}${combine(a.tail.piece, b.tail.piece)})`;
   return out;

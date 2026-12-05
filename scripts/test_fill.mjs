@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { computeBatch, displacedMl, bottleSplit } from "../site/fill.mjs";
 import { customJar, profileVolume } from "../site/jar.mjs";
 import { rowAlternatives, resolveRow } from "../site/subs.mjs";
+import { countStep, roundCount } from "../site/units.mjs";
 
 const load = f => JSON.parse(readFileSync(new URL(`../site/${f}`, import.meta.url), "utf8"));
 const jars = load("jars.json"), cat = load("ingredients.json"), recipes = load("recipes.json");
@@ -63,6 +64,9 @@ test("never overflows", () => {
       assert.ok(solids <= 0.6 * usable + 0.5, `solids ${tag}: ${solids}`);
       for (const r of live) for (const q of [].concat(r.qty)) {
         assert.ok(Number.isFinite(q) && q > 0, `qty ${tag} ${r.id}: ${q}`);
+        // Counted rows come back as shown (on their step, at least one step), so the checks above use what the reader sees.
+        const step = countStep(r.unit, cat[r.id]);
+        if (step) assert.ok(Math.abs(roundCount(q, step) - q) < 1e-9 && q >= step, `counted ${tag} ${r.id}: ${q} step ${step}`);
       }
     }
   }
@@ -97,5 +101,17 @@ test("every infusion row and single substitute has displacement data", () => {
       if (src.measure === "taste" || r.unit === "pinch") assert.equal(v, 0, tag);
       else assert.ok(v > 0 && Number.isFinite(v), `${tag}: ${v}`);
     }
+  }
+});
+
+test("rounded piece counts never push the batch over the brim (review cases)", () => {
+  const cases = [["apple-cinnamon", "ball-wm-16", 0.05], ["apple-cinnamon", "ball-rm-16", 0.05],
+    ["apple-cinnamon", "ball-wm-64", 0.05], ["mandarin", "jar-05l", 0.05]];
+  for (const [slug, id, hs] of cases) {
+    const jar = jars.find(j => j.id === id), brim = profileVolume(jar.profile);
+    const b = computeBatch({ recipe: bySlug(slug), cat, jar, headspace: hs, choices: {} });
+    const infuse = b.rows.filter(r => r.measure !== "taste" && r.stage !== "finish")
+      .reduce((s, r) => s + displacedMl(r, cat), 0);
+    assert.ok(infuse <= brim * (1 - hs) + 0.5, `${slug} ${id}: ${infuse} > ${brim * (1 - hs)}`);
   }
 });
