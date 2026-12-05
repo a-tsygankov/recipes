@@ -1286,5 +1286,44 @@
     },
     "photoQuery": "blueberries",
     "frozen": true
+  },
+  {
+    "id": 33,
+    "slug": "blackberry",
+    "name": {
+      "ru": "Ежевичная",
+      "en": "Blackberry"
+    },
+    "icon": "🍇",
+    "color": "#3d1f3f",
+    "temp": 50,
+    "hours": [
+      3,
+      4
+    ],
+    "regular": {
+      "ru": "2–4 недели",
+      "en": "2–4 weeks"
+    },
+    "ingredients": {
+      "ru": [
+        "500 мл водки (40%)",
+        "300 г ежевики",
+        "60–100 г сахара",
+        "½ стручка ванили (по желанию)"
+      ],
+      "en": [
+        "500 ml vodka (40% ABV)",
+        "300 g blackberries",
+        "60–100 g sugar",
+        "½ vanilla pod (optional)"
+      ]
+    },
+    "prep": {
+      "ru": "Переберите ягоды, промойте и обсушите. Слегка разомните, добавьте сахар, ваниль и водку. При обычном настаивании встряхивайте банку раз в 2–3 дня. Не держите ягоды в водке дольше 2–3 месяцев: плотная сердцевинка ежевики начинает давать горечь.",
+      "en": "Sort, rinse and dry the berries. Crush them lightly and add sugar, vanilla and vodka. For the traditional method shake the jar every 2–3 days. Don't leave the berries in the vodka for more than 2–3 months, because the firm core of each berry turns the infusion bitter."
+    },
+    "photoQuery": "blackberries",
+    "frozen": true
   }
 ]

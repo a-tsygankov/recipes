@@ -24,8 +24,8 @@ test("selectable options scale, sugar and liquor verification is explicit",()=>{
  const m=recipes.find(r=>r.slug==="mandarin");
  assert.match(ingredientText(m,2,"en",750,true,{2:"beet"}),/^60–105 g beet sugar/);
 });
-test("all 31 infusion recipes in both languages and all amounts remain valid",()=>{
- assert.equal(recipes.length,31);
+test("all 32 infusion recipes in both languages and all amounts remain valid",()=>{
+ assert.equal(recipes.length,32);
  for(const r of recipes)for(const l of ["ru","en"])for(const [i,s] of r.ingredients[l].entries()){
   for(const ml of [250,500,750,1000,1750]){
    const result=ingredientText(r,i,l,ml,true);

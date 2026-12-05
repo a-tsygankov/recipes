@@ -44,7 +44,7 @@ Append an object (keep the array ordered by `id`):
 
 ```json
 {
- "id": 33,
+ "id": 34,
  "slug": "sea-buckthorn",
  "name": {"ru": "Облепиховая", "en": "Sea buckthorn"},
  "icon": "🟠",
@@ -94,15 +94,15 @@ Field rules (the tests in `scripts/` enforce most of them):
 
 ### Places that hard-code the recipe count
 
-Currently 32 recipes in total: 31 infusions and 1 cold drink. When a count changes, update all of these:
+Currently 33 recipes in total: 32 infusions and 1 cold drink. When a count changes, update all of these:
 
-- `scripts/test_catalogue.py`: `len(RECIPES) == 32`, the id range, the slug count and the `expected`
+- `scripts/test_catalogue.py`: `len(RECIPES) == 33`, the id range, the slug count and the `expected`
   temperature-group counts in `test_temperature_groups`
-- `scripts/test_proportions.mjs` and `scripts/test_vegan.mjs`: `assert.equal(recipes.length,31)` (infusions only)
+- `scripts/test_proportions.mjs` and `scripts/test_vegan.mjs`: `assert.equal(recipes.length,32)` (infusions only)
   and the test names
-- `site/app.js`: the `eyebrow` strings (`ДОМАШНИЕ НАПИТКИ / 32 РЕЦЕПТА`, `HOMEMADE DRINKS / 32 RECIPES`).
+- `site/app.js`: the `eyebrow` strings (`ДОМАШНИЕ НАПИТКИ / 33 РЕЦЕПТА`, `HOMEMADE DRINKS / 33 RECIPES`).
   Russian needs the right noun form: 21/31 рецепт, 22–24/32–34 рецепта, 25–30/35+ рецептов.
-- `site/index.html`: the meta description and the footer (`INFUSION LAB / 32 recipes`)
+- `site/index.html`: the meta description and the footer (`INFUSION LAB / 33 recipes`)
 - `README.md`: the total in the first paragraph
 
 ## 3. Find photos
