@@ -10,25 +10,26 @@ const BOTTLES = [500, 700, 750, 1000, 1750];
 
 const upper = q => (Array.isArray(q) ? q[q.length - 1] : q);
 const lower = q => (Array.isArray(q) ? q[0] : q);
-const num = v => (Number.isFinite(v) ? v : 0);
 
 // True volume (ml) of a row at the given quantity. `row` is a raw or resolved
 // row: {id, qty, unit, measure?}. Taste rows and pinches take no room.
 function volumeOf(row, cat, qty) {
   if (row.measure === "taste" || row.unit === "pinch") return 0;
   const ing = cat[row.id];
-  if (!ing) return 0;
-  const mlPerG = num(ing.mlPerG) || 1;
+  const fail = what => { throw new Error(`No ${what} for ingredient "${row.id}" (unit ${row.unit})`); };
+  if (!ing) fail("catalogue entry");
+  const need = v => (Number.isFinite(v) && v > 0 ? v : fail("conversion data"));
+  const mlPerG = () => need(ing.mlPerG);
   switch (row.unit) {
     case "ml": return qty;
-    case "g": return qty * mlPerG;
+    case "g": return qty * mlPerG();
     case "tsp":
-      return ing.kind === "liquid" ? qty * TSP_ML : qty * num(ing.gPerTsp) * mlPerG;
+      return ing.kind === "liquid" ? qty * TSP_ML : qty * need(ing.gPerTsp) * mlPerG();
     case "tbsp":
-      return ing.kind === "liquid" ? qty * TBSP_ML : qty * 3 * num(ing.gPerTsp) * mlPerG;
+      return ing.kind === "liquid" ? qty * TBSP_ML : qty * 3 * need(ing.gPerTsp) * mlPerG();
     default: { // counted: pc, strip, pod, stick, leaf, sprig, ...
-      const grams = row.unit === "pc" && ing.gPerFruit != null ? ing.gPerFruit : num(ing.gPerPiece);
-      return qty * grams * mlPerG;
+      const grams = row.unit === "pc" && ing.gPerFruit != null ? ing.gPerFruit : ing.gPerPiece;
+      return qty * need(grams) * mlPerG();
     }
   }
 }

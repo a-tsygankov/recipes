@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { computeBatch, displacedMl, bottleSplit } from "../site/fill.mjs";
 import { customJar, profileVolume } from "../site/jar.mjs";
-import { rowAlternatives } from "../site/subs.mjs";
+import { rowAlternatives, resolveRow } from "../site/subs.mjs";
 
 const load = f => JSON.parse(readFileSync(new URL(`../site/${f}`, import.meta.url), "utf8"));
 const jars = load("jars.json"), cat = load("ingredients.json"), recipes = load("recipes.json");
@@ -85,4 +85,17 @@ test("vanilla extract substitute changes the unit and still scales", () => {
   const row = b.rows.find(r => r.sourceId === "vanilla-pod");
   assert.equal(row.unit, "tbsp");
   assert.ok(Math.abs(row.qty - 0.5 * b.k) < 1e-6, `${row.qty} vs ${0.5 * b.k}`);
+});
+
+test("every infusion row and single substitute has displacement data", () => {
+  for (const recipe of recipes) for (const src of recipe.ingredients) {
+    const variants = [{}, ...rowAlternatives(src, cat).map(a => ({ alts: { [src.id]: a.to } }))];
+    for (const choices of variants) {
+      const r = resolveRow(src, cat, choices);
+      const tag = `${recipe.slug} ${src.id} ${JSON.stringify(choices)}`;
+      const v = displacedMl({ ...r, measure: src.measure }, cat);
+      if (src.measure === "taste" || r.unit === "pinch") assert.equal(v, 0, tag);
+      else assert.ok(v > 0 && Number.isFinite(v), `${tag}: ${v}`);
+    }
+  }
 });
