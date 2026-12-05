@@ -11,7 +11,7 @@ const temp = await mkdtemp(join(tmpdir(), "recipes-pwa-"));
 let release = "aaaaaaaaaaaa";
 let corrupt = false;
 const types = {".js":"text/javascript", ".mjs":"text/javascript", ".html":"text/html",
-  ".css":"text/css", ".webmanifest":"application/manifest+json", ".json":"application/json", ".png":"image/png", ".jpg":"image/jpeg"};
+  ".css":"text/css", ".webmanifest":"application/manifest+json", ".json":"application/json", ".png":"image/png", ".jpg":"image/jpeg", ".svg":"image/svg+xml"};
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, "http://localhost").pathname;
   if (!path.startsWith("/recipes/")) return res.writeHead(404).end();
@@ -42,14 +42,25 @@ try {
   const url = base + "?recipe=horseradish&lang=en";
   await page.goto(url);
   await page.waitForFunction(() => navigator.serviceWorker.controller);
-  await page.locator("#vegan-toggle").waitFor();
+  await page.locator("#jar").waitFor();
   const cdp = await context.newCDPSession(page);
   assert.deepEqual((await cdp.send("Page.getInstallabilityErrors")).installabilityErrors, []);
   await page.evaluate(() => caches.open("other-app"));
   await context.setOffline(true);
   await page.reload();
-  await page.locator("#vegan-toggle").check();
-  assert.equal(await page.locator("#vegan-toggle").isChecked(), true);
+  await page.locator("#jar").selectOption("jar-1l");
+  assert.equal(await page.locator("#jar").inputValue(), "jar-1l");
+  // Ingredient icons are requested by plain path and must come from the precache offline.
+  // A failed icon is swapped for an emoji span, so every row must still have its <img>, each loaded.
+  await page.waitForFunction(() => [...document.querySelectorAll("img.ingredient-icon")]
+    .every(img => img.complete));
+  const icons = await page.evaluate(() => ({
+    rows: document.querySelectorAll(".ingredient-row").length,
+    imgs: [...document.querySelectorAll("img.ingredient-icon")].map(img => img.naturalWidth),
+  }));
+  assert.ok(icons.rows > 0);
+  assert.equal(icons.imgs.length, icons.rows, JSON.stringify(icons));
+  assert.ok(icons.imgs.every(w => w > 0), JSON.stringify(icons));
   await context.setOffline(false);
   release = "bbbbbbbbbbbb";
   corrupt = true;
@@ -67,7 +78,7 @@ try {
   assert.equal(await update(), "redundant");
   corrupt = false;
   assert.equal(await update(), "installed");
-  assert.equal(await page.locator("#vegan-toggle").isChecked(), true);
+  assert.equal(await page.locator("#jar").inputValue(), "jar-1l");
   const other = await context.newPage();
   await other.goto(url);
   assert.match(await other.locator('script[src*="app.js"]').getAttribute("src"), /aaaaaaaaaaaa/);
@@ -81,7 +92,7 @@ try {
   assert.ok(await probe.evaluate(() => caches.has("other-app")));
   await context.setOffline(true);
   await probe.goto(url);
-  await probe.locator("#vegan-toggle").waitFor();
+  await probe.locator("#jar").waitFor();
   assert.match(await probe.locator('script[src*="app.js"]').getAttribute("src"), /bbbbbbbbbbbb/);
   console.log("Installability, offline deep links, failed and successful multi-tab updates passed.");
 } finally {

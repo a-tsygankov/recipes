@@ -2,13 +2,16 @@ name: Publish Infusion Lab
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: github-pages
+  # Pull requests get their own group so their checks never queue behind a deploy.
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'github-pages' }}
   cancel-in-progress: false
 jobs:
   build:
@@ -22,13 +25,16 @@ jobs:
       - name: Validate recipe data and JS syntax
         run: |
           python3 scripts/test_catalogue.py
+          python3 scripts/test_icons.py
           python3 scripts/test_styles.py
           node --input-type=module --check < site/app.js
-          node --test scripts/test_proportions.mjs scripts/test_vegan.mjs
+          node --test scripts/test_jar.mjs scripts/test_units.mjs scripts/test_ingredients.mjs scripts/test_text.mjs scripts/test_recipes_text.mjs scripts/test_fill.mjs scripts/test_prefs.mjs scripts/test_jar_view.mjs
       - name: Version assets for browser cache consistency
         run: python3 scripts/version_assets.py
       - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: site
   ui-test:
@@ -56,7 +62,9 @@ jobs:
           path: ui-test-artifacts
           if-no-files-found: ignore
   deploy:
-    needs: build
+    # Publish only after both the data checks and the browser tests pass, and never from a pull request.
+    needs: [build, ui-test]
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
