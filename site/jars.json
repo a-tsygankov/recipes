@@ -1,0 +1,13 @@
+[
+  {"id":"ball-wm-64","name":{"ru":"Ball, широкое горло, 64 oz (½ галлона)","en":"Ball wide mouth 64 oz (½ gal)"},"nominalMl":1893,"brimMl":1956,"profile":{"neckR":3.8,"neckH":2.0,"shoulderH":3.0,"bodyR":5.5,"depth":22.3,"corner":0.9}},
+  {"id":"ball-wm-32","name":{"ru":"Ball, широкое горло, 32 oz","en":"Ball wide mouth 32 oz"},"nominalMl":946,"brimMl":950,"profile":{"neckR":3.8,"neckH":2.0,"shoulderH":2.75,"bodyR":4.55,"depth":15.6,"corner":0.9}},
+  {"id":"ball-wm-24","name":{"ru":"Ball, широкое горло, 24 oz","en":"Ball wide mouth 24 oz"},"nominalMl":710,"brimMl":730,"estimate":true,"profile":{"neckR":3.8,"neckH":2.0,"shoulderH":3.5,"bodyR":3.75,"depth":16.5,"corner":0.9}},
+  {"id":"ball-wm-16","name":{"ru":"Ball, широкое горло, 16 oz","en":"Ball wide mouth 16 oz"},"nominalMl":473,"brimMl":485,"profile":{"neckR":3.8,"neckH":2.0,"shoulderH":1.2,"bodyR":3.7,"depth":11.3,"corner":0.9}},
+  {"id":"ball-rm-32","name":{"ru":"Ball, обычное горло, 32 oz","en":"Ball regular mouth 32 oz"},"nominalMl":946,"brimMl":965,"profile":{"neckR":3.0,"neckH":1.8,"shoulderH":3.25,"bodyR":4.7,"depth":15.8,"corner":0.9}},
+  {"id":"ball-rm-16","name":{"ru":"Ball, обычное горло, 16 oz","en":"Ball regular mouth 16 oz"},"nominalMl":473,"brimMl":488,"profile":{"neckR":3.0,"neckH":1.8,"shoulderH":1.9,"bodyR":3.7,"depth":12.3,"corner":0.9}},
+  {"id":"ball-rm-8","name":{"ru":"Ball, обычное горло, 8 oz (½ пинты)","en":"Ball regular mouth 8 oz (half-pint)"},"nominalMl":237,"brimMl":245,"estimate":true,"profile":{"neckR":3.0,"neckH":1.8,"shoulderH":3.5,"bodyR":2.9,"depth":9.1,"corner":0.9}},
+  {"id":"ball-wm-128","name":{"ru":"Ball, широкое горло, 1 галлон (128 oz)","en":"Ball wide mouth 1 gallon (128 oz)"},"nominalMl":3785,"brimMl":3870,"estimate":true,"profile":{"neckR":5.0,"neckH":2.0,"shoulderH":3.5,"bodyR":6.97,"depth":27.1,"corner":0.9}},
+  {"id":"jar-3l","name":{"ru":"Банка 3 л","en":"Jar 3 L"},"nominalMl":3000,"brimMl":3200,"profile":{"neckR":3.55,"neckH":1.8,"shoulderH":3.5,"bodyR":7.1,"depth":22.7,"corner":0.9}},
+  {"id":"jar-1l","name":{"ru":"Банка 1 л","en":"Jar 1 L"},"nominalMl":1000,"brimMl":1060,"profile":{"neckR":3.55,"neckH":1.8,"shoulderH":1.75,"bodyR":4.9,"depth":15.3,"corner":0.9}},
+  {"id":"jar-05l","name":{"ru":"Банка 0,5 л","en":"Jar 0.5 L"},"nominalMl":500,"brimMl":560,"profile":{"neckR":3.55,"neckH":1.8,"shoulderH":1.9,"bodyR":4.2,"depth":10.9,"corner":0.9}}
+]
