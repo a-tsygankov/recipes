@@ -115,7 +115,7 @@
     "slug": "cherry",
     "name": {
       "ru": "Вишнёвка",
-      "en": "Cherry"
+      "en": "Sour cherry"
     },
     "icon": "🍒",
     "color": "#9c293e",
@@ -136,15 +136,15 @@
       ],
       "en": [
         "500 ml vodka (40% ABV)",
-        "300 g pitted cherries",
+        "300 g pitted sour cherries",
         "70–120 g sugar"
       ]
     },
     "prep": {
       "ru": "Удалите косточки (замороженную вишню обычно продают уже без них). Добавьте сахар и водку.",
-      "en": "Pit the cherries (frozen ones are usually sold pitted). Add sugar and vodka."
+      "en": "Pit the cherries (frozen sour cherries are usually sold pitted). Add sugar and vodka. Use sour (tart) cherries such as Montmorency or Morello: sweet cherries give a flatter, sweeter infusion."
     },
-    "photoQuery": "cherries fruit",
+    "photoQuery": "sour cherries",
     "frozen": true
   },
   {
