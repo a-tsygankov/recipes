@@ -1,0 +1,552 @@
+{
+  "mandarin": {
+    "ru": [
+      "500 мл водки (40%)",
+      "3–4 мандарина",
+      "40–70 г сахара"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "3–4 mandarins",
+      "40–70 g sugar"
+    ]
+  },
+  "limoncello": {
+    "ru": [
+      "500 мл водки (40%)",
+      "Цедра 5 лимонов",
+      "150–200 г сахара",
+      "150–200 мл воды"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "Zest of 5 lemons",
+      "150–200 g sugar",
+      "150–200 ml water"
+    ]
+  },
+  "cranberry": {
+    "ru": [
+      "500 мл водки (40%)",
+      "250 г клюквы",
+      "50–100 г сахара"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "250 g cranberries",
+      "50–100 g sugar"
+    ]
+  },
+  "cherry": {
+    "ru": [
+      "500 мл водки (40%)",
+      "300 г вишни без косточек",
+      "70–120 г сахара"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "300 g pitted sour cherries",
+      "70–120 g sugar"
+    ]
+  },
+  "horseradish": {
+    "ru": [
+      "500 мл водки (40%)",
+      "30–40 г свежего хрена",
+      "15 г мёда",
+      "1 ч. л. лимонного сока"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "30–40 g fresh horseradish",
+      "15 g honey",
+      "1 tsp lemon juice"
+    ]
+  },
+  "pepper": {
+    "ru": [
+      "500 мл водки (40%)",
+      "1 небольшой чили",
+      "20–30 г мёда",
+      "3 горошины чёрного перца"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "1 small chili",
+      "20–30 g honey",
+      "3 black peppercorns"
+    ]
+  },
+  "pine-nut": {
+    "ru": [
+      "500 мл водки (40%)",
+      "40–50 г кедровых орехов в скорлупе",
+      "10–20 г сахара",
+      "кусочек апельсиновой цедры"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "40–50 g in-shell Siberian pine nuts",
+      "10–20 g sugar",
+      "small piece of orange zest"
+    ]
+  },
+  "ginger-lemon": {
+    "ru": [
+      "500 мл водки (40%)",
+      "40–50 г имбиря",
+      "цедра 1 лимона",
+      "20–30 г мёда"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "40–50 g ginger",
+      "zest of 1 lemon",
+      "20–30 g honey"
+    ]
+  },
+  "coffee-vanilla": {
+    "ru": [
+      "500 мл водки (40%)",
+      "25–30 г кофейных зёрен",
+      "½ стручка ванили",
+      "50–100 г сахара"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "25–30 g coffee beans",
+      "½ vanilla pod",
+      "50–100 g sugar"
+    ]
+  },
+  "blackcurrant": {
+    "ru": [
+      "500 мл водки (40%)",
+      "250–300 г чёрной смородины",
+      "80–120 г сахара"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "250–300 g blackcurrants",
+      "80–120 g sugar"
+    ]
+  },
+  "pineapple": {
+    "ru": [
+      "500 мл водки (40%)",
+      "300 г ананаса",
+      "30 г тростникового сахара",
+      "½ стручка ванили (опционально)"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "300 g pineapple",
+      "30 g cane sugar",
+      "½ vanilla pod (optional)"
+    ]
+  },
+  "apple-cinnamon": {
+    "ru": [
+      "500 мл водки (40%)",
+      "2–3 яблока",
+      "1 палочка корицы",
+      "30–50 г коричневого сахара",
+      "½ стручка ванили"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "2–3 apples",
+      "1 cinnamon stick",
+      "30–50 g brown sugar",
+      "½ vanilla pod"
+    ]
+  },
+  "plum": {
+    "ru": [
+      "500 мл водки (40%)",
+      "300 г слив",
+      "50–80 г сахара",
+      "1 бутон гвоздики (опционально)"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "300 g plums",
+      "50–80 g sugar",
+      "1 clove (optional)"
+    ]
+  },
+  "prune": {
+    "ru": [
+      "500 мл водки (40%)",
+      "60–80 г чернослива без косточек",
+      "3 горошины душистого перца",
+      "1 бутон гвоздики",
+      "10 г коричневого сахара"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "60–80 g pitted prunes",
+      "3 allspice berries",
+      "1 clove",
+      "10 g brown sugar"
+    ]
+  },
+  "strawberry-basil": {
+    "ru": [
+      "500 мл водки (40%)",
+      "250–300 г клубники",
+      "5–7 листьев базилика",
+      "40–60 г сахара",
+      "немного цедры лайма"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "250–300 g strawberries",
+      "5–7 basil leaves",
+      "40–60 g sugar",
+      "small amount of lime zest"
+    ]
+  },
+  "mint-lime": {
+    "ru": [
+      "500 мл водки (40%)",
+      "Цедра 2 лаймов",
+      "15–20 листьев мяты",
+      "30–50 г тростникового сахара",
+      "20 мл сока лайма"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "Zest of 2 limes",
+      "15–20 mint leaves",
+      "30–50 g cane sugar",
+      "20 ml lime juice"
+    ]
+  },
+  "coconut": {
+    "ru": [
+      "500 мл водки (40%)",
+      "100 г несладкой кокосовой стружки",
+      "60–100 г сахара",
+      "½ стручка ванили",
+      "50 мл воды для сиропа"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "100 g unsweetened coconut flakes",
+      "60–100 g sugar",
+      "½ vanilla pod",
+      "50 ml water for syrup"
+    ]
+  },
+  "oak": {
+    "ru": [
+      "500 мл водки (40%)",
+      "3–5 г пищевой дубовой щепы средней обжарки",
+      "15 г чернослива",
+      "5–10 г карамелизированного сахара",
+      "кусочек ванили"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "3–5 g food-grade medium-toast oak chips",
+      "15 g prunes",
+      "5–10 g caramelized sugar",
+      "small piece of vanilla"
+    ]
+  },
+  "juniper": {
+    "ru": [
+      "500 мл водки (40%)",
+      "10–12 г пищевых ягод Juniperus communis",
+      "2 г кориандра",
+      "цедра ½ лимона",
+      "цедра ½ апельсина",
+      "1 коробочка кардамона",
+      "2 горошины чёрного перца"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "10–12 g food-grade Juniperus communis berries",
+      "2 g coriander seeds",
+      "zest of ½ lemon",
+      "zest of ½ orange",
+      "1 cardamom pod",
+      "2 black peppercorns"
+    ]
+  },
+  "herbal": {
+    "ru": [
+      "500 мл водки (40%)",
+      "Цедра ½ апельсина",
+      "цедра ½ лимона",
+      "5 г сушёного имбиря",
+      "½ палочки корицы",
+      "½ звёздочки пищевого бадьяна",
+      "2 коробочки кардамона",
+      "2 бутона гвоздики",
+      "½ ч. л. кориандра",
+      "½ ч. л. фенхеля",
+      "30–50 г карамелизированного сахара"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "Zest of ½ orange",
+      "zest of ½ lemon",
+      "5 g dried ginger",
+      "½ cinnamon stick",
+      "½ food-grade star anise",
+      "2 cardamom pods",
+      "2 cloves",
+      "½ tsp coriander",
+      "½ tsp fennel",
+      "30–50 g caramelized sugar"
+    ]
+  },
+  "pear-cardamom": {
+    "ru": [
+      "500 мл водки (40%)",
+      "300 г груш",
+      "3 коробочки кардамона",
+      "½ стручка ванили",
+      "30–50 г сахара"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "300 g pears",
+      "3 cardamom pods",
+      "½ vanilla pod",
+      "30–50 g sugar"
+    ]
+  },
+  "apricot": {
+    "ru": [
+      "500 мл водки (40%)",
+      "300 г свежих абрикосов или 100 г кураги",
+      "40–60 г сахара",
+      "½ стручка ванили",
+      "цедра ¼ апельсина"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "300 g fresh apricots or 100 g dried apricots",
+      "40–60 g sugar",
+      "½ vanilla pod",
+      "zest of ¼ orange"
+    ]
+  },
+  "raspberry": {
+    "ru": [
+      "500 мл водки (40%)",
+      "250 г малины",
+      "50 г ежевики",
+      "60–100 г мёда или сахара",
+      "½ стручка ванили",
+      "немного апельсиновой цедры"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "250 g raspberries",
+      "50 g blackberries",
+      "60–100 g honey or sugar",
+      "½ vanilla pod",
+      "small amount of orange zest"
+    ]
+  },
+  "blueberry-earl-grey": {
+    "ru": [
+      "500 мл водки (40%)",
+      "250 г черники",
+      "2–3 г Earl Grey",
+      "30–50 г сахара",
+      "цедра ¼ лимона"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "250 g blueberries",
+      "2–3 g Earl Grey tea",
+      "30–50 g sugar",
+      "zest of ¼ lemon"
+    ]
+  },
+  "pomegranate": {
+    "ru": [
+      "500 мл водки (40%)",
+      "250–300 г зёрен граната",
+      "40–60 г сахара",
+      "½ палочки корицы",
+      "цедра ¼ лимона"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "250–300 g pomegranate arils",
+      "40–60 g sugar",
+      "½ cinnamon stick",
+      "zest of ¼ lemon"
+    ]
+  },
+  "quince": {
+    "ru": [
+      "500 мл водки (40%)",
+      "250–300 г айвы",
+      "50–80 г сахара",
+      "1–2 г пищевых лепестков розы (опционально)",
+      "½ стручка ванили"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "250–300 g quince",
+      "50–80 g sugar",
+      "1–2 g edible dried rose petals (optional)",
+      "½ vanilla pod"
+    ]
+  },
+  "cacao": {
+    "ru": [
+      "500 мл водки (40%)",
+      "50–60 г cacao nibs",
+      "½–1 стручок ванили",
+      "70–100 г сахара",
+      "50 мл воды",
+      "щепотка соли"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "50–60 g cacao nibs",
+      "½–1 vanilla pod",
+      "70–100 g sugar",
+      "50 ml water",
+      "pinch of salt"
+    ]
+  },
+  "grapefruit-rosemary": {
+    "ru": [
+      "500 мл водки (40%)",
+      "Цедра 1 розового грейпфрута",
+      "100 г мякоти",
+      "1 маленькая веточка розмарина",
+      "10–30 г сахара"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "Zest of 1 pink grapefruit",
+      "100 g peeled pulp",
+      "1 small rosemary sprig",
+      "10–30 g sugar"
+    ]
+  },
+  "cucumber-dill": {
+    "ru": [
+      "500 мл водки (40%)",
+      "150–200 г огурцов",
+      "5 г укропа",
+      "5 горошин чёрного перца",
+      "½ ч. л. кориандра",
+      "щепотка соли"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "150–200 g cucumbers",
+      "5 g dill",
+      "5 black peppercorns",
+      "½ tsp coriander",
+      "pinch of salt"
+    ]
+  },
+  "mango-chili": {
+    "ru": [
+      "500 мл водки (40%)",
+      "250–300 г манго",
+      "¼–½ небольшого чили",
+      "цедра ½ лайма",
+      "20–40 г тростникового сахара"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "250–300 g mango",
+      "¼–½ small chili",
+      "zest of ½ lime",
+      "20–40 g cane sugar"
+    ]
+  },
+  "vegan-strawberry-milkshake": {
+    "ru": [
+      "250 г замороженной клубники",
+      "120 мл кокосовых сливок без сахара",
+      "100 мл растительных сливок Ripple Half & Half или аналога",
+      "30 г веганского сахара (по вкусу)",
+      "½ ч. л. ванильного экстракта",
+      "щепотка соли",
+      "0,125 ч. л. ксантановой камеди (по желанию)",
+      "100 г веганского ванильного мороженого (по желанию)"
+    ],
+    "en": [
+      "250 g frozen strawberries",
+      "120 ml unsweetened coconut cream",
+      "100 ml Ripple Half & Half or equivalent plant-based creamer",
+      "30 g vegan sugar (to taste)",
+      "½ tsp vanilla extract",
+      "pinch of salt",
+      "0.125 tsp xanthan gum (optional)",
+      "100 g vegan vanilla ice cream (optional)"
+    ]
+  },
+  "blueberry": {
+    "ru": [
+      "500 мл водки (40%)",
+      "300 г черники или голубики",
+      "50–80 г сахара",
+      "полоска лимонной цедры"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "300 g blueberries or bilberries",
+      "50–80 g sugar",
+      "strip of lemon zest"
+    ]
+  },
+  "blackberry": {
+    "ru": [
+      "500 мл водки (40%)",
+      "300 г ежевики",
+      "60–100 г сахара",
+      "½ стручка ванили (по желанию)"
+    ],
+    "en": [
+      "500 ml vodka (40% ABV)",
+      "300 g blackberries",
+      "60–100 g sugar",
+      "½ vanilla pod (optional)"
+    ]
+  },
+  "changes": {
+    "apricot": {
+      "ru": {
+        "1": {
+          "to": "300 г свежих абрикосов",
+          "why": "dried apricots are now a substitute on this row (×⅓, with its note), so their amount scales with the jar; a fixed \"100 g\" in the row text could not"
+        }
+      },
+      "en": {
+        "1": {
+          "to": "300 g fresh apricots",
+          "why": "dried apricots are now a substitute on this row (×⅓, with its note), so their amount scales with the jar; a fixed \"100 g\" in the row text could not"
+        }
+      }
+    },
+    "vegan-strawberry-milkshake": {
+      "ru": {
+        "6": {
+          "to": "⅛ ч. л. ксантановой камеди (по желанию)",
+          "why": "spoon amounts render as fraction glyphs (⅛ ¼ ⅓ ½ ⅔ ¾), not decimals"
+        }
+      },
+      "en": {
+        "6": {
+          "to": "⅛ tsp xanthan gum (optional)",
+          "why": "spoon amounts render as fraction glyphs (⅛ ¼ ⅓ ½ ⅔ ¾), not decimals"
+        }
+      }
+    }
+  }
+}

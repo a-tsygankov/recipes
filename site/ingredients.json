@@ -1014,7 +1014,7 @@
         "unit": "g"
       }
     ],
-    "countStep": 1,
+    "countStep": 0.25,
     "emoji": "🍊",
     "gPerFruit": 15,
     "gPerPiece": 1,
@@ -1200,7 +1200,7 @@
         "unit": "g"
       }
     ],
-    "countStep": 1,
+    "countStep": 0.25,
     "emoji": "🍋",
     "gPerFruit": 6,
     "gPerPiece": 1,
@@ -1289,7 +1289,7 @@
         "unit": "g"
       }
     ],
-    "countStep": 1,
+    "countStep": 0.25,
     "emoji": "🍋",
     "gPerFruit": 4,
     "gPerPiece": 1,
@@ -1471,7 +1471,7 @@
         "unit": "g"
       }
     ],
-    "countStep": 1,
+    "countStep": 0.25,
     "emoji": "🍊",
     "gPerFruit": 7,
     "gPerPiece": 1,
@@ -1840,7 +1840,7 @@
     "vegan": true
   },
   "star-anise": {
-    "countStep": 1,
+    "countStep": 0.5,
     "emoji": "⭐",
     "gPerPiece": 1.5,
     "kind": "solid",

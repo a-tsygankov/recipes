@@ -117,6 +117,28 @@ test("templates apply only when no alt is chosen", () => {
   assert.equal(label({ ...honeyRow, text: { en: "{q} of honey" } }, { alts: { honey: "sugar" } }, "en"), "14 g sugar");
 });
 
+test("ru {pl} takes an optional fourth form for fractions (genitive singular)", () => {
+  const row = qty => ({ id: "lemon-zest", qty, unit: "pc",
+    text: { ru: "цедра {n} {pl:лимона|лимонов|лимонов|лимона}", en: "zest of {n} {pl:lemon|lemons}" } });
+  assert.equal(label(row(0.5), {}, "ru"), "цедра ½ лимона");
+  assert.equal(label(row(1.5), {}, "ru"), "цедра 1½ лимона");
+  assert.equal(label(row(1), {}, "ru"), "цедра 1 лимона");
+  assert.equal(label(row(2), {}, "ru"), "цедра 2 лимонов");
+  assert.equal(label(row(0.5), {}, "en"), "zest of ½ lemon");
+  const chili = { id: "chili", qty: [0.25, 0.5], unit: "pc",
+    text: { ru: "{n} {pl:небольшой чили|небольших чили|небольших чили|небольшого чили}", en: "{n} small chili" } };
+  assert.equal(label(chili, {}, "ru"), "¼–½ небольшого чили");
+  assert.equal(label({ ...chili, qty: 3 }, {}, "ru"), "3 небольших чили");
+  // Three forms: fractions keep using the "few" form.
+  const pod = { id: "vanilla-pod", qty: 0.5, unit: "pod", text: { ru: "{n} {pl:стручок|стручка|стручков} ванили" } };
+  assert.equal(label(pod, {}, "ru"), "½ стручка ванили");
+});
+
+test("count steps let recipes write quarter zests and half a star anise", () => {
+  assert.equal(label({ id: "orange-zest", qty: 0.25, unit: "pc", text: { en: "zest of {n} orange" } }, {}, "en"), "zest of ¼ orange");
+  assert.equal(label({ id: "star-anise", qty: 0.5, unit: "pc" }, {}, "en"), "½ star anise");
+});
+
 test("defaultLabel", () => {
   assert.equal(defaultLabel("agave-syrup", "15 г", 15, cat, "ru"), "15 г сиропа агавы");
   assert.equal(defaultLabel("mandarin", "3", 3, cat, "ru"), "3 мандарина");

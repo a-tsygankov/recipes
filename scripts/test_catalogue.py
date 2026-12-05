@@ -5,6 +5,7 @@ import unittest
 
 SITE = pathlib.Path(__file__).resolve().parents[1] / "site"
 RECIPES = json.loads((SITE / "recipes.json").read_text(encoding="utf-8"))
+CATALOGUE = json.loads((SITE / "ingredients.json").read_text(encoding="utf-8"))
 
 INFUSIONS = [r for r in RECIPES if r.get("type") != "cold"]
 COLD = [r for r in RECIPES if r.get("type") == "cold"]
@@ -24,21 +25,21 @@ class CatalogueTests(unittest.TestCase):
                 for l in ("ru", "en"):
                     for field in ("name", "prep", "regular"):
                         self.assertTrue(r[field][l])
-                    self.assertGreaterEqual(len(r["ingredients"][l]), 2)
+                self.assertGreaterEqual(len(r["ingredients"]), 2)
                 self.assertIn(r["temp"], (45, 50, 55, 57, 60))
                 self.assertEqual(len(r["hours"]), 2)
                 self.assertGreater(r["hours"][0], 0)
                 self.assertGreaterEqual(r["hours"][1], r["hours"][0])
-                if "frozen" in r:
-                    self.assertIs(r["frozen"], True)
+                self.assertNotIn("frozen", r)
 
     def test_frozen_berry_note(self):
-        frozen = {r["slug"] for r in RECIPES if r.get("frozen")}
+        # Frozen-capable: a row whose ingredient has a frozen form (the recipe-level flag is gone).
+        frozen = {r["slug"] for r in INFUSIONS
+                  if any("frozen" in CATALOGUE[row["id"]].get("forms", {}) for row in r["ingredients"])}
         self.assertEqual(frozen, {"cranberry", "cherry", "blackcurrant", "strawberry-basil", "raspberry",
                                   "blueberry-earl-grey", "blueberry", "blackberry"})
         app = (SITE / "app.js").read_text(encoding="utf-8")
         self.assertEqual(app.count('frozenStep:"'), 2)
-        self.assertIn('r.frozen?', app)
 
     def test_temperature_groups(self):
         expected = {45: 3, 50: 11, 55: 15, 57: 2, 60: 1}
@@ -53,7 +54,7 @@ class CatalogueTests(unittest.TestCase):
             self.assertGreater(r["minutes"], 0)
             self.assertNotIn("temp", r)
             self.assertNotIn("hours", r)
-            self.assertEqual(len(r["ingredients"]["ru"]), len(r["ingredients"]["en"]))
+            self.assertGreaterEqual(len(r["ingredients"]), 2)
             for lang in ("ru", "en"):
                 self.assertTrue(r["name"][lang] and r["prep"][lang] and r["tips"][lang])
 

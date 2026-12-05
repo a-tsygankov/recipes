@@ -41,7 +41,12 @@ function fill(template, q, num, n, lang) {
     .replace(/\{n\}/g, num)
     .replace(/\{pl:([^}]*)\}/g, (_, forms) => {
       const f = forms.split("|");
-      if (lang === "ru") return f[{one: 0, few: 1, many: 2}[pluralRu(n)]] ?? f[f.length - 1];
+      // ru: one|few|many, plus an optional fourth form for fractions (genitive
+      // singular: «½ небольшого чили», where "few" would give «небольших»).
+      if (lang === "ru") {
+        if (f.length > 3 && !Number.isInteger(n)) return f[3];
+        return f[{one: 0, few: 1, many: 2}[pluralRu(n)]] ?? f[f.length - 1];
+      }
       return n > 1 ? (f[1] ?? f[0]) : f[0];
     });
 }
