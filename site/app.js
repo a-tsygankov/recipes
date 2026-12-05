@@ -166,13 +166,13 @@ function coldDetail(r){
     refreshRows(r,rows());root.querySelectorAll(".ingredient-check input").forEach(c=>{c.checked=false});
     const q=new URLSearchParams(location.search);if(servings===r.servings)q.delete("servings");else q.set("servings",String(servings));history.replaceState(null,"","?"+q);
   });
-  refresh=()=>{savePrefs(store,prefs,r.slug);refreshRows(r,rows())};
+  refresh=()=>{savePrefs(store,prefs,r.slug);syncUrl();refreshRows(r,rows())};
   wireImages();wireGallery(r);wireIcons();document.title=r.name[lang]+" · Infusion Lab";
 }
 function temps(){let groups=[...new Set(infusions().map(r=>r.temp))].sort((a,b)=>a-b);root.innerHTML='<section class="hero"><p class="eyebrow">SOUS VIDE / '+infusions().length+'</p><h1>'+t("tableTitle")+'</h1><p class="lede">'+t("tableIntro")+'</p></section>'+note()+groups.map(n=>{let list=recipes.filter(r=>r.temp===n);return '<details class="table-group" open><summary>'+temp({temp:n})+' · '+list.length+' '+t("count")+'</summary>'+table(list)+'</details>'}).join("");document.title=t("tableTitle")+" · Infusion Lab"}
 function render(){document.documentElement.lang=lang;document.title=t("title")+" · Infusion Lab";$("#ru").setAttribute("aria-pressed",String(lang==="ru"));$("#en").setAttribute("aria-pressed",String(lang==="en"));$("#catalog-nav").textContent=t("catalog");$("#temps-nav").textContent=t("temps");$("#catalog-nav").href=catUrl();$("#home").href=catUrl();$("#temps-nav").href=url(null,"temperatures");let p=new URLSearchParams(location.search),slug=p.get("recipe");refresh=null;prefs=loadPrefs(store,location.search,jars.map(j=>j.id),slug||undefined);unitsButtons();if(slug){let r=recipes.find(x=>x.slug===slug);if(r)detail(r);else root.innerHTML='<p class="empty">'+t("notFound")+' · <a href="'+catUrl()+'">'+t("back")+'</a></p>'}else if(p.get("view")==="temperatures")temps();else catalog()}
 for(const l of ["ru","en"])$("#"+l).addEventListener("click",()=>{lang=l;try{localStorage.setItem("infusion-lang",l)}catch{}let p=new URLSearchParams(location.search);p.set("lang",l);history.replaceState(null,"","?"+p);if(recipes.length)render()});
-for(const u of SYSTEMS)$("#units-"+u).addEventListener("click",()=>{if(!prefs)return;prefs.units=u;unitsButtons();if(refresh)refresh();else savePrefs(store,prefs,slugNow())});
+for(const u of SYSTEMS)$("#units-"+u).addEventListener("click",()=>{if(!prefs)return;prefs.units=u;unitsButtons();if(refresh)refresh();else{savePrefs(store,prefs,slugNow());syncUrl()}});
 const getJson=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
 let data=null;
 try{data=await Promise.all([getJson("./recipes.json"),fetch("./photos.json").then(r=>r.ok?r.json():{}).catch(()=>({})),getJson("./ingredients.json"),getJson("./jars.json")])}catch(e){root.textContent=t("failed");console.error(e)}

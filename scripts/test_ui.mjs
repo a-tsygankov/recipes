@@ -65,13 +65,25 @@ for(const engine of [chromium,webkit]){
    await page.keyboard.press("End");
    await page.locator("#units-us").click();
    assert.equal(await page.locator("#units-us").getAttribute("aria-pressed"),"true");
-   assert.match(await vodka(page),/fl oz/);
+   assert.match(await vodka(page),/жидк\. унц\./);
    await page.reload();
    await page.locator("#jar").waitFor({state:"visible"});
    assert.equal(await page.locator("#jar").inputValue(),"jar-1l");
    assert.equal(await page.locator("#headspace").inputValue(),"30");
    assert.equal(await page.locator("#units-us").getAttribute("aria-pressed"),"true");
+   assert.match(await vodka(page),/жидк\. унц\./);
+   // The reloaded URL carries jar/head/units; a bare link must restore them from storage.
+   await page.goto(base+"/?recipe=blueberry&lang=ru");
+   await page.locator("#jar").waitFor({state:"visible"});
+   assert.equal(await page.locator("#jar").inputValue(),"jar-1l");
+   assert.equal(await page.locator("#headspace").inputValue(),"30");
+   assert.equal(await page.locator("#units-us").getAttribute("aria-pressed"),"true");
+   assert.match(await vodka(page),/жидк\. унц\./);
+   await page.locator("#en").click();
+   await page.locator("#jar").waitFor({state:"visible"});
    assert.match(await vodka(page),/fl oz/);
+   await page.locator("#ru").click();
+   await page.locator("#jar").waitFor({state:"visible"});
    await page.locator("#units-metric").click();
    await page.locator("#jar").selectOption("custom");
    await page.locator("#custom-ml").fill("750");

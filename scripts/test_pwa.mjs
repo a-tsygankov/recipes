@@ -51,9 +51,16 @@ try {
   await page.locator("#jar").selectOption("jar-1l");
   assert.equal(await page.locator("#jar").inputValue(), "jar-1l");
   // Ingredient icons are requested by plain path and must come from the precache offline.
+  // A failed icon is swapped for an emoji span, so every row must still have its <img>, each loaded.
   await page.waitForFunction(() => [...document.querySelectorAll("img.ingredient-icon")]
-    .every(img => img.complete && img.naturalWidth > 0));
-  assert.ok(await page.locator("img.ingredient-icon").count() > 0);
+    .every(img => img.complete));
+  const icons = await page.evaluate(() => ({
+    rows: document.querySelectorAll(".ingredient-row").length,
+    imgs: [...document.querySelectorAll("img.ingredient-icon")].map(img => img.naturalWidth),
+  }));
+  assert.ok(icons.rows > 0);
+  assert.equal(icons.imgs.length, icons.rows, JSON.stringify(icons));
+  assert.ok(icons.imgs.every(w => w > 0), JSON.stringify(icons));
   await context.setOffline(false);
   release = "bbbbbbbbbbbb";
   corrupt = true;
