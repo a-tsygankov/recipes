@@ -8,7 +8,7 @@
 #liquor-volume{display:block;width:100%;height:32px;margin:8px 0 0;accent-color:var(--green);cursor:pointer}
 .volume-marks{position:relative;height:25px;margin:0 10px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .volume-marks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
-.volume-marks span.first{transform:translateX(-10%)}.volume-marks span.last{transform:translateX(-90%)}
+.volume-marks span.first{transform:translateX(-10%)}.volume-marks span.last{transform:translateX(-75%)}
 .volume-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 #volume-reset{background:none;border:0;padding:5px 0;color:var(--green);text-decoration:underline;text-underline-offset:3px}
 .calculator .small{margin:10px 0 0}

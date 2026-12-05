@@ -55,6 +55,12 @@ for(const engine of [chromium,webkit]){
    await page.locator("#liquor-volume").focus();await page.keyboard.press("End");
    assert.equal(await page.locator("#volume-display").innerText(),"1,75 л");
    assert.match(await page.locator("[data-ingredient-index='2']").innerText(),/52,5 г кленового/);
+   await page.keyboard.press("ArrowLeft");
+   assert.equal(await page.locator("#volume-display").innerText(),"1,5 л");
+   assert.match(await page.locator("[data-ingredient-index='2']").innerText(),/45 г кленового/);
+   const markGap=await page.locator(".volume-marks span").evaluateAll(els=>{const r=els.map(e=>e.getBoundingClientRect());return Math.min(...r.slice(1).map((b,i)=>b.left-r[i].right))});
+   assert.ok(markGap>0,"volume marks overlap at "+width+"px: "+markGap);
+   await page.keyboard.press("End");
    if(width===430){await page.locator(".ingredients-heading").scrollIntoViewIfNeeded();await page.screenshot({path:"ui-test-artifacts/"+engine.name()+"-430-on.png"});}
    await page.locator("#en").click();
    await assertWholeLabels(page);
