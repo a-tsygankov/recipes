@@ -92,6 +92,41 @@ Field rules (the tests in `scripts/` enforce most of them):
   without pressing. Don't repeat that advice in `prep`. Add the slug to the expected set in
   `test_frozen_berry_note` in `scripts/test_catalogue.py`.
 
+### Ingredient icons (when the structured ingredient catalogue is available)
+
+The ingredient registry, `site/ingredients.json`, is the authoritative source of ingredient IDs. Reuse an
+existing ID for the same ingredient in either language, including vegan substitutions; do not create separate
+icons for translations or different quantities. If the registry is missing, stop the icon task and report the
+missing prerequisite; do not guess IDs from display text or create a replacement registry.
+
+When a recipe introduces a genuinely new ingredient and the registry exists:
+
+1. Add the ingredient to the registry using its existing schema, a unique stable lowercase kebab-case ID,
+   localized names where required, an appropriate emoji fallback, and initially `"svg": false`.
+2. Draw an original icon as native SVG markup in `site/icons/ingredients/<id>.svg`. Use the existing icons as
+   style references. Do not copy, trace or embed third-party icons, emoji artwork, photos or generated raster
+   images. Generated concept art may be used for visual inspiration only.
+3. Use `xmlns="http://www.w3.org/2000/svg"` and `viewBox="0 0 24 24"`, no root width or height,
+   a 1 px minimum clear margin, and a roughly 18×18 main silhouette. Use outline `#252822`, stroke width
+   1.5, round caps and joins, at most three muted natural fill colors plus the outline, and no gradients,
+   shadows, filters, text or external references. Keep coordinates to one decimal place and aim for under
+   1.5 KB per file. Allowed elements: svg, g, path, circle, ellipse, rect, line, polyline, polygon, title.
+   Include an English title; the ingredient row supplies the accessible name, so its image uses empty alt text.
+4. Distinguish similar ingredients by silhouette and details, not color alone: citrus zest is a curled peel,
+   juice a drop or glass, dried fruit a darker wrinkled form; peppercorn has a wrinkle, allspice a larger brown
+   sphere, juniper a three-point tip, blackcurrant a dried flower tip, blueberry a five-point crown.
+5. Once the file exists and passes validation, set `"svg": true` in the registry. Preserve the emoji fallback
+   for entries without SVGs. Ensure the renderer uses the local SVG path and the PWA precaches it.
+6. Verify XML, allowed elements, absence of scripts/event handlers/external references, matching registry IDs
+   and files, and the required viewBox. Run `python scripts/test_icons.py` when the icon validation test exists
+   (otherwise add it and wire it into CI with the catalogue test as part of the icon implementation).
+   Check the actual icons at 16, 20 and 48 px on `#f4efe7` using an HTML contact sheet in git-ignored
+   `.image-work/`; inspect ingredient rows at 320 and 1280 px. Confirm the PWA test server serves SVG as
+   `image/svg+xml` and test offline loading. Run the catalogue tests as well.
+
+Commit new ingredients, their SVGs and registry flags together. Do not mark an icon complete just because a
+PNG concept sheet exists. Report any skipped icons or unrun checks.
+
 ### Places that hard-code the recipe count
 
 Currently 33 recipes in total: 32 infusions and 1 cold drink. When a count changes, update all of these:
