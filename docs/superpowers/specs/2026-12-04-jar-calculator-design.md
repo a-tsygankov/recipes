@@ -198,9 +198,9 @@ The inner profile (cm, from the rim down) drives both the volume and the drawing
 it. The 64 oz profile above is calibrated to the researched dimensions (232 mm tall, 114–117 mm body, 76 mm
 opening) and gives ≈ 1.96 L brimful, with the nominal 64 oz level ≈ 1.4 cm below the rim; the best published
 estimate is 1.93–1.98 L, so the help text suggests weighing the jar full of water once. Presets: Ball wide mouth
-64 oz (default); Ball regular pint and quart and wide pint and quart (brimful from Uline/Fillmore spec sheets);
-the 24 oz and 128 oz jars only if a usable brimful figure turns up; anything uncertain is left out rather than
-guessed. Also standard glass twist-off jars **0.5 L, 1 L and 3 L** (the common Russian/European
+64 oz (default); Ball regular half-pint, pint and quart and wide pint and quart (brimful from Uline/Fillmore
+spec sheets); Ball wide 24 oz and 1 gallon with estimated brimful volumes, marked as estimates (owner asked for
+the typical American jars). Also standard glass twist-off jars **0.5 L, 1 L and 3 L** (the common Russian/European
 sizes; owner decided): brimful 560, 1060 and 3200 ml, heights 117/161/235 mm, bodies 88/104/153 mm (GOST
 5717.2-2003); shoulder shape is approximate.
 **Custom jar:** the user enters the brimful volume (help text: fill with water to the rim and measure, or take
