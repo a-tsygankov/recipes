@@ -20,7 +20,7 @@ See [docs/adding-recipes.md](docs/adding-recipes.md): recipe research and data r
 ## Publishing
 Target: https://a-tsygankov.github.io/recipes/
 
-Select **Settings → Pages → Build and deployment → Source: GitHub Actions** once, then use the Pages workflow. GitHub's built-in workflow token cannot enable Pages on a new repository; this setting requires an authorized administrator. The workflow publishes on pushes to main and manual runs.
+Select **Settings → Pages → Build and deployment → Source: GitHub Actions** once, then use the Pages workflow. GitHub's built-in workflow token cannot enable Pages on a new repository; this setting requires an authorized administrator. The workflow publishes on pushes to main and manual runs; pull requests to main run the same checks without deploying.
 
 ## Recipe provenance / safety
 The 30 recipes and suggested times were transcribed and translated from our conversation. Times are experimental extraction estimates, not validated pasteurization or safety schedules. No claim is made that a particular vessel or sous vide appliance is approved for heating alcohol. The website includes a prominent safety note and traditional alternatives. Brands mentioned are style references only.
@@ -46,9 +46,9 @@ The recipe shows preparation, a choice of infusion method, and finishing separat
 ## Tests
 - Data and markup (Python): `scripts/test_catalogue.py`, `scripts/test_styles.py`, `scripts/test_icons.py`.
 - Modules (Node): `node --test scripts/test_jar.mjs scripts/test_units.mjs scripts/test_ingredients.mjs scripts/test_text.mjs scripts/test_recipes_text.mjs scripts/test_fill.mjs scripts/test_prefs.mjs scripts/test_jar_view.mjs`.
-- UI (Playwright, CI only, non-blocking job): `scripts/test_ui.mjs` checks Chromium and WebKit at 320, 375, 390, 430, 480, 768 and 1280px (jar select, headspace, units, substitutes, fresh/frozen, vegan badge, remembered choices, legacy links, whole words) and uploads screenshots; `scripts/test_pwa.mjs` checks the versioned Pages build at its project subpath across two deployments, including offline use.
+- UI (Playwright, CI only; deploy waits for it): `scripts/test_ui.mjs` checks Chromium and WebKit at 320, 375, 390, 430, 480, 768 and 1280px (jar select, headspace including a long slider drag, jar dialog, units, 44px header buttons, substitutes, fresh/frozen, vegan badge, remembered choices, legacy links, whole words) and uploads screenshots; `scripts/test_pwa.mjs` checks the versioned Pages build at its project subpath across two deployments, including offline use.
 
-The publishing build runs the Python and Node checks before deploying.
+The publishing build runs the Python and Node checks, and the deploy job waits for both them and the UI tests.
 
 ## Cold drinks
 Alcohol-free recipes share catalogue search and language switching, but have a serving calculator (1–4 servings) instead of the jar calculator; substitutes work there too. They are excluded from sous vide temperature groups. The strawberry milkshake uses an original illustration until suitable openly licensed photos are stored. Recipe research: [Minimalist Baker](https://minimalistbaker.com/creamy-vegan-strawberry-milkshake/), [Aninas Recipes](https://www.aninas-recipes.com/recipes/vegan-strawberry-milkshake/), [INMYROOM Food](https://food.inmyroom.ru/recipes/22086-veganskij-molochnyj-koktejl-s-klubnikoj). The quantities are from the conversation, not copied from these sources.
