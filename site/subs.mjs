@@ -19,18 +19,25 @@ function pickByUnit(list, rowUnit) {
   return (pool.length ? pool : list)[0];
 }
 
-// Applicable alternatives of a row, one per target. Ids in row.alts come first,
-// in the row's order; the rest of the catalogue list follows.
+// Applicable alternatives of a row, one per target. Without row.alts: the
+// catalogue list. With row.alts: exactly those entries, in that order; a string
+// id picks the ingredient's catalogue alt, an object {to, factor, unit?, note}
+// is a row-specific alt. Unknown string ids are dropped.
 export function rowAlternatives(row, cat) {
   const all = cat[row.id]?.alts ?? [];
-  const targets = [...new Set(all.map(a => a.to))];
-  const picked = targets.map(to => pickByUnit(all.filter(a => a.to === to), row.unit));
-  const first = (row.alts ?? []).filter(id => targets.includes(id));
-  const ordered = [...first, ...targets.filter(t => !first.includes(t))];
-  return ordered.map(to => {
-    const a = picked[targets.indexOf(to)];
-    return a.unit ? {to, factor: a.factor, unit: a.unit, note: a.note} : {to, factor: a.factor, note: a.note};
-  });
+  const norm = a => (a.unit ? {to: a.to, factor: a.factor, unit: a.unit, note: a.note}
+    : {to: a.to, factor: a.factor, note: a.note});
+  const fromCatalogue = to => {
+    const same = all.filter(a => a.to === to);
+    return same.length ? norm(pickByUnit(same, row.unit)) : null;
+  };
+  if (!row.alts) return [...new Set(all.map(a => a.to))].map(fromCatalogue);
+  const out = [];
+  for (const e of row.alts) {
+    const alt = typeof e === "string" ? fromCatalogue(e) : (e && e.to ? norm(e) : null);
+    if (alt && !out.some(o => o.to === alt.to)) out.push(alt);
+  }
+  return out;
 }
 
 function defaultForm(ing, wanted) {

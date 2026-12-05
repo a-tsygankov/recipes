@@ -1,18 +1,23 @@
 // Text for ingredient rows and preparation steps. Pure module.
-import { formatAmount, pluralRu } from "./units.mjs";
+import { formatAmount, pluralRu, UNITS } from "./units.mjs";
 import { resolveRow } from "./subs.mjs";
 
 // Units that count whole things; the ingredient's own name already says what is counted.
 const COUNT_UNITS = ["pc", "pod", "stick", "strip", "leaf", "sprig"];
-const GLYPH = /[⅛¼⅓⅜½⅝⅔¾⅞]/;
-const UNIT_TAIL = /\s+(?:шт\.|pcs?|стручк\S+|pods?|палочк\S+|sticks?|полоск\S+|strips?|лист\S*|leaf|leaves|веточк\S+|sprigs?)$/;
+const GLYPH = {"⅛": 1 / 8, "¼": 1 / 4, "⅓": 1 / 3, "⅜": 3 / 8, "½": 1 / 2, "⅝": 5 / 8, "⅔": 2 / 3, "¾": 3 / 4, "⅞": 7 / 8};
+// Every spelling of every count unit, so the unit can be cut off whatever its number form.
+const esc = w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const UNIT_TAIL = new RegExp("\\s+(?:" + [...new Set(COUNT_UNITS.flatMap(u =>
+  [...Object.values(UNITS[u].ru), ...Object.values(UNITS[u].en)]))]
+  .sort((a, b) => b.length - a.length).map(esc).join("|") + ")$");
 
-// The number the reader sees at the top end of a rendered amount.
+// The number the reader sees at the top end of a rendered amount ("1½" -> 1.5).
 function shownNumber(text) {
-  const last = text.split("–").pop();
-  if (GLYPH.test(last)) return 0.5;
-  const m = last.match(/\d+(?:[.,]\d+)?/);
-  return m ? parseFloat(m[0].replace(",", ".")) : 1;
+  const last = text.split("–").pop().trim();
+  const m = last.match(/^(\d+(?:[.,]\d+)?)?([⅛¼⅓⅜½⅝⅔¾⅞])?/);
+  const whole = m && m[1] ? parseFloat(m[1].replace(",", ".")) : 0;
+  const n = whole + (m && m[2] ? GLYPH[m[2]] : 0);
+  return n || 1;
 }
 
 function nameFor(ing, lang, n) {

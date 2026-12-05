@@ -62,11 +62,41 @@ test("forms default to the one marked default, and choices apply", () => {
   assert.equal(resolveRow(honeyRow, cat, {}).form, undefined);
 });
 
-test("row alts put the listed ids first", () => {
-  const alts = rowAlternatives({ id: "honey", qty: 15, unit: "g", alts: ["sugar"] }, cat);
-  assert.equal(alts[0].to, "sugar");
-  assert.deepEqual(alts.map(a => a.to).sort(), ["agave-syrup", "maple-syrup", "sugar"]);
+test("row alts restrict the list and may add row-specific entries", () => {
+  assert.deepEqual(rowAlternatives({ id: "honey", qty: 15, unit: "g", alts: ["sugar"] }, cat).map(a => a.to), ["sugar"]);
+  assert.deepEqual(rowAlternatives({ id: "honey", qty: 15, unit: "g", alts: ["sugar", "bacon", "agave-syrup"] }, cat).map(a => a.to),
+    ["sugar", "agave-syrup"]);
   assert.deepEqual(rowAlternatives(honeyRow, cat).map(a => a.to), ["agave-syrup", "maple-syrup", "sugar"]);
+  const own = { to: "cane-sugar", factor: 0.5, note: { ru: "р", en: "e" } };
+  const row = { id: "honey", qty: 10, unit: "g", alts: ["sugar", own] };
+  assert.deepEqual(rowAlternatives(row, cat).map(a => a.to), ["sugar", "cane-sugar"]);
+  assert.equal(resolveRow(row, cat, { alts: { honey: "cane-sugar" } }).qty, 5);
+  assert.equal(resolveRow(row, cat, { alts: { honey: "maple-syrup" } }).alt, null);
+});
+
+test("count nouns are not duplicated and agree with the number", () => {
+  for (const [id, unit, n, ru, en] of [
+    ["vanilla-pod", "pod", 1, "1 стручок ванили", "1 vanilla pod"],
+    ["vanilla-pod", "pod", 21, "21 стручок ванили", "21 vanilla pods"],
+    ["vanilla-pod", "pod", 2, "2 стручка ванили", "2 vanilla pods"],
+    ["cinnamon-stick", "stick", 1, "1 палочка корицы", "1 cinnamon stick"],
+    ["cinnamon-stick", "stick", 21, "21 палочка корицы", "21 cinnamon sticks"],
+    ["mandarin", "pc", 21, "21 мандарин", "21 mandarins"],
+  ]) {
+    const row = { id, qty: n, unit };
+    assert.equal(label(row, {}, "ru"), ru);
+    assert.equal(label(row, {}, "en"), en);
+  }
+  const leaf = Object.keys(cat).find(k => cat[k].measure === "count" && cat[k].name.ru.one && /лист/.test(cat[k].name.ru.one));
+  if (leaf) for (const n of [1, 21]) assert.doesNotMatch(label({ id: leaf, qty: n, unit: "leaf" }, {}, "ru"), /лист\S*.*лист/);
+});
+
+test("mixed fractions agree with the whole part", () => {
+  assert.equal(label({ id: "mandarin", qty: 1.5, unit: "pc" }, {}, "en"), "1½ mandarins");
+  assert.equal(label({ id: "mandarin", qty: 2.5, unit: "pc" }, {}, "en"), "2½ mandarins");
+  assert.equal(label({ id: "mandarin", qty: 0.5, unit: "pc" }, {}, "en"), "½ mandarin");
+  assert.equal(label({ id: "vanilla-pod", qty: 1.5, unit: "pod" }, {}, "en"), "1½ vanilla pods");
+  assert.equal(label({ id: "vanilla-pod", qty: 1.5, unit: "pod" }, {}, "ru"), "1½ стручка ванили");
 });
 
 test("bottled juice notes do not contradict the factor", () => {
