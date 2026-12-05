@@ -79,9 +79,9 @@
 .calculator-help{padding:0;margin:4px 0 0;border:0;background:transparent;font-size:12px;color:var(--muted);border-radius:0}
 .calculator-help p{margin:0 0 5px}
 .recipe-page .ingredients-panel ul{padding:0;margin:0;list-style:none}
-.panel li.ingredient-row{display:block;padding:0;border-bottom:1px solid #ebe5dc}
+.panel li.ingredient-row{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;padding:0;border-bottom:1px solid #ebe5dc}
 .panel li.ingredient-row:last-child{border-bottom:0}
-.panel .ingredient-check{display:flex;align-items:center;gap:10px;min-height:44px;padding:7px 0;cursor:pointer}
+.panel .ingredient-check{display:flex;align-items:center;gap:10px;min-height:44px;padding:7px 0;cursor:pointer;flex:1 1 auto;min-width:0}
 .panel .ingredient-check input{width:19px;height:19px;flex:none;margin:0;accent-color:var(--green)}
 .panel .ingredient-check span{overflow-wrap:normal;word-break:normal;hyphens:none;min-width:0}
 .ingredient-icon{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:none;font-size:17px;line-height:1}
@@ -138,3 +138,12 @@ h1,h2,h3,button,label,summary,.chip,.stat strong,.stat span,.nav a{
 .thumb:hover,.thumb[aria-current=true]{opacity:1}
 .thumb[aria-current=true]{border-color:var(--green)}
 @media(max-width:700px){.gallery .nav-btn{width:36px;height:36px;font-size:24px}.thumb{width:58px}}
+/* Per-row substitutes and fresh/frozen: beside the row when it fits, below it otherwise. */
+.row-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;margin-left:auto;padding:0 0 8px;max-width:100%}
+.alt-select{min-width:0;max-width:100%;min-height:40px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:16px}
+.segmented{display:inline-flex;border:1px solid var(--line);border-radius:30px;padding:3px;gap:2px;background:var(--paper)}
+.segmented button{border:0;border-radius:24px;background:transparent;min-height:34px;padding:5px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.segmented button[aria-checked=true]{background:var(--green);color:white}
+.alt-note{flex:1 0 100%;margin:0 0 9px;padding-left:29px;font-size:13px;color:var(--muted)}
+.vegan-status{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%}
+.vegan-hint{font-size:13px;color:var(--muted)}

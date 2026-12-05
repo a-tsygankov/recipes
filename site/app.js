@@ -1,5 +1,5 @@
 import {SYSTEMS,formatAmount,formatBottles,formatNumber} from "./units.mjs";
-import {resolveRow} from "./subs.mjs";
+import {resolveRow,rowAlternatives,veganStatus} from "./subs.mjs";
 import {rowLabel,prepText} from "./text.mjs";
 import {computeBatch,bottleSplit} from "./fill.mjs";
 import {loadPrefs,savePrefs,prefsToSearch} from "./prefs.mjs";
@@ -18,6 +18,8 @@ Object.assign(strings.ru,{units:"Единицы измерения",unitsMetric:
 Object.assign(strings.en,{units:"Units",unitsMetric:"g/ml",unitsUs:"US",unitsCups:"cups",jarLabel:"Jar",asWritten:"As written (500 ml vodka)",customJar:"Custom jar…",estimate:" (estimated volume)",customMl:"Brimful volume",ml:"ml",floz:"fl oz",customHelp:"Fill the jar with water to the very rim and measure it, or take the label volume and add 5–9 %.",headspace:"Headspace",finished:"Finished drink",solidsNote:"The fruit limits this jar — pack it tighter, cut smaller pieces or use a bigger jar",svHint:"For sous vide leave at least 5 %: the liquid expands by about 3 % when heated",jarView:"Open the jar diagram",close:"Close",jarHelp:"The lines show the liquid level for each headspace: the depth below the rim and the volume below the line. The brimful volume is calculated; to know it exactly, fill the jar with water to the rim and measure.",calcHelpTitle:"How amounts are calculated",calcHelp:"Amounts are sized so the vodka, fruit and sugar fit below the line and the fruit stays under the liquid. Ranges count at their upper end. Syrup added after straining must fit in the jar too. To-taste additions, temperature and time do not scale."});
 Object.assign(strings.ru,{safetyShort:"Нагрев алкоголя: только подходящая ёмкость, без герметичной крышки и источников воспламенения.",methodChoice:"Выберите способ",prepLabel:"Подготовка",finishLabel:"Завершение",frozenLabel:"Замороженные ягоды",frozenStep:"Подойдут и замороженные. Взвешивайте их замороженными и не разминайте: лёд уже разорвал кожицу, поэтому цвет и аромат выходят быстрее. Для обычного способа засыпайте ягоды прямо из морозилки вместе с выделившимся соком и начинайте пробовать на несколько дней раньше. Для sous vide сначала разморозьте их в холодильнике (6–10 ч), чтобы ледяная банка не попала в горячую воду. Процеживайте не отжимая, тогда настойка будет прозрачнее."});
 Object.assign(strings.en,{safetyShort:"Heating alcohol: use compatible equipment, never seal tightly, and keep away from ignition sources.",methodChoice:"Choose a method",prepLabel:"Preparation",finishLabel:"Finishing",frozenLabel:"Frozen berries",frozenStep:"Frozen berries work well. Weigh them frozen and skip crushing: ice has already split the skins, so color and flavor come out faster. For the traditional method add them straight from the freezer with any juice and start tasting a few days early. For sous vide thaw them in the refrigerator first (6–10 h) so an ice-cold jar never goes into hot water. Strain without pressing for a clearer infusion."});
+Object.assign(strings.ru,{asIs:"как в рецепте",altFor:"Чем заменить: ",formFresh:"свежие",formFrozen:"замороженные",formFor:"Свежие или замороженные: ",vegan:"Веганский",canBeVegan:"Можно веганским",swap:"замените ",and:" и ",veganHelp:"Водку и сахар считаем веганскими; если вы избегаете сахара, очищенного костяным углём, выберите свекловичный."});
+Object.assign(strings.en,{asIs:"as written",altFor:"Substitute for ",formFresh:"fresh",formFrozen:"frozen",formFor:"Fresh or frozen: ",vegan:"Vegan",canBeVegan:"Can be vegan",swap:"swap the ",and:" and the ",veganHelp:"Vodka and sugar count as vegan; if you avoid bone-char refined sugar, pick beet sugar."});
 const t=k=>strings[lang][k];
 // Internal links carry the language only; jar, headspace and units come from storage.
 const url=(recipe,view)=>{let p=new URLSearchParams({lang});if(recipe)p.set("recipe",recipe);if(view)p.set("view",view);return "?"+p};
@@ -59,10 +61,58 @@ function recipeSafety(){
 // Ingredient rows: icon of the resolved ingredient (SVG, emoji as fallback) and the rendered amount.
 const emojiIcon=id=>'<span class="ingredient-icon" aria-hidden="true">'+esc(cat[id]?.emoji||"•")+'</span>';
 const iconHtml=id=>cat[id]?.svg?'<img class="ingredient-icon" src="./icons/ingredients/'+esc(id)+'.svg" alt="" width="20" height="20">':emojiIcon(id);
-function wireIcons(){root.querySelectorAll("img.ingredient-icon").forEach(img=>img.addEventListener("error",()=>{const id=(img.getAttribute("src").match(/([a-z0-9-]+)\.svg$/)||[])[1];img.outerHTML=emojiIcon(id)},{once:true}))}
+function wireIcons(scope=root){scope.querySelectorAll("img.ingredient-icon").forEach(img=>img.addEventListener("error",()=>{const id=(img.getAttribute("src").match(/([a-z0-9-]+)\.svg$/)||[])[1];if(img.isConnected)img.outerHTML=emojiIcon(id)},{once:true}))}
 const rowText=(rows,r,i)=>rowLabel(rows[i],r.ingredients[i],cat,{lang,system:prefs.units});
-function rowsHtml(r,rows){return r.ingredients.map((row,i)=>'<li class="ingredient-row" data-row="'+esc(row.id)+'"><label class="ingredient-check"><input type="checkbox"> '+iconHtml(rows[i].id)+'<span class="ingredient-text" data-ingredient-index="'+i+'">'+esc(rowText(rows,r,i))+'</span></label></li>').join("")}
-function refreshRows(r,rows){root.querySelectorAll("[data-ingredient-index]").forEach(el=>{el.textContent=rowText(rows,r,Number(el.dataset.ingredientIndex))})}
+// Names for controls: ru nominative (accusative after a verb), en singular.
+const ingName=(id,kase)=>{const n=cat[id]?.name?.[lang]||{};return lang==="ru"?n[kase]??n.nom??n.one??n.gen??id:n.one??n.other??id};
+const defaultFormOf=id=>{const f=cat[id]?.forms||{};return Object.keys(f).find(k=>f[k].default)??Object.keys(f)[0]};
+// Substitute select and fresh/frozen control. A row's own `form` pins it: no control.
+const altsOf=row=>row.role==="base"?[]:rowAlternatives(row,cat);
+const formable=(row,id)=>!row.form&&!!cat[id]?.forms?.frozen;
+function rowControls(row,i){
+  const alts=altsOf(row),forms=!row.form&&[row.id,...alts.map(a=>a.to)].some(id=>cat[id]?.forms?.frozen);
+  if(!alts.length&&!forms)return "";
+  return '<div class="row-controls">'
+  +(alts.length?'<select class="alt-select" data-alt="'+esc(row.id)+'" aria-label="'+esc(t("altFor")+ingName(row.id,"nom"))+'"><option value="">'+t("asIs")+'</option>'+alts.map(a=>'<option value="'+esc(a.to)+'">'+esc(ingName(a.to,"nom"))+'</option>').join("")+'</select>':'')
+  +(forms?'<div class="segmented" role="radiogroup" data-form="'+esc(row.id)+'" data-index="'+i+'" aria-label="'+esc(t("formFor")+ingName(row.id,"nom"))+'">'+["fresh","frozen"].map(f=>'<button type="button" role="radio" data-value="'+f+'">'+t(f==="fresh"?"formFresh":"formFrozen")+'</button>').join("")+'</div>':'')
+  +'</div>';
+}
+function rowsHtml(r,rows){return r.ingredients.map((row,i)=>'<li class="ingredient-row" data-row="'+esc(row.id)+'" data-index="'+i+'"><label class="ingredient-check"><input type="checkbox"> '+iconHtml(rows[i].id)+'<span class="ingredient-text" data-ingredient-index="'+i+'">'+esc(rowText(rows,r,i))+'</span></label>'+rowControls(row,i)+'<p class="alt-note" hidden></p></li>').join("")}
+// Updates rows in place (text, icon, controls, note) so focus and ticked boxes survive.
+function refreshRows(r,rows){root.querySelectorAll("li.ingredient-row[data-index]").forEach(li=>{
+  const i=Number(li.dataset.index),x=rows[i],row=r.ingredients[i];
+  li.querySelector("[data-ingredient-index]").textContent=rowText(rows,r,i);
+  const icon=li.querySelector(".ingredient-icon");
+  if(icon&&li.dataset.icon!==undefined&&li.dataset.icon!==x.id){icon.outerHTML=iconHtml(x.id);wireIcons(li.querySelector(".ingredient-check"))}
+  li.dataset.icon=x.id;
+  const sel=li.querySelector("select[data-alt]");if(sel)sel.value=x.alt??"";
+  const seg=li.querySelector(".segmented");
+  if(seg){seg.hidden=!formable(row,x.id);seg.querySelectorAll("button").forEach(b=>{const on=b.dataset.value===x.form;b.setAttribute("aria-checked",String(on));b.tabIndex=on?0:-1})}
+  const note=li.querySelector(".alt-note"),txt=x.note?.[lang]||"";note.textContent=txt;note.hidden=!txt;
+})}
+function wireRows(r){
+  const list=root.querySelector(".ingredients-panel ul");
+  const choose=(kind,src,value,def)=>{const m=prefs.choices[kind];if(!value||value===def)delete m[src];else m[src]=value;if(refresh)refresh()};
+  list.addEventListener("change",e=>{const sel=e.target.closest("select[data-alt]");if(sel)choose("alts",sel.dataset.alt,sel.value,"")});
+  const pick=b=>{const seg=b.closest(".segmented"),row=r.ingredients[Number(seg.dataset.index)],id=resolveRow(row,cat,prefs.choices).id;choose("forms",seg.dataset.form,b.dataset.value,defaultFormOf(id))};
+  list.addEventListener("click",e=>{const b=e.target.closest(".segmented button");if(b)pick(b)});
+  list.addEventListener("keydown",e=>{
+    const b=e.target.closest(".segmented button");if(!b||!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;
+    e.preventDefault();const all=[...b.parentElement.querySelectorAll("button")],next=all[(all.indexOf(b)+(e.key==="ArrowLeft"||e.key==="ArrowUp"?all.length-1:1))%all.length];
+    pick(next);next.focus();
+  });
+}
+// Vegan badge: as written, or "can be vegan" naming the rows still to swap with the current choices.
+function updateVegan(r,rows){
+  const status=veganStatus(r,cat),badge=$("#vegan-badge"),hint=$("#vegan-hint");
+  const left=[...new Set(rows.filter(x=>!cat[x.id]?.vegan).map(x=>x.id))];
+  badge.hidden=status==="no";hint.hidden=status!=="can-be-vegan"||!left.length;
+  badge.textContent=status==="vegan"||!left.length?t("vegan"):t("canBeVegan");
+  const names=left.map(id=>ingName(id,"acc"));
+  hint.textContent=left.length?t("swap")+(names.length>1?names.slice(0,-1).join(", ")+t("and")+names.at(-1):names[0]):"";
+}
+function updateRecipe(r,rows){refreshRows(r,rows);$("#recipe-prep").textContent=prepText(r,cat,prefs.choices,lang);updateVegan(r,rows)}
+const veganHtml='<span class="vegan-status"><span class="chip vegan-badge" id="vegan-badge" hidden></span><span class="vegan-hint" id="vegan-hint" hidden></span></span>';
 // Catalogue search: the as-written rows in metric units, in both languages.
 const searchText=new Map();
 function haystack(r){if(!searchText.has(r.slug))searchText.set(r.slug,[r.slug,r.name.ru,r.name.en,...r.ingredients.flatMap(row=>["ru","en"].map(l=>rowLabel(resolveRow(row,cat,{}),row,cat,{lang:l,system:"metric"})))].join(" ").toLocaleLowerCase());return searchText.get(r.slug)}
@@ -98,7 +148,7 @@ function jarPanel(){
   +'<div class="custom-row" id="custom-row" hidden><label for="custom-ml" id="custom-label"></label><input id="custom-ml" type="number" inputmode="numeric" step="1"><p class="small">'+t("customHelp")+'</p></div>'
   +'<div class="headspace-row" id="headspace-row"><div class="headspace-control"><div class="headspace-heading"><label for="headspace">'+t("headspace")+'</label><output id="headspace-value" for="headspace"></output></div><input id="headspace" type="range" min="0" max="30" step="1"><div class="headspace-marks" aria-hidden="true">'+MARKS.map(n=>'<span class="m'+n+'" data-mark="'+n+'" style="left:'+(n/30*100).toFixed(2)+'%">'+n+'</span>').join("")+'</div></div><p class="headspace-info" id="headspace-info"></p><button type="button" class="jar-mini" id="jar-view"></button></div>'
   +'<div class="jar-lines"><p id="vodka-line" class="vodka-line"></p><p id="finished-line" hidden></p><p id="solids-note" class="jar-note" hidden>'+t("solidsNote")+'</p><p id="sous-vide-hint" class="jar-note" hidden>'+t("svHint")+'</p></div>'
-  +'<details class="calculator-help"><summary>'+t("calcHelpTitle")+'</summary><p>'+t("calcHelp")+'</p></details></div>';
+  +'<details class="calculator-help"><summary>'+t("calcHelpTitle")+'</summary><p>'+t("calcHelp")+'</p><p>'+t("veganHelp")+'</p></details></div>';
 }
 const jarDialog=()=>'<dialog class="jar-dialog" id="jar-dialog" aria-labelledby="jar-dialog-title"><h2 id="jar-dialog-title"></h2><div class="jar-full" id="jar-full"></div><p class="small">'+t("jarHelp")+'</p><form method="dialog"><button type="submit">'+t("close")+'</button></form></dialog>';
 function updateDialog(jar){if(!jar)return;$("#jar-dialog-title").textContent=jarName(jar);$("#jar-full").innerHTML=jarSvg(jar,prefs.headspace/100,{lang,size:"full",units:prefs.units})}
@@ -127,7 +177,7 @@ function updatePanel(r){
   $("#solids-note").hidden=batch.limit!=="solids";
   $("#sous-vide-hint").hidden=!(jar&&head<5);
   $("#frozen-step").hidden=!batch.rows.some(x=>x.form==="frozen");
-  refreshRows(r,batch.rows);
+  updateRecipe(r,batch.rows);
 }
 function wirePanel(r){
   const changed=()=>{savePrefs(store,prefs,r.slug);syncUrl();updatePanel(r)};
@@ -151,8 +201,8 @@ function detail(r){
   if(isCold(r))return coldDetail(r);
   const peers=recipes.filter(x=>x.temp===r.temp&&x.slug!==r.slug);
   const batch=computeBatch({recipe:r,cat,jar:jarOf(),headspace:prefs.headspace/100,choices:prefs.choices});
-  root.innerHTML='<div class="recipe-page"><div class="breadcrumb"><a href="'+catUrl()+'">'+t("back")+'</a></div><article><section class="detail"><header class="recipe-heading"><p class="eyebrow">RECIPE / '+String(r.id).padStart(2,"0")+'</p><h1>'+esc(r.name[lang])+'</h1></header>'+gallery(r)+'<div class="stats"><div class="stat"><span>'+t("sv")+'</span><strong>'+temp(r)+'</strong></div><div class="stat"><span>'+t("duration")+'</span><strong>'+hours(r)+'</strong></div><div class="stat" style="grid-column:1/-1"><span>'+t("traditional")+'</span><strong>'+esc(r.regular[lang])+'</strong></div></div></section>'+recipeSafety()+'<div class="sections"><section class="panel ingredients-panel"><div class="ingredients-heading"><h2>'+t("ingredients")+'</h2></div>'+jarPanel()+'<ul>'+rowsHtml(r,batch.rows)+'</ul></section><section class="panel"><h2>'+t("instructions")+'</h2><div class="prep-flow"><div><strong>'+t("prepLabel")+'</strong><p class="prep-step" id="recipe-prep">'+esc(prepText(r,cat,prefs.choices,lang))+'</p></div><div id="frozen-step" hidden><strong>'+t("frozenLabel")+'</strong><p class="prep-step">'+t("frozenStep")+'</p></div><div><strong>'+t("methodChoice")+'</strong><div class="method-options"><div class="method-option"><h3>'+t("traditional")+'</h3><p>'+t("coldStep")+'</p><strong>'+esc(r.regular[lang])+'</strong></div><div class="method-option"><h3>'+t("sv")+'</h3><p>'+t("warmStep")+'</p><strong>'+temp(r)+' · '+hours(r)+'</strong></div></div></div><div><strong>'+t("finishLabel")+'</strong><p class="prep-step">'+t("finish")+'</p></div></div></section></div><details class="compatible"><summary>'+t("compatible")+' · '+temp(r)+' ('+peers.length+')</summary>'+(peers.length?table(peers):'<p class="small">'+t("noMatches")+'</p>')+'</details></article>'+jarDialog()+'</div>';
-  wireImages();wireGallery(r);wireIcons();wirePanel(r);document.title=r.name[lang]+" · Infusion Lab";
+  root.innerHTML='<div class="recipe-page"><div class="breadcrumb"><a href="'+catUrl()+'">'+t("back")+'</a></div><article><section class="detail"><header class="recipe-heading"><p class="eyebrow">RECIPE / '+String(r.id).padStart(2,"0")+'</p><h1>'+esc(r.name[lang])+'</h1></header>'+gallery(r)+'<div class="stats"><div class="stat"><span>'+t("sv")+'</span><strong>'+temp(r)+'</strong></div><div class="stat"><span>'+t("duration")+'</span><strong>'+hours(r)+'</strong></div><div class="stat" style="grid-column:1/-1"><span>'+t("traditional")+'</span><strong>'+esc(r.regular[lang])+'</strong></div></div></section>'+recipeSafety()+'<div class="sections"><section class="panel ingredients-panel"><div class="ingredients-heading"><h2>'+t("ingredients")+'</h2>'+veganHtml+'</div>'+jarPanel()+'<ul>'+rowsHtml(r,batch.rows)+'</ul></section><section class="panel"><h2>'+t("instructions")+'</h2><div class="prep-flow"><div><strong>'+t("prepLabel")+'</strong><p class="prep-step" id="recipe-prep">'+esc(prepText(r,cat,prefs.choices,lang))+'</p></div><div id="frozen-step" hidden><strong>'+t("frozenLabel")+'</strong><p class="prep-step">'+t("frozenStep")+'</p></div><div><strong>'+t("methodChoice")+'</strong><div class="method-options"><div class="method-option"><h3>'+t("traditional")+'</h3><p>'+t("coldStep")+'</p><strong>'+esc(r.regular[lang])+'</strong></div><div class="method-option"><h3>'+t("sv")+'</h3><p>'+t("warmStep")+'</p><strong>'+temp(r)+' · '+hours(r)+'</strong></div></div></div><div><strong>'+t("finishLabel")+'</strong><p class="prep-step">'+t("finish")+'</p></div></div></section></div><details class="compatible"><summary>'+t("compatible")+' · '+temp(r)+' ('+peers.length+')</summary>'+(peers.length?table(peers):'<p class="small">'+t("noMatches")+'</p>')+'</details></article>'+jarDialog()+'</div>';
+  wireImages();wireGallery(r);wireIcons();wireRows(r);wirePanel(r);document.title=r.name[lang]+" · Infusion Lab";
 }
 // Cold drinks: the same rows scaled by servings (k = servings / base servings), no jar.
 function coldDetail(r){
@@ -160,14 +210,14 @@ function coldDetail(r){
   const initial=Number(new URLSearchParams(location.search).get("servings"));
   let servings=[1,2,3,4].includes(initial)?initial:r.servings;
   const rows=()=>{const k=servings/r.servings;return r.ingredients.map(row=>{const x=resolveRow(row,cat,prefs.choices);return {...x,qty:row.measure==="taste"?x.qty:Array.isArray(x.qty)?x.qty.map(v=>v*k):x.qty*k}})};
-  root.innerHTML='<div class="recipe-page"><div class="breadcrumb"><a href="'+catUrl()+'">'+t("back")+'</a></div><article><section class="detail"><header class="recipe-heading"><p class="eyebrow">'+esc(coldLabel()+" / "+vegan)+'</p><h1>'+esc(r.name[lang])+'</h1></header>'+gallery(r)+'<div class="stats"><div class="stat"><span>'+t("duration")+'</span><strong>'+coldTime(r)+'</strong></div><div class="stat"><span>'+label+'</span><strong id="serving-count">'+servings+'</strong></div></div></section><div class="sections"><section class="panel ingredients-panel"><div class="ingredients-heading"><h2>'+t("ingredients")+'</h2><span class="chip">'+vegan+'</span></div><div class="calculator"><label for="servings">'+label+'</label> <select id="servings">'+[1,2,3,4].map(n=>'<option value="'+n+'" '+(n===servings?'selected':'')+'>'+n+'</option>').join("")+'</select></div><ul>'+rowsHtml(r,rows())+'</ul></section><section class="panel"><h2>'+t("instructions")+'</h2><p class="prep-step">'+esc(prepText(r,cat,prefs.choices,lang))+'</p><h3>'+tips+'</h3><ul>'+r.tips[lang].map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul></section></div></article></div>';
+  root.innerHTML='<div class="recipe-page"><div class="breadcrumb"><a href="'+catUrl()+'">'+t("back")+'</a></div><article><section class="detail"><header class="recipe-heading"><p class="eyebrow">'+esc(coldLabel()+" / "+vegan)+'</p><h1>'+esc(r.name[lang])+'</h1></header>'+gallery(r)+'<div class="stats"><div class="stat"><span>'+t("duration")+'</span><strong>'+coldTime(r)+'</strong></div><div class="stat"><span>'+label+'</span><strong id="serving-count">'+servings+'</strong></div></div></section><div class="sections"><section class="panel ingredients-panel"><div class="ingredients-heading"><h2>'+t("ingredients")+'</h2>'+veganHtml+'</div><div class="calculator"><label for="servings">'+label+'</label> <select id="servings">'+[1,2,3,4].map(n=>'<option value="'+n+'" '+(n===servings?'selected':'')+'>'+n+'</option>').join("")+'</select></div><ul>'+rowsHtml(r,rows())+'</ul></section><section class="panel"><h2>'+t("instructions")+'</h2><p class="prep-step" id="recipe-prep">'+esc(prepText(r,cat,prefs.choices,lang))+'</p><h3>'+tips+'</h3><ul>'+r.tips[lang].map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul></section></div></article></div>';
   $("#servings").addEventListener("change",e=>{
     servings=Number(e.target.value);$("#serving-count").textContent=servings;
-    refreshRows(r,rows());root.querySelectorAll(".ingredient-check input").forEach(c=>{c.checked=false});
-    const q=new URLSearchParams(location.search);if(servings===r.servings)q.delete("servings");else q.set("servings",String(servings));history.replaceState(null,"","?"+q);
+    updateRecipe(r,rows());root.querySelectorAll(".ingredient-check input").forEach(c=>{c.checked=false});
+    const q=new URLSearchParams(location.search);if(servings===r.servings)q.delete("servings");else q.set("servings",String(servings));history.replaceState(null,"","?"+q);syncUrl();
   });
-  refresh=()=>{savePrefs(store,prefs,r.slug);syncUrl();refreshRows(r,rows())};
-  wireImages();wireGallery(r);wireIcons();document.title=r.name[lang]+" · Infusion Lab";
+  refresh=()=>{savePrefs(store,prefs,r.slug);syncUrl();updateRecipe(r,rows())};
+  wireImages();wireGallery(r);wireIcons();wireRows(r);updateRecipe(r,rows());document.title=r.name[lang]+" · Infusion Lab";
 }
 function temps(){let groups=[...new Set(infusions().map(r=>r.temp))].sort((a,b)=>a-b);root.innerHTML='<section class="hero"><p class="eyebrow">SOUS VIDE / '+infusions().length+'</p><h1>'+t("tableTitle")+'</h1><p class="lede">'+t("tableIntro")+'</p></section>'+note()+groups.map(n=>{let list=recipes.filter(r=>r.temp===n);return '<details class="table-group" open><summary>'+temp({temp:n})+' · '+list.length+' '+t("count")+'</summary>'+table(list)+'</details>'}).join("");document.title=t("tableTitle")+" · Infusion Lab"}
 function render(){document.documentElement.lang=lang;document.title=t("title")+" · Infusion Lab";$("#ru").setAttribute("aria-pressed",String(lang==="ru"));$("#en").setAttribute("aria-pressed",String(lang==="en"));$("#catalog-nav").textContent=t("catalog");$("#temps-nav").textContent=t("temps");$("#catalog-nav").href=catUrl();$("#home").href=catUrl();$("#temps-nav").href=url(null,"temperatures");let p=new URLSearchParams(location.search),slug=p.get("recipe");refresh=null;prefs=loadPrefs(store,location.search,jars.map(j=>j.id),slug||undefined);unitsButtons();if(slug){let r=recipes.find(x=>x.slug===slug);if(r)detail(r);else root.innerHTML='<p class="empty">'+t("notFound")+' · <a href="'+catUrl()+'">'+t("back")+'</a></p>'}else if(p.get("view")==="temperatures")temps();else catalog()}

@@ -162,3 +162,35 @@ test("veganStatus", () => {
   const nonVeganNoAlt = Object.keys(cat).find(k => !cat[k].vegan && !(cat[k].alts || []).some(a => cat[a.to].vegan));
   if (nonVeganNoAlt) assert.equal(veganStatus({ ingredients: [vodka, { id: nonVeganNoAlt, qty: 1, unit: "g" }] }, cat), "no");
 });
+
+test("an optional row stays optional when a substitute is chosen", () => {
+  const row = { id: "vanilla-pod", qty: 0.5, unit: "pod", optional: true,
+    text: { ru: "{n} {pl:стручок|стручка|стручков} ванили (по желанию)", en: "{n} vanilla {pl:pod|pods} (optional)" } };
+  const ext = { alts: { "vanilla-pod": "vanilla-extract" } };
+  assert.equal(label(row, ext, "ru"), "½ ст. л. ванильного экстракта (по желанию)");
+  assert.equal(label(row, ext, "en"), "½ tbsp vanilla extract (optional)");
+  assert.equal(label(row, {}, "en"), "½ vanilla pod (optional)");
+  const plain = { id: "vanilla-pod", qty: 0.5, unit: "pod" };
+  assert.equal(label(plain, ext, "en"), "½ tbsp vanilla extract");
+});
+
+test("a row's own form pins it and ignores the chosen form", () => {
+  const pinned = { id: "strawberry", qty: 250, unit: "g", form: "frozen" };
+  assert.equal(resolveRow(pinned, cat, {}).form, "frozen");
+  assert.equal(resolveRow(pinned, cat, { forms: { strawberry: "fresh" } }).form, "frozen");
+  assert.equal(resolveRow({ id: "strawberry", qty: 250, unit: "g" }, cat, { forms: { strawberry: "frozen" } }).form, "frozen");
+  const recipes = JSON.parse(readFileSync(new URL("../site/recipes.json", import.meta.url), "utf8"));
+  const shake = recipes.find(r => r.slug === "vegan-strawberry-milkshake");
+  assert.equal(shake.ingredients.find(r => r.id === "strawberry").form, "frozen");
+  // Every pinned form exists on its ingredient.
+  for (const r of recipes) for (const row of r.ingredients)
+    if (row.form) assert.ok(cat[row.id].forms?.[row.form], `${r.slug}: ${row.id} has no form ${row.form}`);
+});
+
+test("a chosen form carries over to a substitute that has it", () => {
+  const row = { id: "sour-cherry", qty: 300, unit: "g", alts: ["sweet-cherry"] };
+  const r = resolveRow(row, cat, { alts: { "sour-cherry": "sweet-cherry" }, forms: { "sour-cherry": "frozen" } });
+  assert.equal(r.id, "sweet-cherry");
+  assert.equal(r.form, "frozen");
+  assert.equal(resolveRow(row, cat, { alts: { "sour-cherry": "sweet-cherry" } }).form, "fresh");
+});

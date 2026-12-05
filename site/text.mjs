@@ -4,6 +4,7 @@ import { resolveRow } from "./subs.mjs";
 
 // Units that count whole things; the ingredient's own name already says what is counted.
 const COUNT_UNITS = ["pc", "pod", "stick", "strip", "leaf", "sprig"];
+const OPTIONAL = {ru: "(по желанию)", en: "(optional)"};
 const GLYPH = {"⅛": 1 / 8, "¼": 1 / 4, "⅓": 1 / 3, "⅜": 3 / 8, "½": 1 / 2, "⅝": 5 / 8, "⅔": 2 / 3, "¾": 3 / 4, "⅞": 7 / 8};
 // Every spelling of every count unit, so the unit can be cut off whatever its number form.
 const esc = w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -60,7 +61,9 @@ export function rowLabel(resolved, row, cat, {lang = "en", system = "metric"} = 
   const n = shownNumber(num);
   const template = row.text?.[lang];
   if (!resolved.alt && template) return fill(template, full, num, n, lang);
-  return defaultLabel(resolved.id, countedByUnit ? num : full, n, cat, lang);
+  const text = defaultLabel(resolved.id, countedByUnit ? num : full, n, cat, lang);
+  // A substitute drops the row's template, but an optional row stays optional.
+  return resolved.alt && row.optional ? `${text} ${OPTIONAL[lang] ?? OPTIONAL.en}` : text;
 }
 
 // Replaces {<sourceId>:<case>} (ru: nom|gen|acc|ins; en: one|other) with the

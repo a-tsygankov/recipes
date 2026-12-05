@@ -19,14 +19,18 @@ class StyleTests(unittest.TestCase):
                 top.append(token.strip())
         self.assertEqual(depth,0)
         for selector in (".ingredients-heading",".recipe-page .calculator",".panel .ingredient-check",
-                         ".headspace-row",".headspace-marks",".ingredient-icon",".jar-dialog",".units"):
+                         ".headspace-row",".headspace-marks",".ingredient-icon",".jar-dialog",".units",
+                         ".row-controls",".alt-select",".segmented",".segmented button[aria-checked=true]",
+                         ".alt-note",".vegan-status"):
             self.assertIn(selector,top)
     def test_markup_and_accessibility(self):
         app=(SITE/"app.js").read_text(encoding="utf-8")
         html=(SITE/"index.html").read_text(encoding="utf-8")
         for marker in ('class="ingredients-heading"','class="recipe-safety"','class="calculator-help"',
                        'class="headspace-row"','id="headspace"','id="jar"','id="custom-ml"',
-                       'class="ingredient-icon"','aria-hidden="true"','<dialog'):
+                       'class="ingredient-icon"','aria-hidden="true"','<dialog',
+                       'class="alt-select" data-alt="','class="segmented" role="radiogroup"','role="radio"',
+                       'class="alt-note"','id="vegan-badge"','id="vegan-hint"'):
             self.assertIn(marker,app)
         for marker in ('id="units-metric"','id="units-us"','id="units-cups"'):
             self.assertIn(marker,html)
@@ -43,5 +47,9 @@ class StyleTests(unittest.TestCase):
         self.assertIn('unitsMetric:"g/ml",unitsUs:"US",unitsCups:"cups"',app)
         self.assertIn('asWritten:"Как в рецепте (500 мл водки)"',app)
         self.assertIn('asWritten:"As written (500 ml vodka)"',app)
+        self.assertIn('formFresh:"свежие",formFrozen:"замороженные"',app)
+        self.assertIn('formFresh:"fresh",formFrozen:"frozen"',app)
+        self.assertIn('vegan:"Веганский",canBeVegan:"Можно веганским"',app)
+        self.assertIn('vegan:"Vegan",canBeVegan:"Can be vegan"',app)
 if __name__=="__main__":
     unittest.main()

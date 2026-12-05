@@ -1,5 +1,5 @@
 // Substitutes, forms and vegan status. Pure module: no DOM, no fetch.
-// A row is {id, qty (number | [lo,hi]), unit, role?, alts?: [id], form?}.
+// A row is {id, qty (number | [lo,hi]), unit, role?, alts?: [id], form?}; `form` pins the form.
 // choices = {alts: {[sourceId]: toId}, forms: {[sourceId]: formKey}}.
 
 const mul = (qty, f) => (Array.isArray(qty) ? qty.map(v => v * f) : qty * f);
@@ -56,7 +56,9 @@ export function resolveRow(row, cat, choices = {}) {
     id, sourceId,
     qty: scale(row.qty, factor),
     unit: alt?.unit ?? row.unit,
-    form: defaultForm(cat[id], alt ? undefined : (choices.forms?.[sourceId] ?? row.form)),
+    // A row's own `form` pins it ("frozen strawberries"); otherwise the chosen
+    // form applies to the row's ingredient or to its substitute when that has it.
+    form: defaultForm(cat[id], row.form ?? choices.forms?.[sourceId]),
     alt: alt ? alt.to : null,
     note: alt ? alt.note : null,
     factor,

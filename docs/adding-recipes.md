@@ -108,9 +108,9 @@ There is no `vegan` or `frozen` field on an infusion. Both are derived from the 
 | `unit` | `g`, `ml`, `tsp`, `tbsp`, `pc` (pieces), or a named piece: `pod`, `stick`, `strip`, `leaf`, `sprig`, `pinch`. Rows measured in spoons stay in spoons in every unit system. |
 | `role` | `"base"` on the liquor row: exactly one per infusion, the first row, `500` `ml` of `vodka`. Cold drinks have none. |
 | `stage` | `"finish"` for syrup, caramel or anything else added **after straining** (limoncello sugar and water, cacao sugar, water and salt). Default: infused. Finish rows scale with the recipe and count toward the "finished drink fits the jar" check. |
-| `optional` | `true` for an optional row. Say so in the row's `text` too ("(опционально)" / "(optional)"). |
+| `optional` | `true` for an optional row. Say so in the row's `text` too ("(по желанию)" / "(optional)"); when a substitute replaces the row's text, the page appends that marker itself. |
 | `measure` | `"taste"` for an unmeasured row: a pinch of salt (`"unit": "pinch"`), a small piece or strip of zest (`"unit": "strip"`). Taste rows never scale and take no room in the jar. |
-| `form` | Pre-selected form of an ingredient with `forms`, e.g. `"frozen"` for the milkshake's strawberries. |
+| `form` | Pins the form of an ingredient with `forms` when the row's text names it, e.g. `"form": "frozen"` for the milkshake's "frozen strawberries". The page then shows no fresh/frozen switch on that row and ignores a stored or linked form choice. Leave it out to let the reader choose (rows whose ingredient has `forms.frozen` get the switch). |
 | `alts` | Substitutes offered on this row, in display order. Strings are ids from that ingredient's `alts` in the catalogue (a test fails on any other id); an object `{"to", "factor", "unit"?, "note": {"ru", "en"}}` is a row-specific substitute. Without `alts` the row offers the catalogue's whole list. |
 | `text` | A template replacing the default label, in both languages (see below). |
 

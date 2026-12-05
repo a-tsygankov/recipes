@@ -6,7 +6,7 @@ await mkdir("ui-test-artifacts",{recursive:true});
 
 async function assertWholeLabels(page){
  const failures=await page.evaluate(()=>{
-   const selectors=[".ingredients-heading h2","#jar",".headspace-row label",".headspace-row output",".headspace-marks span",".jar-lines p",".recipe-heading h1",".stat strong",".stat span",".calculator-help summary",".compatible summary",".method-option h3",".recipe-page .ingredient-check span",".ingredient-icon",".units button",".languages button"];
+   const selectors=[".ingredients-heading h2","#jar",".headspace-row label",".headspace-row output",".headspace-marks span",".jar-lines p",".recipe-heading h1",".stat strong",".stat span",".calculator-help summary",".compatible summary",".method-option h3",".recipe-page .ingredient-check span",".ingredient-icon",".units button",".languages button",".vegan-badge",".vegan-hint",".segmented button",".alt-note"];
    const errors=[];
    for(const el of document.querySelectorAll(selectors.join(","))){
      if(!el.getClientRects().length)continue;
@@ -111,6 +111,56 @@ for(const engine of [chromium,webkit]){
    assert.match(await page.locator("[data-ingredient-index='0']").innerText(),/500 g frozen strawberries/);
    await page.locator("#ru").click();
    assert.match(await page.locator("[data-ingredient-index='0']").innerText(),/500 г замороженной клубники/);
+   // The milkshake row says "frozen": its form is pinned, so no fresh/frozen control.
+   assert.equal(await page.locator(".segmented").count(),0);
+   assert.deepEqual(errors,[]);
+   // Substitutes and the vegan badge (honey can be swapped).
+   await page.goto(base+"/?recipe=horseradish&lang=ru");
+   await page.locator("#jar").waitFor({state:"visible"});
+   assert.equal(await page.locator("#vegan-badge").innerText(),"Можно веганским");
+   assert.equal(await page.locator("#vegan-hint").innerText(),"замените мёд");
+   assert.match(await page.locator(".calculator-help").textContent(),/Водку и сахар считаем веганскими/);
+   await page.locator("#jar").selectOption("recipe");
+   assert.equal(await page.locator("select[data-alt='honey'] option").first().textContent(),"как в рецепте");
+   await page.locator("select[data-alt='honey']").selectOption("maple-syrup");
+   assert.equal(await page.locator("[data-row='honey'] .ingredient-text").innerText(),"21 г кленового сиропа");
+   assert.equal(await page.locator("[data-row='honey'] .alt-note").isVisible(),true);
+   assert.match(await page.locator("#recipe-prep").innerText(),/кленовым сиропом/);
+   assert.match(page.url(),/alt=honey:maple-syrup/);
+   await noScroll(page,width);
+   await assertWholeLabels(page);
+   // A shared link wins over the stored choice.
+   await page.goto(base+"/?recipe=horseradish&lang=ru&alt=honey:agave-syrup");
+   await page.locator("#jar").waitFor({state:"visible"});
+   assert.equal(await page.locator("select[data-alt='honey']").inputValue(),"agave-syrup");
+   assert.equal(await page.locator("[data-row='honey'] .ingredient-text").innerText(),"15 г сиропа агавы");
+   // Legacy links still open; their parameters are dropped.
+   await page.goto(base+"/?recipe=horseradish&ml=1000&vegan=1&lang=ru");
+   await page.locator("#jar").waitFor({state:"visible"});
+   assert.doesNotMatch(page.url(),/[?&](ml|vegan)=/);
+   // Fresh/frozen: the frozen-berry step follows the chosen form and is remembered.
+   await page.goto(base+"/?recipe=blueberry&lang=ru");
+   await page.locator("#jar").waitFor({state:"visible"});
+   assert.equal(await page.locator("#vegan-badge").innerText(),"Веганский");
+   assert.equal(await page.locator("#vegan-hint").isVisible(),false);
+   assert.equal(await page.locator("select[data-alt='blueberry']").count(),0);
+   const forms=page.locator("[data-form='blueberry']");
+   assert.equal(await forms.isVisible(),true);
+   assert.equal(await page.locator("#frozen-step").isVisible(),false);
+   await forms.getByRole("radio",{name:"замороженные"}).click();
+   assert.equal(await forms.locator("[data-value='frozen']").getAttribute("aria-checked"),"true");
+   assert.equal(await page.locator("#frozen-step").isVisible(),true);
+   await noScroll(page,width);
+   await assertWholeLabels(page);
+   await page.reload();
+   await page.locator("#jar").waitFor({state:"visible"});
+   assert.equal(await forms.locator("[data-value='frozen']").getAttribute("aria-checked"),"true");
+   assert.equal(await page.locator("#frozen-step").isVisible(),true);
+   await page.goto(base+"/?recipe=blueberry&lang=ru");
+   await page.locator("#jar").waitFor({state:"visible"});
+   assert.equal(await page.locator("#frozen-step").isVisible(),true);
+   await forms.getByRole("radio",{name:"свежие"}).click();
+   assert.equal(await page.locator("#frozen-step").isVisible(),false);
    assert.deepEqual(errors,[]);
    await page.close();
   }
