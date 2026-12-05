@@ -91,7 +91,7 @@ function cupPiece(cups, lang, step) {
 }
 function spoonPiece(tsp, lang) {
   const tbsp = tsp / 3;
-  if (tbsp >= 1) {
+  if (grid(tsp, 0.25) >= 3) {
     const r = Math.max(0.5, grid(tbsp, 0.5));
     return piece("tbsp", r, lang, fraction(r, lang));
   }
@@ -99,7 +99,7 @@ function spoonPiece(tsp, lang) {
   return piece("tsp", r, lang, fraction(r, lang));
 }
 function weightPiece(g, lang) {
-  const oz = Math.round(g / OZ_G * 4) / 4;
+  const oz = Math.max(0.25, Math.round(g / OZ_G * 4) / 4);
   if (oz < 16) return piece("oz", oz, lang, fraction(oz, lang), EXTRA);
   const lb = Math.floor(oz / 16), rest = oz - lb * 16;
   if (rest === 0) return piece("lb", lb, lang, String(lb), EXTRA);

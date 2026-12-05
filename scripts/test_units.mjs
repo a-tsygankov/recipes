@@ -65,6 +65,14 @@ test("formatAmount: spoons and count units", () => {
   assert.equal(formatAmount({qty:2.2, unit:"stick", ing:{kind:"solid"}, system:"metric", lang:"en"}), "2 sticks");
 });
 
+test("small US weights and spoon cutoff", () => {
+  const solid = {kind:"solid"};
+  assert.equal(formatAmount({qty:2, unit:"g", ing:solid, system:"us", lang:"en"}), "¼ oz");
+  assert.ok(!formatAmount({qty:[2,3], unit:"g", ing:solid, system:"us", lang:"ru"}).includes("0 унц."));
+  assert.equal(formatAmount({qty:2.9*4.2, unit:"g", ing:{kind:"dissolves", gPerTsp:4.2, us:"spoons"}, system:"us", lang:"en"}), "1 tbsp");
+  assert.equal(formatAmount({qty:2.5*4.2, unit:"g", ing:{kind:"dissolves", gPerTsp:4.2, us:"spoons"}, system:"us", lang:"en"}), "2½ tsp");
+});
+
 test("formatNumber", () => {
   assert.equal(formatNumber(1110, "ru"), "1110");
   assert.equal(formatNumber(1.5, "ru"), "1,5");
