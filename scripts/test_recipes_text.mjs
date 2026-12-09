@@ -96,13 +96,13 @@ test("frozen-capable recipes are the eight berry and cherry ones", () => {
 });
 
 test("vegan status", () => {
-  const canBe = ["horseradish", "pepper", "ginger-lemon", "raspberry"];
+  const canBe = ["horseradish", "pepper", "ginger-lemon", "raspberry", "thyme"];
   for (const r of recipes) {
     const status = veganStatus(r, cat);
     assert.equal(status, canBe.includes(r.slug) ? "can-be-vegan" : "vegan", r.slug);
     if ("vegan" in r) assert.equal(r.vegan, status === "vegan", r.slug + " stored vegan flag");
   }
-  assert.equal(recipes.filter(r => !canBe.includes(r.slug)).length, 29);
+  assert.equal(recipes.filter(r => !canBe.includes(r.slug)).length, 35);
 });
 
 // Every combination of vegan substitutes for the recipe's non-vegan rows, plus none.
@@ -154,6 +154,7 @@ const PREP_WORDS = {
   "lemon-zest": ZEST, "lime-zest": ZEST, "orange-zest": ZEST, "grapefruit-zest": ZEST,
   "lemon-juice": JUICE, "lime-juice": JUICE, mint: { ru: /мят/i, en: /\bmint/i },
   rosemary: { ru: /розмарин/i, en: /rosemary/i },
+  tarragon: { ru: /тархун|эстрагон/i, en: /tarragon/i }, thyme: { ru: /чабрец/i, en: /thyme/i },
   "sour-cherry": { ru: /вишн|вишен/i, en: /\bsour\b|\btart\b|montmorency|morello/i },
   "vanilla-pod": { ru: /ванил/i, en: /vanilla/i },
 };

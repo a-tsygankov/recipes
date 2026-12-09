@@ -98,6 +98,7 @@ Caveat: the PDF's height column has one value fewer than there are rows. Two ind
 | Sweet cherries, pitted | **154** (FDC 171719) | not in SR. KA "frozen" 113 looks low; prefer ≈150 (**estimate**) | |
 | Sour cherries, pitted | not in fetched data | **155 unthawed** (FDC 171718) | |
 | Blackcurrants | **112** (FDC 173963) | not found; use ≈115 (**estimate**) | |
+| Celery, chopped | **101** (USDA SR household measure, FDC id not rechecked) | n/a | |
 | Pomegranate arils | **174** (FDC 169134: ½ cup = 87) | – | |
 | Mango chunks | **165** (FDC 169910) | not in SR; ≈140–160 (**unsourced estimate**: irregular frozen chunks pack worse) | |
 | Pineapple chunks | **165** (FDC 169124); KA diced 170 | unsweetened not in SR; sweetened frozen chunks 245 (FDC 169946, includes syrup) | |
@@ -137,6 +138,8 @@ Observation: for berries, the **frozen unthawed cup weighs 3–14 % more than fr
 | Black peppercorns, whole | **2.9** (ground 2.3) | FDC 170931 |
 | Coriander seed | **1.8** (5.0 per tbsp) | FDC 170922 |
 | Fennel seed | **2.0** (5.8 per tbsp) | FDC 171323 |
+| Anise seed | **2.1** (6.7 per tbsp) | USDA SR household measure (FDC id not rechecked) |
+| Caraway seed | **2.1** (6.7 per tbsp) | USDA SR household measure (FDC id not rechecked) |
 | Cloves, whole | not found; ground = **2.1** (FDC 171321). Whole ≈ 1.6–2.0 (**unsourced estimate**) | |
 | Allspice, whole | not found; ground = **1.9** (FDC 171315). Whole ≈ 1.8–2.2 (**unsourced estimate**). Savory Spice: about 5 whole berries ≈ 1 tsp ground | |
 | Juniper berries | not found; ≈ 1.5–2.0 (**unsourced estimate**) | |
@@ -164,6 +167,8 @@ Observation: for berries, the **frozen unthawed cup weighs 3–14 % more than fr
 | Basil leaf | **0.5 g** (5 leaves = 2.5 g) | FDC 172232 |
 | Mint leaf | spearmint **0.15 g**; peppermint 0.05 g | FDC 173475 / 173474 |
 | Rosemary sprig | not in FDC. A 10–12 cm sprig ≈ 1–2 g (**unsourced estimate**). Chopped fresh: 1.7 g/tbsp (FDC 173473) | |
+| Thyme sprig | ≈ **0.5 g** for a 10 cm sprig (**unsourced estimate**); vinosamogon.ru equates 4–5 fresh sprigs with 2 tbsp dried | |
+| Walnut membranes | **35–40 g** from 1 kg walnuts in shell (alcofan.com), so 17–20 g per 500 ml vodka is the yield of about 0.5 kg nuts | alcofan.com |
 
 Citrus zest and juice yield:
 
@@ -293,6 +298,8 @@ For a long infusion, use **1 bean ≈ 1 tbsp extract**. Extract adds ≈ 35 % al
 | Spearmint | 85.6 % | 11.3 % | **≈6 : 1** | 5.7 g/tbsp | 1.6 g/tbsp |
 | Dill | 86.0 % | 7.3 % | **≈6.6 : 1** | 1 cup sprigs 8.9 g | 3.1 g/tbsp |
 | Rosemary | 67.8 % | 9.3 % | **≈2.8 : 1** | 1.7 g/tbsp | 3.3 g/tbsp |
+
+Tarragon and thyme are not in the table: they use the 3 : 1 rule (tarragon, factor ⅓) and ≈ 0.25 g dried per fresh sprig (thyme, **estimate**).
 
 Volatile aroma losses in drying mean flavour equivalence is lower than dry matter suggests. For basil and mint, dried tastes quite different (hay/tea notes). **Recommendation:** use the 1:3 volume rule, or by weight **basil 8–10:1, mint/dill 5–6:1, rosemary 3:1** (fresh : dried).
 

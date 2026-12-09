@@ -1024,5 +1024,209 @@
       "en": "Sort, rinse and dry the berries. Crush them lightly and {vanilla-pod|add vanilla}, sugar and vodka. For the traditional method shake the jar every 2–3 days. Don't leave the berries in the vodka for more than 2–3 months, because the firm core of each berry turns the infusion bitter."
     },
     "photoQuery": "blackberries"
+  },
+  {
+    "id": 34,
+    "slug": "anise",
+    "name": {
+      "ru": "Анисовка",
+      "en": "Anise"
+    },
+    "icon": "⭐",
+    "color": "#c9b47e",
+    "temp": 55,
+    "hours": [
+      2,
+      2
+    ],
+    "regular": {
+      "ru": "14–15 дней",
+      "en": "14–15 days"
+    },
+    "ingredients": [
+      {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
+      {"id": "anise-seed", "qty": [1, 2], "unit": "tsp"},
+      {"id": "star-anise", "qty": 2, "unit": "pc"},
+      {"id": "caraway-seed", "qty": 1, "unit": "tsp"}
+    ],
+    "prep": {
+      "ru": "Слегка разотрите анис и тмин в ступке, добавьте бадьян и залейте водкой. Встряхивайте раз в 2–3 дня. Процеживая, специи не отжимайте. Сахар не нужен; охлаждённая настойка может слегка помутнеть от анисового масла, это нормально.",
+      "en": "Lightly crush the anise and caraway seeds in a mortar, add the star anise and cover with vodka. Shake every 2–3 days. Strain without pressing the spices. No sugar needed; a slight haze when chilled is anise oil and is normal."
+    },
+    "photoQuery": "anise seeds"
+  },
+  {
+    "id": 35,
+    "slug": "caraway",
+    "name": {
+      "ru": "Тминная",
+      "en": "Caraway"
+    },
+    "icon": "🌾",
+    "color": "#a37b4c",
+    "temp": 55,
+    "hours": [
+      1.5,
+      2
+    ],
+    "regular": {
+      "ru": "7–10 дней",
+      "en": "7–10 days"
+    },
+    "ingredients": [
+      {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
+      {"id": "caraway-seed", "qty": [5, 8], "unit": "g"},
+      {"id": "clove", "qty": 1, "unit": "pc"}
+    ],
+    "prep": {
+      "ru": "Слегка раздавите тмин (можно минуту подсушить на сухой сковороде), добавьте гвоздику и водку. Пробуйте с 5-го дня: передержанный тмин становится резким.",
+      "en": "Lightly crush the caraway (or toast it in a dry pan for a minute), add the clove and vodka. Taste from day 5: over-steeped caraway turns harsh."
+    },
+    "photoQuery": "caraway seeds"
+  },
+  {
+    "id": 36,
+    "slug": "walnut-membrane",
+    "name": {
+      "ru": "На ореховых перегородках",
+      "en": "Walnut membrane"
+    },
+    "icon": "🌰",
+    "color": "#8a5a34",
+    "temp": 55,
+    "hours": [
+      1,
+      1.5
+    ],
+    "regular": {
+      "ru": "3–5 дней",
+      "en": "3–5 days"
+    },
+    "ingredients": [
+      {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
+      {"id": "walnut-membrane", "qty": [17, 20], "unit": "g"}
+    ],
+    "prep": {
+      "ru": "Залейте перегородки кипятком на 20–30 секунд и откиньте на сито, не отжимая: уйдут лишние дубильные вещества и затхлость. Залейте водкой. Пробуйте с 3-го дня и не передерживайте, иначе вкус станет «дубовым»; слишком терпкую настойку разбавьте водкой. Цветом и вкусом она напоминает коньяк.",
+      "en": "Pour boiling water over the membranes, leave for 20–30 seconds and drain without pressing: this removes excess tannin and any mustiness. Cover with vodka. Taste from day 3 and don't overdo it or it turns woody; dilute an over-astringent batch with more vodka. The colour and taste recall brandy."
+    },
+    "photoQuery": "walnut shells"
+  },
+  {
+    "id": 37,
+    "slug": "tarragon",
+    "name": {
+      "ru": "Тархуновая",
+      "en": "Tarragon"
+    },
+    "icon": "🌿",
+    "color": "#5f9a54",
+    "temp": 45,
+    "hours": [
+      1,
+      1
+    ],
+    "regular": {
+      "ru": "3–5 дней",
+      "en": "3–5 days"
+    },
+    "ingredients": [
+      {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
+      {"id": "tarragon", "qty": [8, 10], "unit": "g", "text": {"ru": "{q} свежего тархуна (эстрагона)", "en": "{q} fresh tarragon"}},
+      {"id": "lemon-zest", "qty": 1, "unit": "strip", "measure": "taste", "optional": true, "text": {"ru": "полоска лимонной цедры (по желанию)", "en": "strip of lemon zest (optional)"}}
+    ],
+    "prep": {
+      "ru": "{tarragon|Промойте, обсушите и слегка помните тархун}. Залейте водкой, добавьте {lemon-zest:acc}. Пробуйте со 2-го дня и процедите, пока цвет не стал бурым, а вкус — грубо травяным.",
+      "en": "{tarragon|Rinse, pat dry and lightly bruise the tarragon}. Cover with vodka and add {lemon-zest:one}. Taste from day 2 and strain before the colour turns murky and the taste grassy."
+    },
+    "photoQuery": "fresh tarragon"
+  },
+  {
+    "id": 38,
+    "slug": "celery-pepper",
+    "name": {
+      "ru": "Сельдерейная с перцем",
+      "en": "Celery pepper"
+    },
+    "icon": "🥬",
+    "color": "#93b562",
+    "temp": 45,
+    "hours": [
+      1,
+      2
+    ],
+    "regular": {
+      "ru": "4–7 дней",
+      "en": "4–7 days"
+    },
+    "ingredients": [
+      {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
+      {"id": "celery", "qty": [80, 100], "unit": "g", "text": {"ru": "{q} стеблей сельдерея", "en": "{q} celery stalks"}},
+      {"id": "black-pepper", "qty": [8, 10], "unit": "pc"},
+      {"id": "chili", "qty": 0.25, "unit": "pc", "optional": true, "text": {"ru": "{n} {pl:острый перчик|острых перчика|острых перчиков|острого перчика} (по желанию)", "en": "{n} small {pl:chili|chilies} (optional)"}}
+    ],
+    "prep": {
+      "ru": "Нарежьте сельдерей, слегка раздавите перец, добавьте чили и водку. Пробуйте с 3-го дня. Процедите, дайте постоять 2 дня в холодильнике и процедите ещё раз. Хороша для «Кровавой Мэри».",
+      "en": "Chop the celery, lightly crack the peppercorns, add the chili and vodka. Taste from day 3. Strain, rest for 2 days in the fridge and strain again. Made for a Bloody Mary."
+    },
+    "photoQuery": "celery stalks"
+  },
+  {
+    "id": 39,
+    "slug": "thyme",
+    "name": {
+      "ru": "Чабрецовая",
+      "en": "Thyme"
+    },
+    "icon": "🌿",
+    "color": "#86985f",
+    "temp": 50,
+    "hours": [
+      1.5,
+      2
+    ],
+    "regular": {
+      "ru": "7–10 дней",
+      "en": "7–10 days"
+    },
+    "ingredients": [
+      {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
+      {"id": "thyme", "qty": [4, 5], "unit": "sprig"},
+      {"id": "lemon-zest", "qty": 0.5, "unit": "pc", "text": {"ru": "цедра {n} {pl:лимона|лимонов|лимонов|лимона}", "en": "zest of {n} {pl:lemon|lemons}"}},
+      {"id": "honey", "qty": 1, "unit": "tbsp", "stage": "finish", "optional": true, "text": {"ru": "{q} мёда (по желанию)", "en": "{q} honey (optional)"}}
+    ],
+    "prep": {
+      "ru": "Сложите {thyme:acc} и {lemon-zest:acc} в банку, залейте водкой. Дольше двух недель не держите, иначе появится горечь. После процеживания при желании смягчите настойку: добавьте {honey:acc}.",
+      "en": "Put {thyme:one} and {lemon-zest:one} in a jar and cover with vodka. Don't go past two weeks or it turns bitter. After straining, soften it with {honey:one} if you like."
+    },
+    "photoQuery": "fresh thyme"
+  },
+  {
+    "id": 40,
+    "slug": "dry-lemon",
+    "name": {
+      "ru": "Лимонная",
+      "en": "Dry lemon"
+    },
+    "icon": "🍋",
+    "color": "#e2c23f",
+    "temp": 57,
+    "hours": [
+      2,
+      2
+    ],
+    "regular": {
+      "ru": "2–5 дней",
+      "en": "2–5 days"
+    },
+    "ingredients": [
+      {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
+      {"id": "lemon-zest", "qty": 2, "unit": "pc", "text": {"ru": "Цедра {n} {pl:лимона|лимонов|лимонов|лимона} без белого слоя", "en": "Zest of {n} {pl:lemon|lemons}, no white pith"}}
+    ],
+    "prep": {
+      "ru": "{lemon-zest|Вымойте лимоны горячей водой и срежьте тонкими полосками только жёлтую цедру}, залейте водкой. Встряхивайте раз в день и пробуйте со 2-го дня. Без сахара она суше и острее лимончелло.",
+      "en": "{lemon-zest|Scrub the lemons in hot water and pare off only the yellow zest in thin strips}, then cover with vodka. Shake daily and taste from day 2. Without sugar it is drier and sharper than limoncello."
+    },
+    "photoQuery": "lemon peel"
   }
 ]
