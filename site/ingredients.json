@@ -51,6 +51,29 @@
     "us": "count",
     "vegan": true
   },
+  "anise-seed": {
+    "emoji": "🌱",
+    "gPerTsp": 2.1,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "anise seeds",
+        "other": "anise seeds"
+      },
+      "ru": {
+        "acc": "семена аниса",
+        "gen": "семян аниса",
+        "ins": "семенами аниса",
+        "nom": "семена аниса"
+      }
+    },
+    "source": "USDA SR (1 tsp ≈ 2.1 g)",
+    "svg": true,
+    "us": "spoons",
+    "vegan": true
+  },
   "apple": {
     "countStep": 0.5,
     "emoji": "🍎",
@@ -463,6 +486,29 @@
     "us": "cups",
     "vegan": true
   },
+  "caraway-seed": {
+    "emoji": "🌱",
+    "gPerTsp": 2.1,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "caraway seeds",
+        "other": "caraway seeds"
+      },
+      "ru": {
+        "acc": "семена тмина",
+        "gen": "семян тмина",
+        "ins": "семенами тмина",
+        "nom": "семена тмина"
+      }
+    },
+    "source": "USDA SR (1 tsp ≈ 2.1 g)",
+    "svg": true,
+    "us": "spoons",
+    "vegan": true
+  },
   "cardamom": {
     "countStep": 1,
     "emoji": "🫛",
@@ -489,6 +535,29 @@
     "source": "estimate; FDC 170919 (tsp)",
     "svg": true,
     "us": "count",
+    "vegan": true
+  },
+  "celery": {
+    "emoji": "🥬",
+    "gPerCup": 101,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "celery",
+        "other": "celery"
+      },
+      "ru": {
+        "acc": "сельдерей",
+        "gen": "сельдерея",
+        "ins": "сельдереем",
+        "nom": "сельдерей"
+      }
+    },
+    "source": "USDA SR (1 cup chopped ≈ 101 g)",
+    "svg": true,
+    "us": "weight+cups",
     "vegan": true
   },
   "chili": {
@@ -2042,6 +2111,43 @@
     "us": "weight+cups",
     "vegan": true
   },
+  "tarragon": {
+    "alts": [
+      {
+        "factor": 0.3333333333333333,
+        "note": {
+          "en": "Dried tarragon is milder and hay-like, and the infusion turns yellow-brown instead of green.",
+          "ru": "Сушёный эстрагон мягче, пахнет сеном, и настойка выйдет жёлто-бурой, а не зелёной."
+        },
+        "prep": {
+          "en": "add the dried tarragon",
+          "ru": "добавьте сушёный эстрагон"
+        },
+        "to": "dried-herbs",
+        "unit": "g"
+      }
+    ],
+    "emoji": "🌿",
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "tarragon",
+        "other": "tarragon"
+      },
+      "ru": {
+        "acc": "тархун",
+        "gen": "тархуна",
+        "ins": "тархуном",
+        "nom": "тархун"
+      }
+    },
+    "source": "estimate",
+    "svg": true,
+    "us": "weight",
+    "vegan": true
+  },
   "tea-bag": {
     "countStep": 1,
     "emoji": "🍵",
@@ -2062,6 +2168,48 @@
         "many": "чайных пакетиков",
         "nom": "чайный пакетик",
         "one": "чайный пакетик"
+      }
+    },
+    "source": "estimate",
+    "svg": true,
+    "us": "count",
+    "vegan": true
+  },
+  "thyme": {
+    "alts": [
+      {
+        "factor": 0.25,
+        "note": {
+          "en": "Dried thyme is sharper; about a quarter of a gram (a pinch) per sprig.",
+          "ru": "Сушёный чабрец резче; около четверти грамма (щепотка) на веточку."
+        },
+        "prep": {
+          "en": "add the dried thyme",
+          "ru": "добавьте сушёный чабрец"
+        },
+        "to": "dried-herbs",
+        "unit": "g"
+      }
+    ],
+    "countStep": 1,
+    "emoji": "🌿",
+    "gPerPiece": 0.5,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "thyme sprig",
+        "other": "thyme sprigs"
+      },
+      "ru": {
+        "acc": "чабрец",
+        "few": "веточки чабреца",
+        "gen": "чабреца",
+        "ins": "чабрецом",
+        "many": "веточек чабреца",
+        "nom": "чабрец",
+        "one": "веточка чабреца"
       }
     },
     "source": "estimate",
@@ -2210,6 +2358,28 @@
       }
     },
     "source": "OIML table (0.948 g/ml)",
+    "svg": true,
+    "us": "weight",
+    "vegan": true
+  },
+  "walnut-membrane": {
+    "emoji": "🌰",
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "walnut membranes",
+        "other": "walnut membranes"
+      },
+      "ru": {
+        "acc": "перегородки грецкого ореха",
+        "gen": "перегородок грецкого ореха",
+        "ins": "перегородками грецкого ореха",
+        "nom": "перегородки грецкого ореха"
+      }
+    },
+    "source": "estimate (≈ 35–40 g from 1 kg walnuts in shell, alcofan.com)",
     "svg": true,
     "us": "weight",
     "vegan": true

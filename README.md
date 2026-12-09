@@ -1,6 +1,6 @@
 # Infusion Lab / Лаборатория настоек
 
-Bilingual static website containing 30 infusion recipes from the original conversation plus blueberry and blackberry infusions and a vegan strawberry milkshake (33 total). No npm packages, server or API keys are needed for browsing.
+Bilingual static website containing 30 infusion recipes from the original conversation plus blueberry and blackberry infusions, seven unsweetened or nearly unsweetened infusions (anise, caraway, walnut membrane, tarragon, celery-pepper, thyme, dry lemon) and a vegan strawberry milkshake (40 total). No npm packages, server or API keys are needed for browsing.
 
 - Catalogue: `?lang=ru` / `?lang=en`; search both languages and ingredients.
 - Recipe: `?recipe=mandarin&lang=en` (stable, shareable links).

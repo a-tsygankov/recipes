@@ -30,5 +30,12 @@
  "cucumber-dill": [["drink", "cucumber vodka"], ["drink", "огуречная настойка"], ["ingredient", "cucumber dill"], ["serving", "cucumber cocktail"]],
  "mango-chili": [["drink", "mango chili cocktail"], ["drink", "mango liqueur"], ["ingredient", "mango chili"], ["ingredient", "sliced mango"]],
  "blueberry": [["drink", "blueberry liqueur"], ["drink", "blueberry vodka"], ["drink", "bilberry liqueur"], ["drink", "Mustikkalikööri"], ["drink", "черничная настойка"], ["drink", "nalewka jagodowa"], ["ingredient", "Vaccinium myrtillus fruit"], ["ingredient", "blueberries bowl"], ["serving", "blueberry cocktail"]],
- "blackberry": [["drink", "blackberry liqueur"], ["drink", "blackberry vodka"], ["drink", "crème de mûre"], ["drink", "ежевичная настойка"], ["drink", "nalewka z jeżyn"], ["ingredient", "Rubus fruticosus fruit"], ["ingredient", "blackberries bowl"], ["serving", "bramble cocktail"]]
+ "blackberry": [["drink", "blackberry liqueur"], ["drink", "blackberry vodka"], ["drink", "crème de mûre"], ["drink", "ежевичная настойка"], ["drink", "nalewka z jeżyn"], ["ingredient", "Rubus fruticosus fruit"], ["ingredient", "blackberries bowl"], ["serving", "bramble cocktail"]],
+ "anise": [["drink", "anise liqueur"], ["drink", "anisette"], ["drink", "ouzo bottle"], ["drink", "анисовая водка"], ["ingredient", "Pimpinella anisum seeds"], ["ingredient", "anise seeds"], ["ingredient", "star anise"], ["serving", "ouzo louche glass"]],
+ "caraway": [["drink", "Kümmel liqueur"], ["drink", "aquavit bottle"], ["drink", "akvavit glass"], ["ingredient", "Carum carvi seeds"], ["ingredient", "caraway seeds"], ["serving", "aquavit herring"]],
+ "walnut-membrane": [["drink", "walnut liqueur"], ["drink", "nalewka orzechowa"], ["drink", "brandy glass"], ["ingredient", "cracked walnuts"], ["ingredient", "walnut shell halves"], ["ingredient", "Juglans regia nut"]],
+ "tarragon": [["drink", "tarragon vodka"], ["drink", "tarragon infusion"], ["drink", "green herbal liqueur"], ["ingredient", "Artemisia dracunculus"], ["ingredient", "fresh tarragon"]],
+ "celery-pepper": [["drink", "Bloody Mary"], ["drink", "celery infused vodka"], ["ingredient", "celery stalks"], ["ingredient", "black peppercorns"], ["serving", "Bloody Mary celery"]],
+ "thyme": [["drink", "thyme liqueur"], ["drink", "herbal liqueur glass"], ["ingredient", "Thymus vulgaris"], ["ingredient", "fresh thyme sprigs"], ["ingredient", "Thymus serpyllum"]],
+ "dry-lemon": [["drink", "lemon vodka"], ["drink", "Cytrynówka"], ["drink", "lemon infused vodka"], ["ingredient", "lemon peel"], ["ingredient", "lemon zest strips"], ["serving", "vodka shot lemon"]]
 }
