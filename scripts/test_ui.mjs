@@ -110,8 +110,12 @@ for(const engine of [chromium,webkit]){
      await cp.locator("#comment-photos").setInputFiles(fileURLToPath(new URL("./fixtures/comment-photo.jpg",import.meta.url)));
      await cp.locator(".comment-preview").waitFor({state:"visible"});
     }else console.log(engine.name()+": canvas cannot encode JPEG or WebP here; skipping the photo attachment assertions.");
+    const apiLog=[];cp.on("response",r=>{if(r.url().startsWith("https://api.test/"))apiLog.push(r.request().method()+" "+r.status()+" "+r.url().slice(16))});
+    cp.on("console",m=>{if(m.type()==="error"||m.type()==="warning")apiLog.push("console "+m.type()+": "+m.text())});
     await cp.locator("#comment-send").dblclick();
-    await cp.locator(".comment-list .comment").first().waitFor();
+    // Fail with what the form and the API said, not just a timeout.
+    await cp.waitForFunction(()=>document.querySelector(".comment-list .comment")||document.querySelector(".comment-error")?.textContent.trim()).catch(()=>{});
+    if(!await cp.locator(".comment-list .comment").count())assert.fail(engine.name()+": comment not posted; form error: "+JSON.stringify(await cp.locator(".comment-error").textContent())+"; API: "+JSON.stringify(apiLog));
     await cp.waitForTimeout(500);
     assert.equal(await cp.locator(".comment-list .comment").count(),1,"double tap on Send must post once");
     assert.equal(await cp.locator(".comment-list .comment").first().locator(".comment-name").innerText(),"Андрей 🍋");
