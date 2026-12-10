@@ -101,7 +101,8 @@ for(const engine of [chromium,webkit]){
     const withApi=p=>routeComments(p,{base});
     const {p:cp,errs:cerrs}=await commentPage(withApi);
     await cp.locator("#comment-form").waitFor({state:"visible"});
-    const canEncode=await cp.evaluate(()=>Promise.all(["image/jpeg","image/webp"].map(t=>new Promise(r=>{const c=document.createElement("canvas");c.width=c.height=4;c.toBlob(b=>r(!!b&&b.type===t),t,0.8)}))).then(r=>r.some(Boolean)));
+    // Same check the site makes: the encoded bytes must really be JPEG or WebP, whatever blob.type says.
+    const canEncode=await cp.evaluate(()=>Promise.all(["image/jpeg","image/webp"].map(t=>new Promise(r=>{const c=document.createElement("canvas");c.width=c.height=4;c.toBlob(b=>r(b),t,0.8)}).then(async b=>{if(!b)return false;const x=new Uint8Array(await b.slice(0,12).arrayBuffer()),s=(i,j)=>String.fromCharCode(...x.slice(i,j));return t==="image/jpeg"?x[0]===0xff&&x[1]===0xd8&&x[2]===0xff:s(0,4)==="RIFF"&&s(8,12)==="WEBP"}))).then(r=>r.some(Boolean)));
     if(engine===chromium)assert.ok(canEncode,"Chromium must encode JPEG or WebP: the photo attachment path is not optional there");
     await cp.locator("#comment-name").fill("Андрей 🍋");
     await cp.locator('.comment-stars button[data-star="4"]').click();

@@ -3,8 +3,17 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   loadVisitor, peekVisitor, saveName, toggleStar, fitWithin, encodeUnderLimit, draftError,
-  ruPlural, ratingCountText, errorKey, formatDate, mountComments,
+  ruPlural, ratingCountText, errorKey, formatDate, mountComments, sniffType,
 } from "../site/comments.mjs";
+
+test("sniffType reads the same JPEG and WebP signatures the Worker accepts", () => {
+  const bytes = (...xs) => new Uint8Array(xs.flatMap((x) => typeof x === "string" ? [...x].map((c) => c.charCodeAt(0)) : [x]));
+  assert.equal(sniffType(bytes(0xff, 0xd8, 0xff, 0xe0)), "image/jpeg");
+  assert.equal(sniffType(bytes("RIFF", 0, 0, 0, 0, "WEBP")), "image/webp");
+  assert.equal(sniffType(bytes(0x89, "PNG", 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0)), null);
+  assert.equal(sniffType(bytes("RIFF", 0, 0, 0, 0, "WAVE")), null);
+  assert.equal(sniffType(new Uint8Array(0)), null);
+});
 
 const KEY = "infusion-visitor";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

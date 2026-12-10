@@ -59,6 +59,14 @@ export function fitWithin(w, h, max = 1600) {
 // encode(type, quality) → Promise<Blob|null> (canvas.toBlob). WebP first; a browser
 // that cannot encode WebP returns PNG (or null), so JPEG takes over. The server takes
 // only WebP and JPEG, so a browser that cannot encode either gets "encode".
+// The same signatures the Worker accepts (comments-api/src/validate.js sniffImage).
+export function sniffType(bytes) {
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "image/jpeg";
+  const ascii = (from, to) => String.fromCharCode(...bytes.slice(from, to));
+  if (bytes.length >= 12 && ascii(0, 4) === "RIFF" && ascii(8, 12) === "WEBP") return "image/webp";
+  return null;
+}
+
 export async function encodeUnderLimit(encode, limit = MAX_PHOTO) {
   let type = "image/webp";
   for (let q = 8; q >= 4; q--) {
@@ -175,7 +183,10 @@ async function preparePhoto(file) {
   canvas.width = width; canvas.height = height;
   canvas.getContext("2d").drawImage(src, 0, 0, width, height);
   src.close?.();
-  const blob = await encodeUnderLimit((type, q) => new Promise((ok) => canvas.toBlob(ok, type, q)));
+  // Trust the bytes, not blob.type: some engines (WebKit on Linux) label a blob with the
+  // requested type while writing another format, which the Worker then rejects with 415.
+  const blob = await encodeUnderLimit((type, q) => new Promise((ok) => canvas.toBlob(ok, type, q))
+    .then(async (b) => b && sniffType(new Uint8Array(await b.slice(0, 12).arrayBuffer())) === type ? b : null));
   return {blob, width, height, url: URL.createObjectURL(blob)};
 }
 
