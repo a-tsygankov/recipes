@@ -28,7 +28,8 @@ jobs:
           python3 scripts/test_icons.py
           python3 scripts/test_styles.py
           node --input-type=module --check < site/app.js
-          node --test scripts/test_jar.mjs scripts/test_units.mjs scripts/test_ingredients.mjs scripts/test_text.mjs scripts/test_recipes_text.mjs scripts/test_fill.mjs scripts/test_prefs.mjs scripts/test_jar_view.mjs
+          node --test scripts/test_jar.mjs scripts/test_units.mjs scripts/test_ingredients.mjs scripts/test_text.mjs scripts/test_recipes_text.mjs scripts/test_fill.mjs scripts/test_prefs.mjs scripts/test_jar_view.mjs scripts/test_comments.mjs
+          node --test comments-api/test/*.test.mjs
       - name: Version assets for browser cache consistency
         run: python3 scripts/version_assets.py
       - uses: actions/configure-pages@v5
@@ -73,3 +74,46 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+  changes:
+    # Detect whether a push touched the comments Worker; skipped for pull requests and manual runs.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      api: ${{ steps.filter.outputs.api }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            api:
+              - 'comments-api/**'
+  deploy-api:
+    # Deploy the comments Worker after the checks pass; never from a pull request.
+    needs: [build, changes]
+    if: always() && needs.build.result == 'success' && vars.COMMENTS_API_ENABLED == 'true' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && needs.changes.outputs.api == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    concurrency:
+      group: comments-api
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply D1 migrations
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: comments-api
+          command: d1 migrations apply recipes-comments --remote
+      - name: Deploy Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: comments-api
+          command: deploy

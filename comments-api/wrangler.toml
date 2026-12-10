@@ -1,0 +1,20 @@
+name = "recipes-comments"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[observability]
+enabled = true
+
+[vars]
+ALLOWED_ORIGINS = "https://a-tsygankov.github.io,http://127.0.0.1:8000,http://localhost:8000"
+SITE_URL = "https://a-tsygankov.github.io/recipes"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "recipes-comments"
+database_id = "REPLACE_AFTER_PROVISIONING"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "recipes-comment-photos"
