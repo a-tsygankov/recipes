@@ -45,10 +45,19 @@ The recipe shows preparation, a choice of infusion method, and finishing separat
 
 ## Tests
 - Data and markup (Python): `scripts/test_catalogue.py`, `scripts/test_styles.py`, `scripts/test_icons.py`.
-- Modules (Node): `node --test scripts/test_jar.mjs scripts/test_units.mjs scripts/test_ingredients.mjs scripts/test_text.mjs scripts/test_recipes_text.mjs scripts/test_fill.mjs scripts/test_prefs.mjs scripts/test_jar_view.mjs`.
-- UI (Playwright, CI only; deploy waits for it): `scripts/test_ui.mjs` checks Chromium and WebKit at 320, 375, 390, 430, 480, 768 and 1280px (jar select, headspace including a long slider drag, jar dialog, units, 44px header buttons, substitutes, fresh/frozen, vegan badge, remembered choices, legacy links, whole words) and uploads screenshots; `scripts/test_pwa.mjs` checks the versioned Pages build at its project subpath across two deployments, including offline use.
+- Modules (Node): `node --test scripts/test_jar.mjs scripts/test_units.mjs scripts/test_ingredients.mjs scripts/test_text.mjs scripts/test_recipes_text.mjs scripts/test_fill.mjs scripts/test_prefs.mjs scripts/test_jar_view.mjs scripts/test_comments.mjs`.
+- Comments API (Node): `node --test comments-api/test/*.test.mjs`.
+- UI (Playwright, CI only; deploy waits for it): `scripts/test_ui.mjs` (also the comments block, against the stub `scripts/fixtures/comments-stub.mjs`) checks Chromium and WebKit at 320, 375, 390, 430, 480, 768 and 1280px (jar select, headspace including a long slider drag, jar dialog, units, 44px header buttons, substitutes, fresh/frozen, vegan badge, remembered choices, legacy links, whole words) and uploads screenshots; `scripts/test_pwa.mjs` checks the versioned Pages build at its project subpath across two deployments, including offline use.
 
 The publishing build runs the Python and Node checks, and the deploy job waits for both them and the UI tests.
+
+## Comments
+Visitors can leave a comment, a 1–5 star rating and up to four photos under each recipe, without an account. They are stored by a small Cloudflare Worker (D1 database, R2 bucket for photos) in `comments-api/`; the site side is `site/comments.mjs`. The block appears only when `commentsApi` in `site/config.json` holds the Worker's URL. It ships empty, so the comments are hidden until the Worker is deployed.
+
+- Deploy: the `deploy-api` job in `.github/workflows/pages.yml` runs on a manual run or a push to main that touches `comments-api/`, and only once the owner has set the repository variable `COMMENTS_API_ENABLED=true` after provisioning (until then the job is skipped and main stays green). It needs the GitHub secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Set the Worker secrets `ADMIN_TOKEN`, `IP_SALT` and, optionally, `TURNSTILE_SECRET` once with `wrangler secret put`.
+- Moderation: the owner deletes a comment with the admin token (see the export guide).
+- Design: [docs/superpowers/specs/2026-12-09-recipe-comments-design.md](docs/superpowers/specs/2026-12-09-recipe-comments-design.md).
+- Moving the data to another host: [docs/comments-export.md](docs/comments-export.md).
 
 ## Cold drinks
 Alcohol-free recipes share catalogue search and language switching, but have a serving calculator (1–4 servings) instead of the jar calculator; substitutes work there too. They are excluded from sous vide temperature groups. The strawberry milkshake uses an original illustration until suitable openly licensed photos are stored. Recipe research: [Minimalist Baker](https://minimalistbaker.com/creamy-vegan-strawberry-milkshake/), [Aninas Recipes](https://www.aninas-recipes.com/recipes/vegan-strawberry-milkshake/), [INMYROOM Food](https://food.inmyroom.ru/recipes/22086-veganskij-molochnyj-koktejl-s-klubnikoj). The quantities are from the conversation, not copied from these sources.

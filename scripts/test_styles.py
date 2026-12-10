@@ -21,7 +21,8 @@ class StyleTests(unittest.TestCase):
         for selector in (".ingredients-heading",".recipe-page .calculator",".panel .ingredient-check",
                          ".headspace-row",".headspace-marks",".ingredient-icon",".jar-dialog",".units",
                          ".row-controls",".alt-select",".segmented",".segmented button[aria-checked=true]",
-                         ".alt-note",".vegan-status"):
+                         ".alt-note",".vegan-status",".comments",".comment-stars button",".comment-hp",
+                         ".photo-dialog"):
             self.assertIn(selector,top)
     def test_markup_and_accessibility(self):
         app=(SITE/"app.js").read_text(encoding="utf-8")
@@ -37,6 +38,11 @@ class StyleTests(unittest.TestCase):
         for gone in ("volume-presets","vegan-toggle","vegan-track","liquor-volume","veganMode",
                      "proportions.mjs","vegan.mjs"):
             self.assertNotIn(gone,app)
+        # Comments: visitor text goes through textContent only (global constraint).
+        comments=(SITE/"comments.mjs").read_text(encoding="utf-8")
+        self.assertNotIn("innerHTML",comments)
+        for marker in ('"aria-live": "polite"','"aria-pressed"','accept: "image/*"','tabindex: "-1"','h("dialog"'):
+            self.assertIn(marker,comments)
         self.assertFalse((SITE/"proportions.mjs").exists())
         self.assertFalse((SITE/"vegan.mjs").exists())
     def test_bilingual_labels_reflow(self):

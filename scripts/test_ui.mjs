@@ -1,6 +1,8 @@
 import {chromium,webkit} from "playwright";
 import assert from "node:assert/strict";
 import {mkdir} from "node:fs/promises";
+import {fileURLToPath} from "node:url";
+import {routeComments,closeCommentServers} from "./fixtures/comments-stub.mjs";
 const base=process.env.TEST_BASE_URL||"http://127.0.0.1:8000";
 await mkdir("ui-test-artifacts",{recursive:true});
 
@@ -88,6 +90,70 @@ for(const engine of [chromium,webkit]){
     await page.mouse.click(2,2);
     assert.equal(await dialog.evaluate(d=>d.open),false,"backdrop tap did not close the dialog");
     assert.deepEqual(errors,[]);
+    // Recipe comments (config routed on, Worker stubbed in-process).
+    const commentPage=async(setup,url)=>{
+     const p=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
+     const errs=[];p.on("pageerror",e=>errs.push(e.message));
+     await setup(p);
+     await p.goto(base+(url||"/?recipe=anise&lang=ru"));
+     return {p,errs};
+    };
+    let apiUrl="";const withApi=async p=>{apiUrl=await routeComments(p,{base})};
+    const {p:cp,errs:cerrs}=await commentPage(withApi);
+    await cp.locator("#comment-form").waitFor({state:"visible"});
+    // Same check the site makes: the encoded bytes must really be JPEG or WebP, whatever blob.type says.
+    const canEncode=await cp.evaluate(()=>Promise.all(["image/jpeg","image/webp"].map(t=>new Promise(r=>{const c=document.createElement("canvas");c.width=c.height=4;c.toBlob(b=>r(b),t,0.8)}).then(async b=>{if(!b)return false;const x=new Uint8Array(await b.slice(0,12).arrayBuffer()),s=(i,j)=>String.fromCharCode(...x.slice(i,j));return t==="image/jpeg"?x[0]===0xff&&x[1]===0xd8&&x[2]===0xff:s(0,4)==="RIFF"&&s(8,12)==="WEBP"}))).then(r=>r.some(Boolean)));
+    if(engine===chromium)assert.ok(canEncode,"Chromium must encode JPEG or WebP: the photo attachment path is not optional there");
+    await cp.locator("#comment-name").fill("Андрей 🍋");
+    await cp.locator('.comment-stars button[data-star="4"]').click();
+    await cp.locator("#comment-text").fill("<img src=x onerror=alert(1)>");
+    if(canEncode){
+     await cp.locator("#comment-photos").setInputFiles(fileURLToPath(new URL("./fixtures/comment-photo.jpg",import.meta.url)));
+     await cp.locator(".comment-preview").waitFor({state:"visible"});
+    }else console.log(engine.name()+": canvas cannot encode JPEG or WebP here; skipping the photo attachment assertions.");
+    const apiLog=[];cp.on("response",r=>{if(r.url().startsWith(apiUrl+"/"))apiLog.push(r.request().method()+" "+r.status()+" "+r.url().slice(apiUrl.length))});
+    cp.on("console",m=>{if(m.type()==="error"||m.type()==="warning")apiLog.push("console "+m.type()+": "+m.text())});
+    await cp.locator("#comment-send").dblclick();
+    // Fail with what the form and the API said, not just a timeout.
+    await cp.waitForFunction(()=>document.querySelector(".comment-list .comment")||document.querySelector(".comment-error")?.textContent.trim()).catch(()=>{});
+    if(!await cp.locator(".comment-list .comment").count())assert.fail(engine.name()+": comment not posted; form error: "+JSON.stringify(await cp.locator(".comment-error").textContent())+"; API: "+JSON.stringify(apiLog));
+    await cp.waitForTimeout(500);
+    assert.equal(await cp.locator(".comment-list .comment").count(),1,"double tap on Send must post once");
+    assert.equal(await cp.locator(".comment-list .comment").first().locator(".comment-name").innerText(),"Андрей 🍋");
+    assert.equal(await cp.locator(".comment-list .comment-text").first().textContent(),"<img src=x onerror=alert(1)>");
+    assert.equal(await cp.locator('.comment-list img[src="x"]').count(),0,"comment HTML must not be injected");
+    if(canEncode)assert.equal(await cp.locator(".comment-list .comment-photos img").count(),1,"one thumbnail");
+    await cp.waitForFunction(()=>/4/.test(document.querySelector(".comments-rating")?.textContent||"")&&/1 оценка/.test(document.querySelector(".comments-rating").textContent));
+    await noScroll(cp,width);
+    assert.deepEqual(cerrs,[]);
+    // The visitor name is remembered across a reload.
+    await cp.reload();
+    await cp.locator("#comment-form").waitFor({state:"visible"});
+    assert.equal(await cp.locator("#comment-name").inputValue(),"Андрей 🍋");
+    assert.equal(await cp.locator(".comment-list .comment").count(),1,"comment survives a reload");
+    // Own comments can be deleted.
+    await cp.locator(".comment-list .comment-delete").first().click();
+    await cp.waitForFunction(()=>document.querySelectorAll(".comment-list .comment").length===0);
+    assert.deepEqual(cerrs,[]);
+    await cp.close();
+    // API down: the recipe still renders and the section says so quietly.
+    const {p:dp,errs:derrs}=await commentPage(async p=>{
+     await p.route("**/config.json*",r=>r.fulfill({status:200,contentType:"application/json",body:JSON.stringify({commentsApi:"https://api.test",turnstileSiteKey:""})}));
+     await p.route("https://api.test/**",r=>r.abort());
+    });
+    await dp.locator("#jar").waitFor({state:"visible"});
+    await dp.locator(".comments-unavailable").waitFor({state:"visible"});
+    assert.equal(await dp.locator(".comments-unavailable").innerText(),"Отзывы сейчас недоступны");
+    assert.equal(await dp.locator("#comment-form").count(),0);
+    assert.deepEqual(derrs,[]);
+    await dp.close();
+    // Default config (empty commentsApi): no comments section at all.
+    const {p:np,errs:nerrs}=await commentPage(async()=>{});
+    await np.locator("#jar").waitFor({state:"visible"});
+    await np.waitForTimeout(500);
+    assert.equal(await np.locator(".comments").count(),0);
+    assert.deepEqual(nerrs,[]);
+    await np.close();
    }
    if(width===430){await page.locator(".ingredients-heading").scrollIntoViewIfNeeded();await page.screenshot({path:"ui-test-artifacts/"+engine.name()+"-430-jar.png"});}
    await page.locator("#jar").selectOption("recipe");
@@ -203,6 +269,6 @@ for(const engine of [chromium,webkit]){
    assert.deepEqual(errors,[]);
    await page.close();
   }
- }finally{await browser.close()}
+ }finally{await browser.close();await closeCommentServers()}
 }
 console.log("Responsive recipe UI passed in Chromium and WebKit at 320, 375, 390, 430, 480, 768 and 1280px.");
