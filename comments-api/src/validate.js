@@ -2,17 +2,28 @@ const MAX_NAME = 40;
 const MAX_TEXT = 2000;
 const MAX_PHOTOS = 4;
 
+// Control, bidi and zero-width characters, except the joiners U+200C and U+200D.
+const INVISIBLE = /[\u0000-\u0009\u000B-\u001F\u007F-\u009F​‎‏‪-‮⁠⁦-⁩﻿]/g;
+// Any ZWNJ, and a ZWJ that does not join two emoji (👩‍🍳 keeps its own).
+const STRAY_JOINER = /‌|(?<![\p{Extended_Pictographic}\u{FE0F}\u{1F3FB}-\u{1F3FF}])‍|‍(?!\p{Extended_Pictographic})/gu;
+
+// Comment text keeps the joiners: emoji sequences and some scripts need them.
 export function cleanText(s) {
   return String(s ?? "")
     .replace(/\r\n/g, "\n")
-    .replace(/[\u0000-\u0009\u000B-\u001F\u007F-\u009F​-‏‪-‮⁠⁦-⁩﻿]/g, "")
+    .replace(INVISIBLE, "")
     .trim();
+}
+
+// A name stands for a person, so a joiner survives only inside an emoji sequence.
+export function cleanName(s) {
+  return cleanText(s).replace(STRAY_JOINER, "").replace(/\n/g, " ").trim();
 }
 
 const len = (s) => [...s].length;
 
 export function validateComment(fields, photoCount) {
-  const name = cleanText(fields?.name).replace(/\n/g, " ");
+  const name = cleanName(fields?.name);
   if (!name || len(name) > MAX_NAME) return { ok: false, error: "name" };
 
   const text = cleanText(fields?.text);

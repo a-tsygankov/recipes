@@ -91,6 +91,20 @@ test("cleanText and validateComment drop zero-width and bidi control characters"
   assert.deepEqual(validateComment({ ...base, stars: "5", name: " ‏‪ " }, 0), { ok: false, error: "name" });
 });
 
+test("text keeps ZWJ emoji and joiners; names keep a ZWJ only inside an emoji", () => {
+  const chef = "👩‍🍳", family = "👨‍👩‍👧", rainbow = "🏳️‍🌈", skin = "👩🏽‍🍳";
+  for (const e of [chef, family, rainbow, skin]) {
+    assert.equal(cleanText(`Готовила ${e} вкусно`), `Готовила ${e} вкусно`);
+    assert.equal(validateComment({ ...base, stars: "5", name: `Аня ${e}`, text: e }, 0).value.name, `Аня ${e}`);
+    assert.equal(validateComment({ ...base, text: e }, 0).value.text, e);
+  }
+  assert.equal(cleanText("می‌خواهم"), "می‌خواهم");
+  assert.equal(validateComment({ ...base, stars: "5", name: "Ad‍min" }, 0).value.name, "Admin");
+  assert.equal(validateComment({ ...base, stars: "5", name: "Ad‌min" }, 0).value.name, "Admin");
+  assert.equal(validateComment({ ...base, stars: "5", name: "👩‍x" }, 0).value.name, "👩x");
+  assert.deepEqual(validateComment({ ...base, stars: "5", name: "‍‌" }, 0), { ok: false, error: "name" });
+});
+
 test("ipKey keeps IPv4, reduces IPv6 to its /64, unwraps IPv4-mapped", () => {
   assert.equal(ipKey("203.0.113.5"), "203.0.113.5");
   assert.equal(ipKey("unknown"), "unknown");

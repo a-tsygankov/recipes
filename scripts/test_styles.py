@@ -22,7 +22,7 @@ class StyleTests(unittest.TestCase):
                          ".headspace-row",".headspace-marks",".ingredient-icon",".jar-dialog",".units",
                          ".row-controls",".alt-select",".segmented",".segmented button[aria-checked=true]",
                          ".alt-note",".vegan-status",".comments",".comment-stars button",".comment-hp",
-                         ".photo-dialog"):
+                         ".photo-dialog",".admin-dialog",".brandmark","html.admin-mode .brand::after"):
             self.assertIn(selector,top)
     def test_markup_and_accessibility(self):
         app=(SITE/"app.js").read_text(encoding="utf-8")

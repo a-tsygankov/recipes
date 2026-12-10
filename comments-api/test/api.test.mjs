@@ -206,8 +206,22 @@ test("author delete removes comment and R2 object; others rejected; admin ok", a
   assert.equal((await del(env, "01ARZ3NDEKTSV4RRFFQ69G5FAV", admin())).status, 404);
 });
 
+test("admin check: 200 for the admin token, 401 otherwise, GET only, CORS for the site", async () => {
+  const env = makeEnv();
+  const check = (headers, method = "GET") => worker.fetch(new Request("https://api.test/api/admin/check", { method, headers }), env);
+  const ok = await check({ ...admin(), Origin: ORIGIN });
+  assert.equal(ok.status, 200);
+  assert.deepEqual(await ok.json(), { ok: true });
+  assert.equal(ok.headers.get("Access-Control-Allow-Origin"), ORIGIN);
+  assert.equal((await check(admin("wrong"))).status, 401);
+  assert.equal((await check({})).status, 401);
+  assert.equal((await check(admin(), "POST")).status, 405);
+  assert.equal((await check(admin(), "DELETE")).status, 405);
+});
+
 test("admin calls are always 401 when ADMIN_TOKEN is unset", async () => {
   const env = makeEnv({ ADMIN_TOKEN: undefined });
+  assert.equal((await worker.fetch(new Request("https://api.test/api/admin/check", { headers: { Authorization: "Bearer undefined" } }), env)).status, 401);
   const c = await (await post(env, form())).json();
   assert.equal((await del(env, c.id, { Authorization: "Bearer undefined" })).status, 401);
   assert.equal((await del(env, c.id, { Authorization: "Bearer " })).status, 401);
