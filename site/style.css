@@ -191,3 +191,16 @@ h1,h2,h3,button,label,summary,.chip,.stat strong,.stat span,.nav a{
 .photo-dialog img{display:block;width:auto;height:auto;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px)}
 .photo-dialog-close{position:absolute;top:6px;right:6px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fffcf7e0;color:var(--ink);font-size:26px;line-height:1}
 @media(max-width:700px){.comments{padding:14px}.comment-form{padding:12px}.comment-photo{width:72px;height:72px}}
+/* Admin mode: triple tap on the header icon; double-tap zoom would eat the second tap. */
+.brandmark{touch-action:manipulation}
+html.admin-mode .brand::after{content:"admin";margin-left:8px;padding:2px 6px;border-radius:4px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;vertical-align:middle}
+.admin-dialog{width:min(420px,calc(100vw - 24px));padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink)}
+.admin-dialog::backdrop{background:#25282299}
+.admin-dialog h2{font-size:22px;margin:0 0 12px}
+.admin-dialog label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.admin-dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.admin-error{min-height:1.5em;margin:8px 0 0;color:var(--accent);font-size:13px}
+.admin-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:12px}
+.admin-actions button{min-height:44px;padding:0 20px;border:0;border-radius:22px;background:var(--green);color:#fff;font-weight:700}
+.admin-actions .admin-secondary{background:transparent;color:var(--green);border:1px solid var(--line)}
+.admin-actions button:disabled{opacity:.6}

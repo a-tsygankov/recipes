@@ -56,6 +56,7 @@ Visitors can leave a comment, a 1–5 star rating and up to four photos under ea
 
 - Deploy: the `deploy-api` job in `.github/workflows/pages.yml` runs on a manual run or a push to main that touches `comments-api/`, and only once the owner has set the repository variable `COMMENTS_API_ENABLED=true` after provisioning (until then the job is skipped and main stays green). It needs the GitHub secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Set the Worker secrets `ADMIN_TOKEN`, `IP_SALT` and, optionally, `TURNSTILE_SECRET` once with `wrangler secret put`.
 - Moderation: the owner deletes a comment with the admin token (see the export guide).
+- Moderation: triple-tap the header icon and enter `ADMIN_TOKEN` to turn on admin mode, where any comment can be deleted. Otherwise only a comment's author can delete it.
 - Design: [docs/superpowers/specs/2026-12-09-recipe-comments-design.md](docs/superpowers/specs/2026-12-09-recipe-comments-design.md).
 - Moving the data to another host: [docs/comments-export.md](docs/comments-export.md).
 

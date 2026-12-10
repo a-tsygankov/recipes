@@ -161,6 +161,7 @@ Worker variable `ALLOWED_ORIGINS`.
 | `DELETE /api/comments/:id` | Author delete: headers `X-Visitor-Id` + `X-Visitor-Key`. Admin delete: `Authorization: Bearer <ADMIN_TOKEN>`. Soft delete of the comment row; its photo files are removed from R2 **and its `photos` rows are deleted**, so every exported photo row has a file. *(Builder-check call.)* |
 | `GET /api/ratings` | `{<slug>: {avg, count}}` for all recipes; cached 5 min, and up to 5 min of staleness after a post or delete is accepted. For later catalogue use. The `rating` in `GET …/comments` is always computed live. |
 | `GET /photos/<r2_key>` | Streams the image from R2 with `Cache-Control: public, max-age=31536000, immutable`. |
+| `GET /api/admin/check` | Admin only: 200 `{ok:true}` for the admin token, 401 otherwise. The site calls it before it turns admin mode on. |
 | `GET /api/admin/export?table=visitors\|comments\|photos&after=<cursor>&limit=500` | Admin only. Returns `{rows, next}` with raw rows, including soft-deleted comments; never `rate_events`. Rows are ordered by SQLite `rowid`; the cursor is an opaque string (the last `rowid`) that clients pass back unchanged. See the export guide. |
 
 **Slug check.** The Worker accepts only slugs in the published catalogue:
@@ -170,8 +171,10 @@ and returns 404 for anything else. `SITE_URL` is a Worker variable.
 **Validation and limits** (server-side; the client mirrors them for
 instant feedback):
 
-- name 1–40 chars, text 0–2000 chars; both trimmed, control characters
-  removed, stored as plain text; the client renders with `textContent`,
+- name 1–40 chars, text 0–2000 chars; both trimmed, control, bidi and
+  zero-width characters removed, stored as plain text. The joiners
+  U+200C/U+200D stay in the text (emoji such as 👩‍🍳 and some scripts need
+  them); in a name a ZWJ stays only between two emoji, and a ZWNJ never; the client renders with `textContent`,
   never `innerHTML`.
 - photos: at most 4; each at most 1.5 MB; the bytes must start with a
   JPEG or WebP signature; anything else is rejected with 415.
@@ -248,6 +251,20 @@ the existing ones. Layout under the recipe, in this order:
 - Dates use the page language (`Intl.DateTimeFormat`).
 - Comment text is shown as posted, in whatever language it was written;
   it is not translated.
+- Delete buttons: a visitor sees one only on their own comments; the
+  server refuses anyone else (403) unless the admin token is sent.
+
+### Admin mode
+
+A triple tap (or click) on the icon at the top left opens a small dialog
+that asks for `ADMIN_TOKEN`. The site checks it with
+`GET /api/admin/check` and, if accepted, keeps it in `localStorage`
+(`infusion-admin`) on that device. In admin mode the header shows an
+«admin» tag, every comment has a delete button, and a delete asks for
+confirmation first and is sent with `Authorization: Bearer`. A triple tap
+in admin mode offers to leave it. If the server answers 401 (the token
+was changed), the site drops admin mode. A single tap on the icon still
+goes home, about half a second later than before.
 
 ## Configuration and secrets
 

@@ -48,6 +48,27 @@ export function saveName(storage, visitor, name) {
   store(storage, visitor);
 }
 
+// --- Admin mode --------------------------------------------------------------
+// The owner's ADMIN_TOKEN, kept on their device once the API has accepted it.
+const ADMIN = "infusion-admin";
+export function adminToken(storage) {
+  try { const v = storage.getItem(ADMIN); return typeof v === "string" && v ? v : null; } catch { return null; }
+}
+export function setAdminToken(storage, token) {
+  try { if (token) storage.setItem(ADMIN, token); else storage.removeItem(ADMIN); } catch { /* not kept */ }
+  globalThis.document?.documentElement?.classList.toggle("admin-mode", !!token);
+}
+
+// n taps, each within `gap` ms of the last, call onBurst; a run that stops short calls onShort.
+export function tapCounter({n = 3, gap = 450, onBurst, onShort, timers = globalThis}) {
+  let count = 0, timer = null;
+  return () => {
+    timers.clearTimeout(timer);
+    if (++count >= n) { count = 0; onBurst(); return; }
+    timer = timers.setTimeout(() => { count = 0; onShort(); }, gap);
+  };
+}
+
 // --- Form helpers ------------------------------------------------------------
 export const toggleStar = (current, clicked) => (current === clicked ? null : clicked);
 
@@ -82,11 +103,15 @@ export async function encodeUnderLimit(encode, limit = MAX_PHOTO) {
 }
 
 // Same cleaning as comments-api/src/validate.js; lengths in code points.
-const clean = (s) => String(s ?? "").replace(/\r\n/g, "\n").replace(/[\u0000-\u0009\u000B-\u001F\u007F-\u009F​-‏‪-‮⁠⁦-⁩﻿]/g, "").trim();
+// The same cleaning as the Worker (comments-api/src/validate.js cleanText, cleanName).
+const INVISIBLE = /[\u0000-\u0009\u000B-\u001F\u007F-\u009F​‎‏‪-‮⁠⁦-⁩﻿]/g;
+const STRAY_JOINER = /‌|(?<![\p{Extended_Pictographic}\u{FE0F}\u{1F3FB}-\u{1F3FF}])‍|‍(?!\p{Extended_Pictographic})/gu;
+const clean = (s) => String(s ?? "").replace(/\r\n/g, "\n").replace(INVISIBLE, "").trim();
+const cleanName = (s) => clean(s).replace(STRAY_JOINER, "").replace(/\n/g, " ").trim();
 const len = (s) => [...s].length;
 
 export function draftError({name, text, stars, photos}) {
-  const n = clean(name).replace(/\n/g, " ");
+  const n = cleanName(name);
   if (!n || len(n) > MAX_NAME) return "name";
   const body = clean(text);
   if (len(body) > MAX_TEXT) return "text";
@@ -214,6 +239,8 @@ export async function mountComments(container, {slug, lang, t, storage, fetchImp
   const base = typeof config?.commentsApi === "string" ? config.commentsApi.trim().replace(/\/+$/, "") : "";
   if (!base) return;
   let visitor = peekVisitor(storage);
+  // Admin mode: every comment gets a delete button, authorised by the admin token.
+  let admin = adminToken(storage);
   const idHeader = () => (visitor ? {"X-Visitor-Id": visitor.id} : {});
   const listUrl = `${base}/api/recipes/${encodeURIComponent(slug)}/comments`;
   const getPage = (before) => call(fetchImpl, listUrl + (before ? "?before=" + encodeURIComponent(before) : ""), {headers: idHeader()});
@@ -254,12 +281,12 @@ export async function mountComments(container, {slug, lang, t, storage, fetchImp
     const who = String(c.name ?? ""), alt = `${who} — ${t("photo")}`, score = validStars(c.stars);
     const date = typeof c.createdAt === "string" ? formatDate(c.createdAt, lang) : "";
     const pics = Array.isArray(c.photos) ? c.photos.filter((p) => p && typeof p.url === "string") : [];
-    const li = h("li", {class: "comment", "data-id": c.id},
+    const li = h("li", {class: "comment", "data-id": c.id, "data-mine": String(c.mine === true)},
       h("p", {class: "comment-meta"},
         h("span", {class: "comment-name", text: who}),
         score ? [" · ", h("span", {class: "comment-score", role: "img", "aria-label": t("starOf").replace("{n}", score), text: starsText(score)})] : null,
         date ? [" · ", h("time", {datetime: c.createdAt, text: date})] : null,
-        c.mine === true ? h("button", {type: "button", class: "comment-delete", text: t("deleteComment"), onclick: () => remove(c.id, li)}) : null),
+        c.mine === true || admin ? h("button", {type: "button", class: "comment-delete", text: t("deleteComment"), onclick: () => remove(c.id, li)}) : null),
       typeof c.text === "string" && c.text ? h("p", {class: "comment-text", text: c.text}) : null,
       pics.length ? h("div", {class: "comment-photos"}, pics.map((p, i) =>
         h("button", {type: "button", class: "comment-photo", "aria-label": `${alt} ${i + 1}`, onclick: () => openPhoto(p, alt)},
@@ -272,14 +299,26 @@ export async function mountComments(container, {slug, lang, t, storage, fetchImp
   const list = h("ol", {class: "comment-list"});
   async function remove(id, li) {
     const b = li.querySelector(".comment-delete");
+    const asAdmin = !!admin;
+    // The admin removes other people's words: one stray tap must not do that.
+    if (asAdmin && typeof confirm === "function" && !confirm(t("confirmDelete"))) return;
     b.disabled = true;
+    const headers = asAdmin ? {Authorization: `Bearer ${admin}`} : {...idHeader(), "X-Visitor-Key": visitor?.key ?? ""};
     try {
-      await call(fetchImpl, `${base}/api/comments/${encodeURIComponent(id)}`, {method: "DELETE", headers: {...idHeader(), "X-Visitor-Key": visitor?.key ?? ""}});
+      await call(fetchImpl, `${base}/api/comments/${encodeURIComponent(id)}`, {method: "DELETE", headers});
     } catch (e) {
       // 404: the comment is already gone, which is what was asked for.
       if (e.status !== 404) {
         console.warn("delete failed", e);
         b.disabled = false;
+        if (asAdmin && e.status === 401) {
+          // The token was changed on the server: leave admin mode, keep only the author's buttons.
+          setAdminToken(storage, null);
+          admin = null;
+          for (const el of list.querySelectorAll('.comment[data-mine="false"] .comment-delete')) el.remove();
+          say("errAdminToken");
+          return;
+        }
         say("errDelete");
         return;
       }
@@ -389,7 +428,7 @@ export async function mountComments(container, {slug, lang, t, storage, fetchImp
       if (bad) { say(FIELD_ERRORS[bad]); return; }
       say(null);
       visitor = loadVisitor(storage);
-      saveName(storage, visitor, clean(name.value).replace(/\n/g, " "));
+      saveName(storage, visitor, cleanName(name.value));
       const body = new FormData();
       body.append("visitorId", visitor.id);
       body.append("visitorKey", visitor.key);
@@ -426,4 +465,57 @@ export async function mountComments(container, {slug, lang, t, storage, fetchImp
   list.append(...items(first.comments));
   container.append(h("section", {class: "comments", "aria-labelledby": "comments-title"},
     h("h2", {id: "comments-title", text: t("comments")}), rating, form, list, more, dialog));
+}
+
+// Triple tap on the header icon opens admin mode (spec: "Admin mode"). Taps that stop
+// short follow the icon's link, a little later than a plain click would.
+export function mountAdmin(trigger, {storage, t, fetchImpl = fetch, onChange = () => {}, navigate = (href) => location.assign(href)}) {
+  const link = trigger.closest("a");
+  setAdminToken(storage, adminToken(storage));
+  const dialog = h("dialog", {class: "admin-dialog", id: "admin-dialog", "aria-labelledby": "admin-title"});
+  document.body.append(dialog);
+  const done = () => { dialog.close(); onChange(); };
+
+  function open() {
+    const title = h("h2", {id: "admin-title", text: t("adminTitle")});
+    const cancel = h("button", {type: "button", class: "admin-secondary", text: t("cancel"), onclick: () => dialog.close()});
+    if (adminToken(storage)) {
+      dialog.replaceChildren(title, h("p", {text: t("adminOn")}), h("div", {class: "admin-actions"}, cancel,
+        h("button", {type: "button", id: "admin-exit", text: t("adminExit"), onclick: () => { setAdminToken(storage, null); done(); }})));
+    } else {
+      const input = h("input", {type: "password", id: "admin-token", autocomplete: "off", spellcheck: "false"});
+      const error = h("p", {class: "admin-error", "aria-live": "polite"});
+      const enter = h("button", {type: "submit", id: "admin-enter", text: t("adminEnter")});
+      const form = h("form", {}, h("label", {for: "admin-token", text: t("adminToken")}), input, error, h("div", {class: "admin-actions"}, cancel, enter));
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const token = input.value.trim();
+        if (!token) { error.textContent = t("errAdminToken"); return; }
+        enter.disabled = true;
+        error.textContent = "";
+        try {
+          const config = await loadConfig(fetchImpl);
+          const base = typeof config?.commentsApi === "string" ? config.commentsApi.trim().replace(/\/+$/, "") : "";
+          if (!base) throw new ApiError(0, "no-api");
+          await call(fetchImpl, `${base}/api/admin/check`, {headers: {Authorization: `Bearer ${token}`}});
+          setAdminToken(storage, token);
+          done();
+        } catch (err) {
+          error.textContent = t(err.status === 401 ? "errAdminToken" : "errAdminCheck");
+        } finally {
+          enter.disabled = false;
+        }
+      });
+      dialog.replaceChildren(title, form);
+    }
+    dialog.showModal();
+    dialog.querySelector("input, #admin-exit")?.focus();
+  }
+
+  const tap = tapCounter({onBurst: open, onShort: () => { if (link) navigate(link.href); }});
+  trigger.addEventListener("click", (e) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    tap();
+  });
 }

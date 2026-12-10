@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {
   loadVisitor, peekVisitor, saveName, toggleStar, fitWithin, encodeUnderLimit, draftError,
   ruPlural, ratingCountText, errorKey, formatDate, mountComments, sniffType,
+  adminToken, setAdminToken, tapCounter,
 } from "../site/comments.mjs";
 
 test("sniffType reads the same JPEG and WebP signatures the Worker accepts", () => {
@@ -19,7 +20,7 @@ const KEY = "infusion-visitor";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const fake = (init) => {
   const m = new Map(init ? [[KEY, init]] : []);
-  return {getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), m};
+  return {getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), m};
 };
 const broken = {getItem() { throw new Error("SecurityError"); }, setItem() { throw new Error("SecurityError"); }};
 
@@ -460,4 +461,87 @@ test("several photos are processed one at a time", async () => {
     assert.equal(seen, 3);
     assert.equal(peak, 1);
   } finally { globalThis.createImageBitmap = prevBitmap; m.restore(); }
+});
+
+test("draftError keeps ZWJ emoji: text and names made of them are not empty", () => {
+  assert.equal(draftError({name: "👩‍🍳", text: "", stars: 5, photos: 0}), null);
+  assert.equal(draftError({name: "Anna", text: "👨‍👩‍👧", stars: null, photos: 0}), null);
+  assert.equal(draftError({name: "‍‌", text: "x", stars: 5, photos: 0}), "name");
+});
+
+test("adminToken round-trips through storage and survives storage that throws", () => {
+  const s = fake();
+  assert.equal(adminToken(s), null);
+  setAdminToken(s, "tok");
+  assert.equal(adminToken(s), "tok");
+  setAdminToken(s, null);
+  assert.equal(adminToken(s), null);
+  assert.equal(adminToken(broken), null);
+  setAdminToken(broken, "tok");
+});
+
+test("tapCounter fires on the third quick tap and follows the link after a short run", () => {
+  let now = 0, pending = null;
+  const timers = {setTimeout: (fn, ms) => (pending = {fn, at: now + ms}), clearTimeout: (t) => { if (t === pending) pending = null; }};
+  const wait = (ms) => { now += ms; if (pending && pending.at <= now) { const {fn} = pending; pending = null; fn(); } };
+  const log = [];
+  const tap = tapCounter({onBurst: () => log.push("burst"), onShort: () => log.push("short"), timers});
+  tap(); wait(200); tap(); wait(200); tap();
+  assert.deepEqual(log, ["burst"]);
+  wait(1000);
+  assert.deepEqual(log, ["burst"], "a burst leaves no pending navigation");
+  tap(); wait(500);
+  assert.deepEqual(log, ["burst", "short"]);
+  tap(); wait(200); tap(); wait(500);
+  assert.deepEqual(log, ["burst", "short", "short"], "two taps then a pause follow the link once");
+  tap(); wait(500); tap(); wait(200); tap();
+  assert.deepEqual(log, ["burst", "short", "short", "short"], "a slow first tap does not count toward the next burst");
+});
+
+const ADMIN_PAGE = {rating: {avg: 4, count: 2}, comments: [goodComment, {...goodComment, id: "01J00000000000000000000002", mine: true}], next: null};
+const VISITOR = JSON.stringify({id: "11111111-1111-4111-8111-111111111111", key: "A".repeat(43), name: ""});
+
+test("without admin mode only the author's comment has a delete button", async () => {
+  const m = await mount({page: ADMIN_PAGE, storage: fake(VISITOR)});
+  try {
+    const buttons = m.$$(".comment-list .comment").map((li) => !!li.querySelector(".comment-delete"));
+    assert.deepEqual(buttons, [false, true]);
+  } finally { m.restore(); }
+});
+
+test("admin mode puts a delete button on every comment and deletes with the admin token", async () => {
+  const storage = fake(VISITOR);
+  storage.setItem("infusion-admin", "admin-secret");
+  const prevConfirm = globalThis.confirm, asked = [];
+  globalThis.confirm = (q) => { asked.push(q); return asked.length > 1; };
+  const m = await mount({page: ADMIN_PAGE, storage, onFetch: (url, opts) => (opts.method === "DELETE" ? respond({ok: true}) : null)});
+  try {
+    assert.equal(m.$$(".comment-list .comment-delete").length, 2);
+    m.$(".comment-delete").dispatch("click");
+    await settle();
+    assert.equal(m.calls.filter((c) => c.method === "DELETE").length, 0, "a declined confirm sends nothing");
+    m.$(".comment-delete").dispatch("click");
+    await settle();
+    const del = m.calls.find((c) => c.method === "DELETE");
+    assert.equal(del.url, `${API}/api/comments/${goodComment.id}`);
+    assert.deepEqual(del.headers, {Authorization: "Bearer admin-secret"});
+    assert.equal(m.$$(".comment-list .comment").length, 1);
+    assert.deepEqual(asked, ["confirmDelete", "confirmDelete"]);
+  } finally { m.restore(); globalThis.confirm = prevConfirm; }
+});
+
+test("a rejected admin token leaves admin mode and keeps only the author's delete button", async () => {
+  const storage = fake(VISITOR);
+  storage.setItem("infusion-admin", "old-secret");
+  const prevConfirm = globalThis.confirm;
+  globalThis.confirm = () => true;
+  const m = await mount({page: ADMIN_PAGE, storage, onFetch: (url, opts) => (opts.method === "DELETE" ? respond({error: "unauthorized"}, 401) : null)});
+  try {
+    m.$(".comment-delete").dispatch("click");
+    await settle();
+    assert.equal(adminToken(storage), null);
+    assert.equal(m.$$(".comment-list .comment").length, 2);
+    assert.deepEqual(m.$$(".comment-list .comment").map((li) => !!li.querySelector(".comment-delete")), [false, true]);
+    assert.equal(m.$(".comment-error").textContent, "errAdminToken");
+  } finally { m.restore(); globalThis.confirm = prevConfirm; }
 });

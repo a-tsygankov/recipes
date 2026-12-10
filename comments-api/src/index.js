@@ -298,6 +298,11 @@ async function route(request, env) {
     allow(request, "GET");
     return ratingsRoute(env);
   }
+  if (pathname === "/api/admin/check") {
+    allow(request, "GET");
+    if (!(await isAdmin(request, env))) throw fail(401, "unauthorized");
+    return json({ ok: true });
+  }
   if (pathname === "/api/admin/export") {
     allow(request, "GET");
     return exportRoute(request, env);

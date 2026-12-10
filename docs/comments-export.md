@@ -129,7 +129,9 @@ Field meanings, for whoever imports the bundle:
 
 ## Moderation one-liner
 
-To delete a comment as the owner (soft delete, removes its photos):
+On the site: triple-tap the icon at the top left, enter `ADMIN_TOKEN`, and every comment gets a delete button.
+
+From a terminal (soft delete, removes its photos):
 
 ```
 curl -X DELETE -H "Authorization: Bearer $ADMIN_TOKEN" <api>/api/comments/<comment_id>

@@ -137,6 +137,42 @@ for(const engine of [chromium,webkit]){
     await cp.locator(".comment-list .comment-delete").first().click();
     await cp.waitForFunction(()=>document.querySelectorAll(".comment-list .comment").length===0);
     assert.deepEqual(cerrs,[]);
+    // Someone else's comment: no delete button until admin mode.
+    await cp.locator('.comment-stars button[data-star="5"]').click();
+    await cp.locator("#comment-send").click();
+    await cp.locator(".comment-list .comment").waitFor({state:"visible"});
+    await cp.evaluate(()=>localStorage.removeItem("infusion-visitor"));
+    await cp.reload();
+    await cp.locator(".comment-list .comment").waitFor({state:"visible"});
+    assert.equal(await cp.locator(".comment-list .comment-delete").count(),0,"a visitor cannot delete someone else's comment");
+    // Triple tap on the header icon opens admin mode; a wrong token is refused.
+    await cp.locator(".brandmark").click({clickCount:3});
+    await cp.locator("#admin-dialog").waitFor({state:"visible"});
+    await cp.locator("#admin-token").fill("wrong");
+    await cp.locator("#admin-enter").click();
+    await cp.waitForFunction(()=>document.querySelector(".admin-error")?.textContent==="Неверный админ-токен");
+    assert.equal(await cp.evaluate(()=>localStorage.getItem("infusion-admin")),null);
+    await cp.locator("#admin-token").fill("test-admin-token");
+    await cp.locator("#admin-enter").click();
+    await cp.locator("#admin-dialog").waitFor({state:"hidden"});
+    assert.equal(await cp.evaluate(()=>document.documentElement.classList.contains("admin-mode")),true);
+    assert.match(cp.url(),/recipe=anise/,"a triple tap must not follow the icon's link");
+    await cp.locator(".comment-list .comment-delete").waitFor({state:"visible"});
+    cp.once("dialog",d=>d.accept());
+    await cp.locator(".comment-list .comment-delete").first().click();
+    await cp.waitForFunction(()=>document.querySelectorAll(".comment-list .comment").length===0);
+    // Admin mode survives a reload; a second triple tap leaves it.
+    await cp.reload();
+    await cp.locator("#comment-form").waitFor({state:"visible"});
+    assert.equal(await cp.evaluate(()=>document.documentElement.classList.contains("admin-mode")),true);
+    await cp.locator(".brandmark").click({clickCount:3});
+    await cp.locator("#admin-exit").click();
+    await cp.locator("#admin-dialog").waitFor({state:"hidden"});
+    assert.equal(await cp.evaluate(()=>[document.documentElement.classList.contains("admin-mode"),localStorage.getItem("infusion-admin")]).then(String),"false,");
+    // One tap on the icon still goes home.
+    await cp.locator(".brandmark").click();
+    await cp.waitForURL(u=>!/recipe=/.test(u.search));
+    assert.deepEqual(cerrs,[]);
     await cp.close();
     // API down: the recipe still renders and the section says so quietly.
     const {p:dp,errs:derrs}=await commentPage(async p=>{
