@@ -2,7 +2,7 @@ import {chromium,webkit} from "playwright";
 import assert from "node:assert/strict";
 import {mkdir} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
-import {routeComments} from "./fixtures/comments-stub.mjs";
+import {routeComments,closeCommentServers} from "./fixtures/comments-stub.mjs";
 const base=process.env.TEST_BASE_URL||"http://127.0.0.1:8000";
 await mkdir("ui-test-artifacts",{recursive:true});
 
@@ -98,7 +98,7 @@ for(const engine of [chromium,webkit]){
      await p.goto(base+(url||"/?recipe=anise&lang=ru"));
      return {p,errs};
     };
-    const withApi=p=>routeComments(p,{base});
+    let apiUrl="";const withApi=async p=>{apiUrl=await routeComments(p,{base})};
     const {p:cp,errs:cerrs}=await commentPage(withApi);
     await cp.locator("#comment-form").waitFor({state:"visible"});
     // Same check the site makes: the encoded bytes must really be JPEG or WebP, whatever blob.type says.
@@ -111,7 +111,7 @@ for(const engine of [chromium,webkit]){
      await cp.locator("#comment-photos").setInputFiles(fileURLToPath(new URL("./fixtures/comment-photo.jpg",import.meta.url)));
      await cp.locator(".comment-preview").waitFor({state:"visible"});
     }else console.log(engine.name()+": canvas cannot encode JPEG or WebP here; skipping the photo attachment assertions.");
-    const apiLog=[];cp.on("response",r=>{if(r.url().startsWith("https://api.test/"))apiLog.push(r.request().method()+" "+r.status()+" "+r.url().slice(16))});
+    const apiLog=[];cp.on("response",r=>{if(r.url().startsWith(apiUrl+"/"))apiLog.push(r.request().method()+" "+r.status()+" "+r.url().slice(apiUrl.length))});
     cp.on("console",m=>{if(m.type()==="error"||m.type()==="warning")apiLog.push("console "+m.type()+": "+m.text())});
     await cp.locator("#comment-send").dblclick();
     // Fail with what the form and the API said, not just a timeout.
@@ -269,6 +269,6 @@ for(const engine of [chromium,webkit]){
    assert.deepEqual(errors,[]);
    await page.close();
   }
- }finally{await browser.close()}
+ }finally{await browser.close();await closeCommentServers()}
 }
 console.log("Responsive recipe UI passed in Chromium and WebKit at 320, 375, 390, 430, 480, 768 and 1280px.");
