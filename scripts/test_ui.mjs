@@ -34,9 +34,11 @@ const vodka=page=>page.locator("[data-row='vodka'] .ingredient-text").innerText(
 
 for(const engine of [chromium,webkit]){
  const browser=await engine.launch({headless:true});
+ // Pages never reach the live comments API: config.json is served with the API off unless a test routes its own.
+ const newPage=async o=>{const p=await browser.newPage(o);await p.route("**/config.json*",r=>r.fulfill({status:200,contentType:"application/json",body:JSON.stringify({commentsApi:"",turnstileSiteKey:""})}));return p};
  try{
   for(const width of [320,375,390,430,480,768,1280]){
-   const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
+   const page=await newPage({viewport:{width,height:900},deviceScaleFactor:1});
    const errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.goto(base+"/?recipe=blueberry&lang=ru");
    await page.locator("#jar").waitFor({state:"visible"});
@@ -65,7 +67,7 @@ for(const engine of [chromium,webkit]){
     const atThirty=await vodka(page);
     assert.notEqual(atThirty,atZero,"amounts frozen after 130 slider input events");
     await page.waitForFunction(()=>/head=30/.test(location.search),null,{timeout:5000});
-    const fresh=await browser.newPage({viewport:{width,height:900}});
+    const fresh=await newPage({viewport:{width,height:900}});
     await fresh.goto(base+"/?recipe=blueberry&lang=ru&jar=ball-wm-64&head=30&units=metric");
     await fresh.locator("#jar").waitFor({state:"visible"});
     assert.equal(atThirty,await vodka(fresh));
@@ -92,7 +94,7 @@ for(const engine of [chromium,webkit]){
     assert.deepEqual(errors,[]);
     // Recipe comments (config routed on, Worker stubbed in-process).
     const commentPage=async(setup,url)=>{
-     const p=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
+     const p=await newPage({viewport:{width,height:900},deviceScaleFactor:1});
      const errs=[];p.on("pageerror",e=>errs.push(e.message));
      await setup(p);
      await p.goto(base+(url||"/?recipe=anise&lang=ru"));
@@ -147,7 +149,7 @@ for(const engine of [chromium,webkit]){
     assert.equal(await dp.locator("#comment-form").count(),0);
     assert.deepEqual(derrs,[]);
     await dp.close();
-    // Default config (empty commentsApi): no comments section at all.
+    // Empty commentsApi: no comments section at all.
     const {p:np,errs:nerrs}=await commentPage(async()=>{});
     await np.locator("#jar").waitFor({state:"visible"});
     await np.waitForTimeout(500);
