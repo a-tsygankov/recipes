@@ -95,6 +95,19 @@ function refreshRows(r,rows){root.querySelectorAll("li.ingredient-row[data-index
 })}
 function wireRows(r){
   const list=root.querySelector(".ingredients-panel ul");
+  const progress=document.createElement("div");
+  progress.className="ingredient-progress";
+  progress.hidden=!experimentalMotion();
+  progress.innerHTML='<span role="status"></span><progress max="1" value="0"></progress>';
+  list.before(progress);
+  const updateProgress=()=>{
+    const checks=[...list.querySelectorAll('input[type="checkbox"]')], ready=checks.filter(c=>c.checked).length;
+    progress.querySelector("span").textContent=lang==="ru"?ready+" из "+checks.length+" готово":ready+" of "+checks.length+" ready";
+    progress.querySelector("progress").max=Math.max(1,checks.length);
+    progress.querySelector("progress").value=ready;
+  };
+  updateProgress();
+  list.addEventListener("change",e=>{if(e.target.matches('input[type="checkbox"]'))updateProgress()});
   const choose=(kind,src,value,def)=>{const m=prefs.choices[kind];if(!value||value===def)delete m[src];else m[src]=value;if(refresh)refresh()};
   list.addEventListener("change",e=>{const sel=e.target.closest("select[data-alt]");if(sel)choose("alts",sel.dataset.alt,sel.value,"")});
   const pick=b=>{const seg=b.closest(".segmented"),row=r.ingredients[Number(seg.dataset.index)],id=resolveRow(row,cat,prefs.choices).id;choose("forms",seg.dataset.form,b.dataset.value,defaultFormOf(id))};
@@ -164,6 +177,7 @@ function jarPanel(){
 }
 const jarDialog=()=>'<dialog class="jar-dialog" id="jar-dialog" aria-labelledby="jar-dialog-title"><h2 id="jar-dialog-title"></h2><div class="jar-full" id="jar-full"></div><p class="small">'+t("jarHelp")+'</p><form method="dialog"><button type="submit">'+t("close")+'</button></form></dialog>';
 function updateDialog(jar){if(!jar)return;$("#jar-dialog-title").textContent=jarName(jar);$("#jar-full").innerHTML=jarSvg(jar,prefs.headspace/100,{lang,size:"full",units:prefs.units})}
+const jarMotion=new WeakMap();
 function updatePanel(r){
   const jar=jarOf(),head=prefs.headspace,us=prefs.units==="us";
   const batch=computeBatch({recipe:r,cat,jar,headspace:head/100,choices:prefs.choices});
@@ -179,7 +193,24 @@ function updatePanel(r){
     $("#headspace-value").textContent=formatNumber(head,lang)+" %";
     root.querySelectorAll("[data-mark]").forEach(m=>m.classList.toggle("active",Number(m.dataset.mark)===head));
     $("#headspace-info").textContent=nb(headInfo(jar,head,batch.usableMl));
-    const mini=$("#jar-view");mini.innerHTML=jarSvg(jar,head/100,{lang,size:"mini",units:prefs.units});
+    const mini=$("#jar-view");
+    const draw=h=>{mini.innerHTML=jarSvg(jar,h/100,{lang,size:"mini",units:prefs.units});mini.querySelector("svg").setAttribute("aria-hidden","true")};
+    const prior=jarMotion.get(mini);
+    if(prior)cancelAnimationFrame(prior.frame);
+    draw(head);
+    const next={head,shown:head,key:JSON.stringify(jar.profile),frame:0};
+    jarMotion.set(mini,next);
+    if(experimentalMotion()&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&prior&&prior.key===next.key&&prior.shown!==head){
+      const start=performance.now(),from=prior.shown;
+      const tick=now=>{
+        if(!mini.isConnected)return;
+        const t=Math.min(1,(now-start)/180);
+        next.shown=from+(head-from)*(1-Math.pow(1-t,3));
+        draw(next.shown);
+        if(t<1)next.frame=requestAnimationFrame(tick);
+      };
+      next.frame=requestAnimationFrame(tick);
+    }
     const svg=mini.querySelector("svg");mini.setAttribute("aria-label",t("jarView")+". "+svg.getAttribute("aria-label"));svg.setAttribute("aria-hidden","true");
     if($("#jar-dialog").open)updateDialog(jar);
   }
@@ -205,7 +236,7 @@ function wirePanel(r){
   // Keyboard steps fire both input and change in WebKit, so neither writes the URL at once.
   $("#headspace").addEventListener("input",e=>{prefs.headspace=Number(e.target.value);changed(true)});
   const dialog=$("#jar-dialog");
-  $("#jar-view").addEventListener("click",()=>{updateDialog(jarOf());dialog.showModal()});
+  $("#jar-view").addEventListener("click",()=>{updateDialog(jarOf());dialog.showModal();if(experimentalMotion()&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&dialog.animate)dialog.animate([{opacity:.6,transform:"scale(.94)"},{opacity:1,transform:"none"}],{duration:320,easing:"ease-out"})});
   // Close on a click on the backdrop only: the dialog's own padding is also e.target===dialog.
   dialog.addEventListener("click",e=>{if(e.target!==dialog)return;const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()});
   refresh=()=>{updatePanel(r);savePrefs(store,prefs,r.slug);syncUrlNow()};
@@ -237,7 +268,21 @@ function coldDetail(r){
   wireImages();wireGallery(r);wireIcons();wireRows(r);updateRecipe(r,rows());document.title=r.name[lang]+" · Infusion Lab";comments(r);
 }
 function temps(){let groups=[...new Set(infusions().map(r=>r.temp))].sort((a,b)=>a-b);root.innerHTML='<section class="hero"><p class="eyebrow">SOUS VIDE / '+infusions().length+'</p><h1>'+t("tableTitle")+'</h1><p class="lede">'+t("tableIntro")+'</p></section>'+note()+groups.map(n=>{let list=recipes.filter(r=>r.temp===n);return '<details class="table-group" open><summary>'+temp({temp:n})+' · '+list.length+' '+t("count")+'</summary>'+table(list)+'</details>'}).join("");document.title=t("tableTitle")+" · Infusion Lab"}
-function render(){document.documentElement.lang=lang;document.title=t("title")+" · Infusion Lab";$("#ru").setAttribute("aria-pressed",String(lang==="ru"));$("#en").setAttribute("aria-pressed",String(lang==="en"));$("#catalog-nav").textContent=t("catalog");$("#temps-nav").textContent=t("temps");$("#catalog-nav").href=catUrl();$("#home").href=catUrl();$("#temps-nav").href=url(null,"temperatures");let p=new URLSearchParams(location.search),slug=p.get("recipe");refresh=null;prefs=loadPrefs(store,location.search,jars.map(j=>j.id),slug||undefined);unitsButtons();if(slug){let r=recipes.find(x=>x.slug===slug);if(r)detail(r);else root.innerHTML='<p class="empty">'+t("notFound")+' · <a href="'+catUrl()+'">'+t("back")+'</a></p>'}else if(p.get("view")==="temperatures")temps();else catalog()}
+function experimentalMotion(){try{return localStorage.getItem("infusion-experimental-motion")==="1"}catch{return false}}
+function motionToggle(){
+  let b=document.querySelector("#experimental-motion");
+  if(!b){b=document.createElement("button");b.id="experimental-motion";b.type="button";b.className="motion-toggle";document.querySelector(".footer").append(b);
+    b.addEventListener("click",()=>{const next=!experimentalMotion();try{localStorage.setItem("infusion-experimental-motion",next?"1":"0")}catch{return}
+      document.documentElement.classList.toggle("experimental-motion",next);
+      document.querySelectorAll(".ingredient-progress").forEach(p=>p.hidden=!next);
+      motionToggle();
+    });
+  }
+  const active=experimentalMotion();b.setAttribute("aria-pressed",String(active));
+  b.textContent=lang==="ru"?(active?"Анимации: вкл.":"Попробовать анимации"):(active?"Experimental motion: on":"Try experimental motion");
+  document.documentElement.classList.toggle("experimental-motion",active);
+}
+function render(){document.documentElement.lang=lang;motionToggle();document.title=t("title")+" · Infusion Lab";$("#ru").setAttribute("aria-pressed",String(lang==="ru"));$("#en").setAttribute("aria-pressed",String(lang==="en"));$("#catalog-nav").textContent=t("catalog");$("#temps-nav").textContent=t("temps");$("#catalog-nav").href=catUrl();$("#home").href=catUrl();$("#temps-nav").href=url(null,"temperatures");let p=new URLSearchParams(location.search),slug=p.get("recipe");refresh=null;prefs=loadPrefs(store,location.search,jars.map(j=>j.id),slug||undefined);unitsButtons();if(slug){let r=recipes.find(x=>x.slug===slug);if(r)detail(r);else root.innerHTML='<p class="empty">'+t("notFound")+' · <a href="'+catUrl()+'">'+t("back")+'</a></p>'}else if(p.get("view")==="temperatures")temps();else catalog()}
 for(const l of ["ru","en"])$("#"+l).addEventListener("click",()=>{flushUrl();lang=l;try{localStorage.setItem("infusion-lang",l)}catch{}let p=new URLSearchParams(location.search);p.set("lang",l);replaceUrl("?"+p);if(recipes.length)render()});
 for(const u of SYSTEMS)$("#units-"+u).addEventListener("click",()=>{if(!prefs)return;prefs.units=u;unitsButtons();if(refresh)refresh();else{savePrefs(store,prefs,slugNow());syncUrlNow()}});
 mountAdmin($(".brandmark"),{storage:store,t,onChange:()=>{if(recipes.length)render()}});
