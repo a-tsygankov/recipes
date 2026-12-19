@@ -1,10 +1,12 @@
 // Pure parts of the comments module (site/comments.mjs); the DOM is covered by test_ui.mjs.
 import test from "node:test";
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {cleanName as workerCleanName} from "../comments-api/src/validate.js";
 import {
   loadVisitor, peekVisitor, saveName, toggleStar, fitWithin, encodeUnderLimit, draftError,
   ruPlural, ratingCountText, errorKey, formatDate, mountComments, sniffType,
-  adminToken, setAdminToken, tapCounter,
+  adminToken, setAdminToken, tapCounter, dropStrayJoiners,
 } from "../site/comments.mjs";
 
 test("sniffType reads the same JPEG and WebP signatures the Worker accepts", () => {
@@ -467,6 +469,16 @@ test("draftError keeps ZWJ emoji: text and names made of them are not empty", ()
   assert.equal(draftError({name: "👩‍🍳", text: "", stars: 5, photos: 0}), null);
   assert.equal(draftError({name: "Anna", text: "👨‍👩‍👧", stars: null, photos: 0}), null);
   assert.equal(draftError({name: "‍‌", text: "x", stars: 5, photos: 0}), "name");
+});
+
+test("name joiner cleaning matches the Worker without regex lookbehind (Safari < 16.4)", () => {
+  const src = readFileSync(new URL("../site/comments.mjs", import.meta.url), "utf8");
+  assert.ok(!/\(\?<[!=]/.test(src), "site/comments.mjs must not use lookbehind");
+  const zwj = "\u200D", zwnj = "\u200C";
+  for (const s of ["👩‍🍳", "👨‍👩‍👧", "🏳️‍🌈", "👩🏽‍🍳", `Ad${zwj}min`, `Ad${zwnj}min`, `👩${zwj}x`, `x${zwj}👩`,
+    `${zwj}${zwnj}`, `👩${zwj}${zwj}🍳`, `${zwj}👩`, `👩${zwj}`, "Аня 👩‍🍳"]) {
+    assert.equal(dropStrayJoiners(s), workerCleanName(s), JSON.stringify(s));
+  }
 });
 
 test("adminToken round-trips through storage and survives storage that throws", () => {
