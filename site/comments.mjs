@@ -105,9 +105,17 @@ export async function encodeUnderLimit(encode, limit = MAX_PHOTO) {
 // Same cleaning as comments-api/src/validate.js; lengths in code points.
 // The same cleaning as the Worker (comments-api/src/validate.js cleanText, cleanName).
 const INVISIBLE = /[\u0000-\u0009\u000B-\u001F\u007F-\u009F​‎‏‪-‮⁠⁦-⁩﻿]/g;
-const STRAY_JOINER = /‌|(?<![\p{Extended_Pictographic}\u{FE0F}\u{1F3FB}-\u{1F3FF}])‍|‍(?!\p{Extended_Pictographic})/gu;
+// Drops any ZWNJ, and a ZWJ that does not join two emoji. No regex lookbehind here:
+// Safari before 16.4 cannot parse it, and this module is imported by app.js.
+const PICT = /\p{Extended_Pictographic}/u;
+const EMOJI_END = /[\p{Extended_Pictographic}\u{FE0F}\u{1F3FB}-\u{1F3FF}]/u;
+export function dropStrayJoiners(s) {
+  const cps = [...s];
+  return cps.filter((c, i) => c !== "\u200C" &&
+    (c !== "\u200D" || (EMOJI_END.test(cps[i - 1] ?? "") && PICT.test(cps[i + 1] ?? "")))).join("");
+}
 const clean = (s) => String(s ?? "").replace(/\r\n/g, "\n").replace(INVISIBLE, "").trim();
-const cleanName = (s) => clean(s).replace(STRAY_JOINER, "").replace(/\n/g, " ").trim();
+const cleanName = (s) => dropStrayJoiners(clean(s)).replace(/\n/g, " ").trim();
 const len = (s) => [...s].length;
 
 export function draftError({name, text, stars, photos}) {
