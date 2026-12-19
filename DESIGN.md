@@ -1,0 +1,4 @@
+# Infusion Lab design contract
+Warm editorial typography, photography, bilingual RU/EN labels and accessible 44px targets. Preserve licensed photo credits, safety guidance, exact existing jar/displacement/ingredient calculations, units, URL preferences, substitutes and fresh/frozen controls. Motion defaults on; footer switch retains classic motion preference. Numeric results update synchronously; only the decorative mini jar interpolates between exact geometry states. Respect reduced motion. Keep existing PWA cache integrity. UI build version uses the existing Git SHA asset stamp; comments worker and schema remain independent. Future: ingredient collections, favorites, preparation mode and gallery polish. Follow shared tools and run data and WebKit tests; physical iPhone verification separate.
+
+Favorites are local, bilingual, offline-capable, and combine with existing filters. Preserve licensed imagery and calculation logic.
