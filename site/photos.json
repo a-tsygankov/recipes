@@ -2133,5 +2133,268 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
    "source": "https://www.flickr.com/photos/41214178@N00/3877654535"
   }
+ ],
+ "sloe-gin": [
+  {
+   "file": "./photos/sloe-gin/1.jpg",
+   "thumb": "./photos/sloe-gin/1-s.jpg",
+   "w": 900,
+   "h": 1200,
+   "kind": "drink",
+   "artist": "Malcolm Murdoch",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sloe_Gin.jpg"
+  },
+  {
+   "file": "./photos/sloe-gin/2.jpg",
+   "thumb": "./photos/sloe-gin/2-s.jpg",
+   "w": 1200,
+   "h": 1159,
+   "kind": "drink",
+   "artist": "Geni",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sloe_gin_glass_and_bottle2.JPG"
+  },
+  {
+   "file": "./photos/sloe-gin/3.jpg",
+   "thumb": "./photos/sloe-gin/3-s.jpg",
+   "w": 675,
+   "h": 1200,
+   "kind": "drink",
+   "artist": "Smifff",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Hand_Made_Sloe_Gin.jpg"
+  },
+  {
+   "file": "./photos/sloe-gin/4.jpg",
+   "thumb": "./photos/sloe-gin/4-s.jpg",
+   "w": 1200,
+   "h": 900,
+   "kind": "ingredient",
+   "artist": "Martin Olsson (mnemo on en/sv wikipedia and commons, martin@minimum.se)",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Closeup_of_blackthorn_aka_sloe_aka_prunus_spinosa_sweden_20050924.jpg"
+  },
+  {
+   "file": "./photos/sloe-gin/5.jpg",
+   "thumb": "./photos/sloe-gin/5-s.jpg",
+   "w": 500,
+   "h": 333,
+   "kind": "ingredient",
+   "artist": "Glyn Baker",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sloe,_Fruit_of_the_Blackthorn_(Prunus_spinosa)_-_geograph.org.uk_-_551715.jpg"
+  }
+ ],
+ "rhubarb-gin": [
+  {
+   "file": "./photos/rhubarb-gin/1.jpg",
+   "thumb": "./photos/rhubarb-gin/1-s.jpg",
+   "w": 900,
+   "h": 1200,
+   "kind": "drink",
+   "artist": "JIP",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pink_Gin_G%26T_at_restaurant_Meripaviljonki.jpg"
+  },
+  {
+   "file": "./photos/rhubarb-gin/2.jpg",
+   "thumb": "./photos/rhubarb-gin/2-s.jpg",
+   "w": 500,
+   "h": 375,
+   "kind": "ingredient",
+   "artist": "Kellen",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:01-rhubarb_stalks.jpg"
+  },
+  {
+   "file": "./photos/rhubarb-gin/3.jpg",
+   "thumb": "./photos/rhubarb-gin/3-s.jpg",
+   "w": 1200,
+   "h": 900,
+   "kind": "ingredient",
+   "artist": "Dieter Weber ( User:Uellue )",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Rheum_rhabarbarum.2006-04-27.uellue.jpg"
+  },
+  {
+   "file": "./photos/rhubarb-gin/4.jpg",
+   "thumb": "./photos/rhubarb-gin/4-s.jpg",
+   "w": 712,
+   "h": 544,
+   "kind": "ingredient",
+   "artist": "Kellen",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:02-cleaned_rhubarb_stalks.jpg"
+  }
+ ],
+ "strawberry-gin": [
+  {
+   "file": "./photos/strawberry-gin/1.jpg",
+   "thumb": "./photos/strawberry-gin/1-s.jpg",
+   "w": 1200,
+   "h": 1082,
+   "kind": "drink",
+   "artist": "Blue Lotus (Flickr)",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Homemade_strawberry_liqueur.jpg"
+  },
+  {
+   "file": "./photos/strawberry-gin/2.jpg",
+   "thumb": "./photos/strawberry-gin/2-s.jpg",
+   "w": 1200,
+   "h": 900,
+   "kind": "drink",
+   "artist": "Marianne Casamance",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:W%C3%A9pion_-_liqueur_de_fraise.jpg"
+  },
+  {
+   "file": "./photos/strawberry-gin/3.jpg",
+   "thumb": "./photos/strawberry-gin/3-s.jpg",
+   "w": 1200,
+   "h": 900,
+   "kind": "serving",
+   "artist": "anokarina from United States",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Strawberry_cocktail_%2835994312166%29.jpg"
+  },
+  {
+   "file": "./photos/strawberry-gin/4.jpg",
+   "thumb": "./photos/strawberry-gin/4-s.jpg",
+   "w": 1200,
+   "h": 800,
+   "kind": "ingredient",
+   "artist": "Ivar Leidus",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_halved.jpg"
+  },
+  {
+   "file": "./photos/strawberry-gin/5.jpg",
+   "thumb": "./photos/strawberry-gin/5-s.jpg",
+   "w": 1200,
+   "h": 800,
+   "kind": "ingredient",
+   "artist": "Thomas Wolf, www.foto-tw.de",
+   "license": "CC BY-SA 3.0 de",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Erdbeerschalen_Viktualienmarkt_M%C3%BCnchen.jpg"
+  }
+ ],
+ "earl-grey-gin": [
+  {
+   "file": "./photos/earl-grey-gin/1.jpg",
+   "thumb": "./photos/earl-grey-gin/1-s.jpg",
+   "w": 1200,
+   "h": 949,
+   "kind": "drink",
+   "artist": "55belgianbeerfan",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:English_gin_bottles_and_glass.jpg"
+  },
+  {
+   "file": "./photos/earl-grey-gin/2.jpg",
+   "thumb": "./photos/earl-grey-gin/2-s.jpg",
+   "w": 1200,
+   "h": 558,
+   "kind": "ingredient",
+   "artist": "Sebastian Stabinger",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Earl_Grey_Tea.jpg"
+  },
+  {
+   "file": "./photos/earl-grey-gin/3.jpg",
+   "thumb": "./photos/earl-grey-gin/3-s.jpg",
+   "w": 900,
+   "h": 1200,
+   "kind": "serving",
+   "artist": "Keeezawa",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Gin_and_tonic_with_victorian_vat.jpg"
+  },
+  {
+   "file": "./photos/earl-grey-gin/4.jpg",
+   "thumb": "./photos/earl-grey-gin/4-s.jpg",
+   "w": 1200,
+   "h": 800,
+   "kind": "ingredient",
+   "artist": "soultea.de/André Helbig",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Frisch_aufgebr%C3%BChter_EarlGrey_Tee.jpg"
+  }
+ ],
+ "butterfly-pea-gin": [
+  {
+   "file": "./photos/butterfly-pea-gin/1.jpg",
+   "thumb": "./photos/butterfly-pea-gin/1-s.jpg",
+   "w": 1200,
+   "h": 956,
+   "kind": "serving",
+   "artist": "Missvain",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Fumo_-_2021-10-18_-_Sarah_Stierch_08.jpg"
+  },
+  {
+   "file": "./photos/butterfly-pea-gin/2.jpg",
+   "thumb": "./photos/butterfly-pea-gin/2-s.jpg",
+   "w": 1200,
+   "h": 908,
+   "kind": "ingredient",
+   "artist": "Wilfredo Rodríguez (Wilfredor)",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Clitoria_ternatea.jpg"
+  },
+  {
+   "file": "./photos/butterfly-pea-gin/3.jpg",
+   "thumb": "./photos/butterfly-pea-gin/3-s.jpg",
+   "w": 1200,
+   "h": 900,
+   "kind": "ingredient",
+   "artist": "Mx. Granger",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Butterfly-pea_flower_tea_3.jpg"
+  },
+  {
+   "file": "./photos/butterfly-pea-gin/4.jpg",
+   "thumb": "./photos/butterfly-pea-gin/4-s.jpg",
+   "w": 1200,
+   "h": 1074,
+   "kind": "ingredient",
+   "artist": "Mx. Granger",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Butterfly-pea_flower_tea_2.jpg"
+  },
+  {
+   "file": "./photos/butterfly-pea-gin/5.jpg",
+   "thumb": "./photos/butterfly-pea-gin/5-s.jpg",
+   "w": 1200,
+   "h": 900,
+   "kind": "serving",
+   "artist": "Missvain",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bean_%26_Bottle_-_Sarah_Stierch_-_May_2019.jpg"
+  }
  ]
 }

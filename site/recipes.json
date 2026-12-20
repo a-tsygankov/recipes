@@ -1228,5 +1228,149 @@
       "en": "{lemon-zest|Scrub the lemons in hot water and pare off only the yellow zest in thin strips}, then cover with vodka. Shake daily and taste from day 2. Without sugar it is drier and sharper than limoncello."
     },
     "photoQuery": "lemon peel"
+  },
+  {
+    "id": 41,
+    "slug": "sloe-gin",
+    "name": {
+      "ru": "Тёрновый джин",
+      "en": "Sloe gin"
+    },
+    "icon": "🫐",
+    "color": "#6b2346",
+    "temp": 55,
+    "hours": [
+      4,
+      5
+    ],
+    "regular": {
+      "ru": "2–3 месяца",
+      "en": "2–3 months"
+    },
+    "ingredients": [
+      {"id": "gin", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} сухого джина (London Dry)", "en": "{q} London dry gin"}},
+      {"id": "sloe", "qty": 225, "unit": "g"},
+      {"id": "sugar", "qty": [100, 125], "unit": "g"}
+    ],
+    "prep": {
+      "ru": "Тёрн собирают после первых заморозков. Переберите ягоды, наколите каждую вилкой или заморозьте на ночь, чтобы лопнула кожица. Сложите в банку, засыпьте сахаром и залейте джином. Первую неделю встряхивайте банку каждый день, пока не растворится сахар, потом раз в неделю. Косточки не давите.",
+      "en": "Pick sloes after the first frosts. Sort them, prick each one with a fork or freeze them overnight to split the skins. Put them in the jar, add sugar and pour over the gin. Shake the jar daily for the first week until the sugar dissolves, then once a week. Don't crush the stones."
+    },
+    "photoQuery": "sloe berries"
+  },
+  {
+    "id": 42,
+    "slug": "rhubarb-gin",
+    "name": {
+      "ru": "Ревеневый джин",
+      "en": "Rhubarb gin"
+    },
+    "icon": "🌱",
+    "color": "#d9667e",
+    "temp": 50,
+    "hours": [
+      2,
+      3
+    ],
+    "regular": {
+      "ru": "3–4 недели",
+      "en": "3–4 weeks"
+    },
+    "ingredients": [
+      {"id": "gin", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} сухого джина (London Dry)", "en": "{q} London dry gin"}},
+      {"id": "rhubarb", "qty": 350, "unit": "g", "text": {"ru": "{q} черешков ревеня", "en": "{q} rhubarb stalks"}},
+      {"id": "sugar", "qty": [100, 150], "unit": "g"},
+      {"id": "ginger", "qty": 15, "unit": "g", "optional": true, "text": {"ru": "{q} свежего имбиря (по желанию)", "en": "{q} fresh ginger (optional)"}}
+    ],
+    "prep": {
+      "ru": "Берите только черешки: листья ревеня ядовиты. Нарежьте черешки кусочками по 2–3 см, пересыпьте сахаром и оставьте на ночь, чтобы ревень пустил сок. Переложите в банку вместе с сиропом, по желанию {ginger|добавьте тонко нарезанный имбирь}, залейте джином. Самый розовый цвет дают молодые красные черешки.",
+      "en": "Use the stalks only: rhubarb leaves are poisonous. Cut the stalks into 2–3 cm pieces, toss with sugar and leave overnight so the rhubarb releases its juice. Tip it into the jar with the syrup, {ginger|add thinly sliced ginger} if you like, and pour over the gin. Young red stalks give the pinkest colour."
+    },
+    "photoQuery": "rhubarb stalks"
+  },
+  {
+    "id": 43,
+    "slug": "strawberry-gin",
+    "name": {
+      "ru": "Клубничный джин",
+      "en": "Strawberry gin"
+    },
+    "icon": "🍓",
+    "color": "#d8414f",
+    "temp": 50,
+    "hours": [
+      2,
+      3
+    ],
+    "regular": {
+      "ru": "1–2 недели",
+      "en": "1–2 weeks"
+    },
+    "ingredients": [
+      {"id": "gin", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} сухого джина (London Dry)", "en": "{q} London dry gin"}},
+      {"id": "strawberry", "qty": 250, "unit": "g"},
+      {"id": "sugar", "qty": [50, 75], "unit": "g"}
+    ],
+    "prep": {
+      "ru": "Удалите плодоножки, крупные ягоды разрежьте пополам. Сложите в банку, засыпьте сахаром и залейте джином. Встряхивайте раз в день. Не передерживайте: через две недели клубника теряет цвет, и вкус становится вареньевым. Ягоды после процеживания хороши к мороженому.",
+      "en": "Hull the strawberries and halve the large ones. Put them in the jar, add sugar and pour over the gin. Shake once a day. Don't leave it too long: after two weeks the berries fade and the taste turns jammy. The strained berries are good over ice cream."
+    },
+    "photoQuery": "strawberries"
+  },
+  {
+    "id": 44,
+    "slug": "earl-grey-gin",
+    "name": {
+      "ru": "Джин с Earl Grey",
+      "en": "Earl Grey gin"
+    },
+    "icon": "🫖",
+    "color": "#8a6a3c",
+    "temp": 50,
+    "hours": [
+      0.5,
+      0.5
+    ],
+    "regular": {
+      "ru": "1,5–2 часа",
+      "en": "1½–2 hours"
+    },
+    "ingredients": [
+      {"id": "gin", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} сухого джина (London Dry)", "en": "{q} London dry gin"}},
+      {"id": "earl-grey-tea", "qty": [6, 8], "unit": "g", "alts": [{"to": "tea-bag", "prep": {"ru": "залейте чайные пакетики джином", "en": "cover the tea bags with gin"}}], "text": {"ru": "{q} листового чая Earl Grey", "en": "{q} loose-leaf Earl Grey tea"}}
+    ],
+    "prep": {
+      "ru": "{earl-grey-tea|Залейте чай джином} при комнатной температуре и пробуйте каждые полчаса: как только почувствуете бергамот и лёгкую терпкость, сразу процедите через сито с бумажным кофейным фильтром. Если передержать, появится горечь. Сахар не нужен: это основа для мартини и джин-тоника.",
+      "en": "{earl-grey-tea|Cover the tea with gin} at room temperature and taste every half hour: as soon as you get bergamot and a light grip of tannin, strain through a sieve lined with a paper coffee filter. Left too long, it turns bitter. No sugar needed: use it in a martini or a gin and tonic."
+    },
+    "photoQuery": "Earl Grey tea leaves"
+  },
+  {
+    "id": 45,
+    "slug": "butterfly-pea-gin",
+    "name": {
+      "ru": "Синий джин с анчаном",
+      "en": "Butterfly pea gin"
+    },
+    "icon": "🦋",
+    "color": "#2f4fa8",
+    "temp": 45,
+    "hours": [
+      1,
+      1
+    ],
+    "regular": {
+      "ru": "12–24 часа",
+      "en": "12–24 hours"
+    },
+    "ingredients": [
+      {"id": "gin", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} сухого джина (London Dry)", "en": "{q} London dry gin"}},
+      {"id": "butterfly-pea-flower", "qty": [1, 1.5], "unit": "g", "text": {"ru": "{q} сушёных цветков анчана (клитории)", "en": "{q} dried butterfly pea flowers"}}
+    ],
+    "prep": {
+      "ru": "Залейте цветки джином и оставьте при комнатной температуре: синий цвет появляется уже через час, вкус почти не меняется. Через 12–24 часа процедите. Храните в тёмной бутылке, на свету цвет блёкнет. Фокус при подаче: тоник или лимонный сок окрашивают джин в розово-фиолетовый.",
+      "en": "Cover the flowers with gin and leave at room temperature: the blue appears within an hour and the taste barely changes. Strain after 12–24 hours. Store in a dark bottle, as light fades the colour. The party trick: tonic or lemon juice turns the gin pink to violet."
+    },
+    "photoQuery": "butterfly pea flower"
   }
 ]
