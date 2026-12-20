@@ -1,6 +1,7 @@
 .image-work/
-# Local secrets, such as the admin token
-*.local.txt
+# Local-only files, such as the admin token
+*.local
+*.local.*
 # Local Worker state (wrangler dev's D1 and R2)
 .wrangler/
 __pycache__/
