@@ -211,10 +211,16 @@ html.admin-mode .brand::after{content:"admin";margin-left:8px;padding:2px 6px;bo
 .recipe-card-wrap{position:relative;display:flex;min-width:0}.recipe-card-wrap .recipe-card{width:100%}.recipe-favorite{position:absolute;top:8px;right:8px;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--accent);font-size:24px;line-height:1;z-index:1}.recipe-favorite[aria-pressed=true]{background:var(--accent);color:white}#favorites-filter{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--paper)}#favorites-filter[aria-pressed=true]{background:var(--green);color:white}
 /* Share button in the recipe breadcrumb row. */
 .recipe-page .breadcrumb{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.share{position:relative;margin-left:auto}
+.share{position:relative;margin-left:auto}.awake-btn{margin-left:auto}.awake-btn+.share{margin-left:0}.awake-btn[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
 .share-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--green);font-weight:650}
 .share-btn:hover{border-color:#aa9e8b}
 .share-status{position:absolute;right:0;top:calc(100% + 6px);z-index:3;width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--paper);border-radius:10px;padding:7px 12px;font-size:13px;box-shadow:0 6px 20px #0002}
 .share-status:empty{display:none}
 .share-link{min-width:0;display:block;margin-top:6px;width:min(calc(100vw - 56px),320px);padding:6px 8px;border:0;border-radius:6px;background:var(--paper);color:var(--ink);font-size:13px}
-@media print{.share{display:none}}
+@media print{.share,.awake-btn{display:none}}
+
+.table-recipe{display:inline-flex;align-items:center;gap:12px}.table-thumb{flex:none;width:40px;height:40px;border-radius:8px;object-fit:cover;background:#e5ddcf}
+@media (max-width:700px){.top{transition:transform .22s ease}.top.top-away:not(:focus-within){transform:translateY(-100%)}}@media (prefers-reduced-motion:reduce){.top{transition:none}}
+@media (max-width:520px){.awake-btn{padding:8px 13px}.awake-btn span+span{display:none}}
+@media (max-width:700px){th,td:first-child,td:last-child{white-space:normal}th,td{padding:10px 8px}.table-thumb{width:32px;height:32px}.table-recipe{gap:10px}}@media (max-width:380px){#share>span{display:none}}
+@media (max-width:480px){.table-group{padding:14px 10px}th{letter-spacing:0}th,td{padding:10px 6px}.table-thumb{width:28px;height:28px}.table-recipe{gap:8px}}
