@@ -356,6 +356,51 @@ for(const engine of [chromium,webkit]){
     await page.close();
    }
   }
+  // Admin mode: the owner adds a photo and a link to a recipe, sees them on the page and the
+  // catalogue card, and deletes them. Visitors see them without the panel.
+  {
+   const page=await newPage({viewport:{width:390,height:900},deviceScaleFactor:1});
+   const errors=[];page.on("pageerror",e=>errors.push(e.message));
+   const api=await routeComments(page,{base});
+   await page.addInitScript(()=>localStorage.setItem("infusion-admin","test-admin-token"));
+   await page.goto(base+"/?recipe=anise&lang=en");
+   await page.locator("#owner-media").waitFor({state:"visible"});
+   const canEncode=await page.evaluate(()=>new Promise(r=>{const c=document.createElement("canvas");c.width=c.height=4;c.toBlob(b=>r(!!b&&/jpeg|webp/.test(b.type)),"image/webp",0.8)}));
+   if(canEncode){
+    await page.locator("#owner-caption").fill("Our batch");
+    await page.locator("#owner-photo").setInputFiles(fileURLToPath(new URL("./fixtures/comment-photo.jpg",import.meta.url)));
+    await page.locator(".owner-item img").waitFor({state:"visible"});
+    assert.match(await page.locator("#credit").innerText(),/^1 \/ \d+ · Own photo · Our batch$/);
+    assert.ok((await page.locator("#gallery-main").getAttribute("src")).startsWith(api+"/photos/owner/anise/"));
+   }else console.log(engine.name()+": canvas cannot encode; skipping the own-photo upload.");
+   await page.locator("#owner-url").fill("http://example.com/");
+   await page.locator("#owner-save").click();
+   assert.equal(await page.locator(".owner-status").innerText(),"Enter a link that starts with https://");
+   await page.locator("#owner-url").fill("https://www.instagram.com/reel/abc/");
+   await page.locator("#owner-title").fill("Reel");
+   await page.locator("#owner-save").click();
+   await page.locator("#links-slot .link-card[data-kind='instagram']").waitFor();
+   assert.match(await page.locator("#links-slot .link-card").innerText(),/Watch on Instagram\s+Reel/);
+   await noScroll(page,390);
+   // A visitor (no admin token) sees the photo and link but no panel; the card uses the own photo.
+   const visitor=await newPage({viewport:{width:390,height:900},deviceScaleFactor:1});
+   await visitor.route("**/config.json*",r=>r.fulfill({status:200,contentType:"application/json",body:JSON.stringify({commentsApi:api,turnstileSiteKey:""})}));
+   await visitor.goto(base+"/?recipe=anise&lang=en");
+   await visitor.locator("#links-slot .link-card").waitFor();
+   assert.equal(await visitor.locator("#owner-media").count(),0);
+   if(canEncode){
+    await visitor.goto(base+"/?lang=en");
+    await visitor.waitForFunction(a=>document.querySelector('img[data-slug="anise"]')?.src.startsWith(a+"/photos/owner/"),api);
+   }
+   await visitor.close();
+   // Delete everything again.
+   page.on("dialog",d=>d.accept());
+   for(let n=await page.locator(".owner-delete").count();n>0;n--){await page.locator(".owner-delete").first().click();await page.waitForFunction(k=>document.querySelectorAll(".owner-delete").length<k,n)}
+   assert.equal(await page.locator("#links-slot .link-card").count(),0);
+   assert.doesNotMatch(await page.locator("#credit").innerText(),/Own photo/);
+   assert.deepEqual(errors,[]);
+   await page.close();
+  }
   // Share: the system share sheet gets the recipe link; without one the link is copied, or shown to copy by hand.
   {
    const page=await newPage({viewport:{width:390,height:900}});

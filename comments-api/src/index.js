@@ -7,9 +7,11 @@ import {
   getVisitor, getComment, createComment, listComments, ratingRows,
   allRatingRows, countSince, softDelete, exportPage,
 } from "./store.js";
+import { cleanUrl, cleanTitle, listMedia, coverRows, insertMedia, getMedia, deleteMedia } from "./media.js";
 
 const MAX_REQUEST = 8 * 1024 * 1024;
 const MAX_PHOTO = 1572864;
+const MAX_THUMB = 262144;
 const MAX_DIM = 4096;
 const PAGE = 20;
 const SLUG_TTL = 3600 * 1000;
@@ -239,11 +241,112 @@ async function deleteRoute(request, env, id) {
   return json({ ok: true });
 }
 
+// --- Owner media: the owner's photos and saved links on recipes -----------------
+const mediaUrl = (key, request) => new URL("/photos/" + key, request.url).href;
+function shapeMedia(row, request) {
+  return row.kind === "photo"
+    ? { id: row.id, url: mediaUrl(row.r2_key, request), thumb: mediaUrl(row.thumb_key || row.r2_key, request),
+        width: row.width, height: row.height, title: row.title, createdAt: row.created_at }
+    : { id: row.id, url: row.url, title: row.title, createdAt: row.created_at };
+}
+
+async function mediaListRoute(request, env, slug) {
+  if (!isSlug(slug)) throw fail(404, "not-found");
+  const rows = await listMedia(env.DB, slug);
+  return json({
+    photos: rows.filter((r) => r.kind === "photo").map((r) => shapeMedia(r, request)),
+    links: rows.filter((r) => r.kind === "link").map((r) => shapeMedia(r, request)),
+  }, 200, { "Cache-Control": "no-cache" });
+}
+
+async function coversRoute(request, env) {
+  const out = {};
+  for (const r of await coverRows(env.DB)) out[r.recipe_slug] = mediaUrl(r.thumb_key || r.r2_key, request);
+  return json(out, 200, { "Cache-Control": "no-cache" });
+}
+
+async function imageFile(form, field, limit, required) {
+  const f = form.get(field);
+  if (f === null && !required) return null;
+  if (f === null || typeof f === "string") throw fail(400, field);
+  if (f.size > limit) throw fail(413, "photo-too-large");
+  const bytes = new Uint8Array(await f.arrayBuffer());
+  const type = sniffImage(bytes);
+  if (!type) throw fail(415, "unsupported-type");
+  return { bytes, type };
+}
+
+async function mediaPostRoute(request, env, slug) {
+  if (!(await isAdmin(request, env))) throw fail(401, "unauthorized");
+  await requireSlug(env, slug);
+  const rawLen = request.headers.get("Content-Length");
+  if (rawLen === null) throw fail(411, "length-required");
+  if (!/^\d+$/.test(rawLen.trim())) throw fail(400, "length");
+  if (Number(rawLen) > MAX_REQUEST) throw fail(413, "too-large");
+  let form;
+  try {
+    form = await request.formData();
+  } catch {
+    throw fail(400, "form");
+  }
+  const title = cleanTitle(typeof form.get("title") === "string" ? form.get("title") : "");
+  if (title === null) throw fail(400, "title");
+  const now = Date.now();
+  const id = ulid(now);
+  const createdAt = new Date(now).toISOString();
+
+  if (form.has("url")) {
+    const url = cleanUrl(form.get("url"));
+    if (!url) throw fail(400, "url");
+    const row = { id, slug, kind: "link", url, title, createdAt };
+    await insertMedia(env.DB, row);
+    return json(shapeMedia({ ...row, recipe_slug: slug, created_at: createdAt }, request), 201);
+  }
+
+  const photo = await imageFile(form, "photo", MAX_PHOTO, true);
+  const thumb = await imageFile(form, "thumb", MAX_THUMB, false);
+  const dim = (k) => {
+    const n = Number(form.get(k));
+    if (!Number.isInteger(n) || n < 1 || n > MAX_DIM) throw fail(400, "photos");
+    return n;
+  };
+  const width = dim("width"), height = dim("height");
+  const ext = (t) => (t === "image/webp" ? "webp" : "jpg");
+  const r2Key = `owner/${slug}/${id}.${ext(photo.type)}`;
+  const thumbKey = thumb ? `owner/${slug}/${id}-s.${ext(thumb.type)}` : null;
+  const keys = [r2Key, ...(thumbKey ? [thumbKey] : [])];
+  try {
+    await env.PHOTOS.put(r2Key, photo.bytes, { httpMetadata: { contentType: photo.type } });
+    if (thumb) await env.PHOTOS.put(thumbKey, thumb.bytes, { httpMetadata: { contentType: thumb.type } });
+    await insertMedia(env.DB, {
+      id, slug, kind: "photo", r2Key, thumbKey, contentType: photo.type,
+      width, height, bytes: photo.bytes.length, title, createdAt,
+    });
+  } catch (e) {
+    console.error("owner photo write failed", e);
+    await env.PHOTOS.delete(keys).catch((e2) => console.error("photo cleanup failed", e2));
+    throw fail(500, "internal");
+  }
+  return json(shapeMedia({
+    id, kind: "photo", r2_key: r2Key, thumb_key: thumbKey, width, height, title, created_at: createdAt,
+  }, request), 201);
+}
+
+async function mediaDeleteRoute(request, env, id) {
+  if (!(await isAdmin(request, env))) throw fail(401, "unauthorized");
+  const row = ULID_RE.test(id) ? await getMedia(env.DB, id) : null;
+  if (!row) throw fail(404, "not-found");
+  await deleteMedia(env.DB, id);
+  const keys = [row.r2_key, row.thumb_key].filter(Boolean);
+  if (keys.length) await env.PHOTOS.delete(keys);
+  return json({ ok: true });
+}
+
 async function exportRoute(request, env) {
   if (!(await isAdmin(request, env))) throw fail(401, "unauthorized");
   const q = new URL(request.url).searchParams;
   const table = q.get("table");
-  if (!["visitors", "comments", "photos"].includes(table)) throw fail(400, "table");
+  if (!["visitors", "comments", "photos", "owner_media"].includes(table)) throw fail(400, "table");
   const after = q.get("after");
   if (after !== null && !/^\d+$/.test(after)) throw fail(400, "after");
   const limitRaw = q.get("limit");
@@ -267,7 +370,7 @@ async function ratingsRoute(env) {
 }
 
 async function photoRoute(env, key) {
-  if (!key.startsWith("photos/")) throw fail(404, "not-found");
+  if (!key.startsWith("photos/") && !key.startsWith("owner/")) throw fail(404, "not-found");
   const obj = await env.PHOTOS.get(key);
   if (!obj) throw fail(404, "not-found");
   return new Response(obj.body, {
@@ -293,6 +396,18 @@ async function route(request, env) {
   if ((m = /^\/api\/comments\/([^/]+)$/.exec(pathname))) {
     allow(request, "DELETE");
     return deleteRoute(request, env, m[1]);
+  }
+  if ((m = /^\/api\/recipes\/([^/]+)\/media$/.exec(pathname))) {
+    allow(request, "GET", "POST");
+    return request.method === "GET" ? mediaListRoute(request, env, m[1]) : mediaPostRoute(request, env, m[1]);
+  }
+  if (pathname === "/api/media/covers") {
+    allow(request, "GET");
+    return coversRoute(request, env);
+  }
+  if ((m = /^\/api\/media\/([^/]+)$/.exec(pathname))) {
+    allow(request, "DELETE");
+    return mediaDeleteRoute(request, env, m[1]);
   }
   if (pathname === "/api/ratings") {
     allow(request, "GET");
