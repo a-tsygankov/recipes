@@ -5,3 +5,4 @@
 # Local Worker state (wrangler dev's D1 and R2)
 .wrangler/
 __pycache__/
+ui-test-artifacts/

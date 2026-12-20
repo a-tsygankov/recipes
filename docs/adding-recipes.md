@@ -245,10 +245,11 @@ Currently 45 recipes in total: 44 infusions and 1 cold drink. When a count chang
   temperature-group counts in `test_temperature_groups`
 - `scripts/test_recipes_text.mjs`: the expected lists in `vegan status` (the count of vegan recipes) and
   `frozen-capable recipes`
-- `site/app.js`: the `eyebrow` strings (`ДОМАШНИЕ НАПИТКИ / 40 РЕЦЕПТОВ`, `HOMEMADE DRINKS / 40 RECIPES`).
-  Russian needs the right noun form: 21/31 рецепт, 22–24/32–34 рецепта, 25–30/35+ рецептов.
-- `site/index.html`: the meta description and the footer (`INFUSION LAB / 40 recipes`)
+- `site/index.html`: the meta description and the footer fallback (`INFUSION LAB / 40 recipes`, shown only
+  until the app loads)
 - `README.md`: the total in the first paragraph
+
+The page itself counts recipes from `recipes.json` (headline, footer, temperature groups), so `site/app.js` needs no edit.
 
 ## 3. Find photos
 
