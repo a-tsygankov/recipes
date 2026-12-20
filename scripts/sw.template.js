@@ -11,7 +11,12 @@ self.addEventListener("install", event => {
     new Request(new URL(path, scope), {cache: "reload", integrity})
   );
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(requests)));
-  // Default waiting lifecycle protects every open recipe tab during an upgrade.
+  // The new release waits so open recipe tabs keep working; the page offers a reload.
+});
+
+// Sent only when the reader taps the page's reload banner.
+self.addEventListener("message", event => {
+  if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("activate", event => {
