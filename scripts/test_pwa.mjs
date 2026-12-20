@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {createServer} from "node:http";
-import {cp, mkdir, mkdtemp, readFile, rm} from "node:fs/promises";
+import {cp, mkdir, mkdtemp, readFile, rm, writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {extname, join} from "node:path";
 import {chromium} from "playwright";
@@ -24,9 +24,15 @@ const server = createServer(async (req, res) => {
 });
 let browser;
 try {
-  for (const sha of [release, "bbbbbbbbbbbb"]) {
+  for (const sha of [release, "bbbbbbbbbbbb", "cccccccccccc"]) {
     const root = join(temp, sha);
     await cp("site", join(root, "site"), {recursive:true});
+    if (sha === "cccccccccccc") {
+      // A later release adds a recipe that the cached releases do not have.
+      const file = join(root, "site", "recipes.json"), list = JSON.parse(await readFile(file, "utf-8"));
+      const copy = {...list.find(r => r.slug === "horseradish"), slug: "horseradish-new", id: 99};
+      await writeFile(file, JSON.stringify([...list, copy]));
+    }
     await mkdir(join(root, "scripts"));
     for (const file of ["version_assets.py","sw.template.js"]) {
       await cp(join("scripts", file), join(root, "scripts", file));
@@ -122,7 +128,22 @@ try {
   await probe.goto(url);
   await probe.locator("#jar").waitFor();
   assert.match(await appVersion(probe), /bbbbbbbbbbbb/);
-  console.log("Installability, offline deep links, failed updates and the multi-tab reload banner passed.");
+  await context.setOffline(false);
+  await probe.close();
+  // A shared link to a recipe that only the newest release has switches to that release.
+  const fresh = await context.newPage();
+  await fresh.goto(base + "?lang=en");
+  await fresh.waitForFunction(() => navigator.serviceWorker.controller);
+  assert.match(await appVersion(fresh), /bbbbbbbbbbbb/);
+  release = "cccccccccccc";
+  await fresh.goto(base + "?recipe=horseradish-new&lang=en");
+  await fresh.locator("#jar").waitFor({timeout: 20000});
+  assert.match(await appVersion(fresh), /cccccccccccc/);
+  // A recipe that no release has still says so, with no reload loop.
+  await fresh.goto(base + "?recipe=no-such-recipe&lang=en");
+  await fresh.getByText("Recipe not found").waitFor();
+  await fresh.close();
+  console.log("Installability, offline deep links, failed updates, the multi-tab reload banner and links to newer recipes passed.");
 } finally {
   await browser?.close();
   server.close();

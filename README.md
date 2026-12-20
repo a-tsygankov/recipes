@@ -4,6 +4,7 @@ Bilingual static website containing 30 infusion recipes from the original conver
 
 - Catalogue: `?lang=ru` / `?lang=en`; search both languages and ingredients.
 - Recipe: `?recipe=mandarin&lang=en` (stable, shareable links).
+- A link to a recipe that the visitor's cached (offline) release does not have yet loads the newest release and opens the recipe, instead of saying "Recipe not found".
 - Share button next to "All recipes" on each recipe page: opens the system share sheet (phones, Safari, Edge) or copies the link, and shows it to copy by hand if the clipboard is blocked. The link is the current page URL, so it keeps the language and the calculator choices (jar, headspace, units, substitutes, servings).
 - Temperature overview: `?view=temperatures&lang=en`.
 - Exact-temperature matching on each recipe page; expandable tables with individual durations.
