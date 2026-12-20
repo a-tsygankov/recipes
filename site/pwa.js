@@ -39,6 +39,29 @@ if ("serviceWorker" in navigator && new URL(document.currentScript.src).searchPa
     label();
     banner.hidden = false;
   };
+  // A shared link can name a recipe that this cached release does not have yet.
+  // The app then asks for the newest release at once: there is nothing on that
+  // page to lose, so the tab reloads without waiting for the banner. Resolves
+  // false when there is no newer release or it does not install.
+  window.infusionUpdateNow = async () => {
+    const registration = await sw.getRegistration();
+    if (!registration || !sw.controller) return false;
+    await registration.update().catch(() => {});
+    const worker = registration.waiting || registration.installing;
+    if (!worker) return false;
+    if (worker.state !== "installed") {
+      await new Promise(resolve => {
+        const done = () => { if (worker.state !== "installing") resolve(); };
+        worker.addEventListener("statechange", done);
+        setTimeout(resolve, 20000);
+        done();
+      });
+    }
+    if (worker.state !== "installed") return false;
+    reloading = true;
+    worker.postMessage({type: "SKIP_WAITING"});
+    return true;
+  };
   sw.register("./sw.js", {updateViaCache: "none"}).then(registration => {
     // Without a controller this is the first install, which needs no reload.
     const watch = worker => worker.addEventListener("statechange", () => {

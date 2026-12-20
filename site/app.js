@@ -301,7 +301,21 @@ function motionToggle(){
   b.textContent=lang==="ru"?(active?"Анимации: вкл.":"Включить анимации"):(active?"Motion: on":"Enable motion");
   document.documentElement.classList.toggle("experimental-motion",active);
 }
-function render(){document.documentElement.lang=lang;motionToggle();document.title=t("title")+" · Infusion Lab";$("#ru").setAttribute("aria-pressed",String(lang==="ru"));$("#en").setAttribute("aria-pressed",String(lang==="en"));$("#catalog-nav").textContent=t("catalog");$("#temps-nav").textContent=t("temps");$("#catalog-nav").href=catUrl();$("#home").href=catUrl();$("#temps-nav").href=url(null,"temperatures");let p=new URLSearchParams(location.search),slug=p.get("recipe");refresh=null;prefs=loadPrefs(store,location.search,jars.map(j=>j.id),slug||undefined);unitsButtons();if(slug){let r=recipes.find(x=>x.slug===slug);if(r)detail(r);else root.innerHTML='<p class="empty">'+t("notFound")+' · <a href="'+catUrl()+'">'+t("back")+'</a></p>'}else if(p.get("view")==="temperatures")temps();else catalog()}
+// A link to a recipe this release lacks usually means an older cached release:
+// if the live catalogue has the recipe, switch to the newest release (once per slug).
+Object.assign(strings.ru,{updating:"Загружаем новую версию сайта…"});
+Object.assign(strings.en,{updating:"Loading the latest version of the site…"});
+function missing(slug){
+  const show=()=>{if(slugNow()===slug)root.innerHTML='<p class="empty">'+t("notFound")+' · <a href="'+catUrl()+'">'+t("back")+'</a></p>'};
+  const key="infusion-update-for";let tried=true;try{tried=sessionStorage.getItem(key)===slug}catch{}
+  if(tried||!navigator.onLine||!window.infusionUpdateNow)return show();
+  root.innerHTML='<p class="empty" role="status">'+t("updating")+'</p>';
+  // A plain URL (no ?v=), so the request goes past the offline cache to the network.
+  fetch(new URL("recipes.json",location.href),{cache:"no-store"}).then(res=>res.ok?res.json():[])
+    .then(list=>{if(!Array.isArray(list)||!list.some(x=>x.slug===slug))return false;sessionStorage.setItem(key,slug);return window.infusionUpdateNow()})
+    .then(ok=>{if(!ok)show()},show);
+}
+function render(){document.documentElement.lang=lang;motionToggle();document.title=t("title")+" · Infusion Lab";$("#ru").setAttribute("aria-pressed",String(lang==="ru"));$("#en").setAttribute("aria-pressed",String(lang==="en"));$("#catalog-nav").textContent=t("catalog");$("#temps-nav").textContent=t("temps");$("#catalog-nav").href=catUrl();$("#home").href=catUrl();$("#temps-nav").href=url(null,"temperatures");let p=new URLSearchParams(location.search),slug=p.get("recipe");refresh=null;prefs=loadPrefs(store,location.search,jars.map(j=>j.id),slug||undefined);unitsButtons();if(slug){let r=recipes.find(x=>x.slug===slug);if(r)detail(r);else missing(slug)}else if(p.get("view")==="temperatures")temps();else catalog()}
 for(const l of ["ru","en"])$("#"+l).addEventListener("click",()=>{flushUrl();lang=l;try{localStorage.setItem("infusion-lang",l)}catch{}let p=new URLSearchParams(location.search);p.set("lang",l);replaceUrl("?"+p);if(recipes.length)render()});
 for(const u of SYSTEMS)$("#units-"+u).addEventListener("click",()=>{if(!prefs)return;prefs.units=u;unitsButtons();if(refresh)refresh();else{savePrefs(store,prefs,slugNow());syncUrlNow()}});
 mountAdmin($(".brandmark"),{storage:store,t,onChange:()=>{if(recipes.length)render()}});
