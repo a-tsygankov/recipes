@@ -1144,10 +1144,10 @@
         "to": "dried-citrus-peel"
       },
       {
-        "factor": 1.2,
+        "factor": 3,
         "note": {
-          "en": "When the zest is given per fruit: about 1.2 g dried peel per fruit.",
-          "ru": "Если цедра указана на фрукт: около 1,2 г сушёной цедры на один плод."
+          "en": "When the zest is given per fruit: about 3 g dried peel per fruit.",
+          "ru": "Если цедра указана на фрукт: около 3 г сушёной цедры на один плод."
         },
         "prep": {
           "en": "take the dried peel",
@@ -1435,10 +1435,10 @@
         "to": "dried-citrus-peel"
       },
       {
-        "factor": 1.2,
+        "factor": 0.8,
         "note": {
-          "en": "When the zest is given per fruit: about 1.2 g dried peel per fruit.",
-          "ru": "Если цедра указана на фрукт: около 1,2 г сушёной цедры на один плод."
+          "en": "When the zest is given per fruit: about 0.8 g dried peel per fruit.",
+          "ru": "Если цедра указана на фрукт: около 0,8 г сушёной цедры на один плод."
         },
         "prep": {
           "en": "take the dried peel",
@@ -1552,10 +1552,10 @@
   "mint": {
     "alts": [
       {
-        "factor": 0.18181818181818182,
+        "factor": 0.027,
         "note": {
-          "en": "Dried mint is much more tea-like and less fresh.",
-          "ru": "Сушёная мята заметно чайная и менее свежая."
+          "en": "Dried mint is much more tea-like and less fresh; about 0.03 g per leaf (a sixth of the fresh weight).",
+          "ru": "Сушёная мята заметно чайная и менее свежая; около 0,03 г на листик (шестая часть веса свежей)."
         },
         "prep": {
           "en": "add the dried mint and don't over-infuse it",
@@ -1629,10 +1629,10 @@
         "to": "dried-citrus-peel"
       },
       {
-        "factor": 1.2,
+        "factor": 1.4,
         "note": {
-          "en": "When the zest is given per fruit: about 1.2 g dried peel per fruit.",
-          "ru": "Если цедра указана на фрукт: около 1,2 г сушёной цедры на один плод."
+          "en": "When the zest is given per fruit: about 1.4 g dried peel per fruit.",
+          "ru": "Если цедра указана на фрукт: около 1,4 г сушёной цедры на один плод."
         },
         "prep": {
           "en": "take the dried peel",

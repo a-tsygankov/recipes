@@ -35,7 +35,12 @@ const vodka=page=>page.locator("[data-row='vodka'] .ingredient-text").innerText(
 for(const engine of [chromium,webkit]){
  const browser=await engine.launch({headless:true});
  // Pages never reach the live comments API: config.json is served with the API off unless a test routes its own.
- const newPage=async o=>{const p=await browser.newPage(o);await p.route("**/config.json*",r=>r.fulfill({status:200,contentType:"application/json",body:JSON.stringify({commentsApi:"",turnstileSiteKey:""})}));return p};
+ // WebKit can fail a navigation with "internal error" while the previous page's lazy photo requests are
+ // being aborted (the server logs BrokenPipe for them). Only that error is retried, once; assertions are not.
+ const steady=p=>{const go=p.goto.bind(p);p.goto=async(url,o)=>{try{return await go(url,o)}catch(e){
+  if(engine!==webkit||!/WebKit encountered an internal error/.test(e.message))throw e;
+  await p.waitForTimeout(500);return go(url,o)}};return p};
+ const newPage=async o=>{const p=steady(await browser.newPage(o));await p.route("**/config.json*",r=>r.fulfill({status:200,contentType:"application/json",body:JSON.stringify({commentsApi:"",turnstileSiteKey:""})}));return p};
  try{
   for(const width of [320,375,390,430,480,768,1280]){
    const page=await newPage({viewport:{width,height:900},deviceScaleFactor:1});

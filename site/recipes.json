@@ -1133,7 +1133,7 @@
     "ingredients": [
       {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
       {"id": "tarragon", "qty": [8, 10], "unit": "g", "text": {"ru": "{q} свежего тархуна (эстрагона)", "en": "{q} fresh tarragon"}},
-      {"id": "lemon-zest", "qty": 1, "unit": "strip", "measure": "taste", "optional": true, "text": {"ru": "полоска лимонной цедры (по желанию)", "en": "strip of lemon zest (optional)"}}
+      {"id": "lemon-zest", "qty": 1, "unit": "strip", "measure": "taste", "optional": true, "alts": [{"to": "dried-citrus-peel", "factor": 0.2, "unit": "g", "note": {"ru": "Сушёная цедра горчит сильнее; вместо кусочка свежей хватит щепотки сушёной (около 0,2 г).", "en": "Dried peel is more bitter; a pinch of it (about 0.2 g) replaces a small piece of fresh zest."}}], "text": {"ru": "полоска лимонной цедры (по желанию)", "en": "strip of lemon zest (optional)"}}
     ],
     "prep": {
       "ru": "{tarragon|Промойте, обсушите и слегка помните тархун}. Залейте водкой, добавьте {lemon-zest:acc}. Пробуйте со 2-го дня и процедите, пока цвет не стал бурым, а вкус — грубо травяным.",
@@ -1337,11 +1337,11 @@
     },
     "ingredients": [
       {"id": "gin", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} сухого джина (London Dry)", "en": "{q} London dry gin"}},
-      {"id": "earl-grey-tea", "qty": [6, 8], "unit": "g", "alts": [{"to": "tea-bag", "prep": {"ru": "залейте чайные пакетики джином", "en": "cover the tea bags with gin"}}], "text": {"ru": "{q} листового чая Earl Grey", "en": "{q} loose-leaf Earl Grey tea"}}
+      {"id": "earl-grey-tea", "qty": [6, 8], "unit": "g", "alts": [{"to": "tea-bag", "factor": 0.35, "note": {"ru": "Пакетик весит около 2 г, чай в нём мельче и быстрее горчит, поэтому пакетиков меньше и настаивать 30–45 минут, а не 1,5–2 часа.", "en": "A bag holds about 2 g of finer tea that turns bitter sooner, so use fewer bags and steep for 30–45 minutes, not 1½–2 hours."}, "prep": {"ru": "залейте чайные пакетики джином и настаивайте 30–45 минут", "en": "cover the tea bags with gin and steep for 30–45 minutes"}}], "text": {"ru": "{q} листового чая Earl Grey", "en": "{q} loose-leaf Earl Grey tea"}}
     ],
     "prep": {
-      "ru": "{earl-grey-tea|Залейте чай джином} при комнатной температуре и пробуйте каждые полчаса: как только почувствуете бергамот и лёгкую терпкость, сразу процедите через сито с бумажным кофейным фильтром. Если передержать, появится горечь. Сахар не нужен: это основа для мартини и джин-тоника.",
-      "en": "{earl-grey-tea|Cover the tea with gin} at room temperature and taste every half hour: as soon as you get bergamot and a light grip of tannin, strain through a sieve lined with a paper coffee filter. Left too long, it turns bitter. No sugar needed: use it in a martini or a gin and tonic."
+      "ru": "{earl-grey-tea|Залейте чай джином и настаивайте 1,5–2 часа} при комнатной температуре, пробуя каждые 20–30 минут. Как только почувствуете бергамот и лёгкую терпкость, сразу процедите через сито с бумажным кофейным фильтром: если передержать, появится горечь. Сахар не нужен: это основа для мартини и джин-тоника.",
+      "en": "{earl-grey-tea|Cover the tea with gin and steep for 1½–2 hours} at room temperature, tasting every 20–30 minutes. As soon as you get bergamot and a light grip of tannin, strain through a sieve lined with a paper coffee filter: left too long, it turns bitter. No sugar needed: use it in a martini or a gin and tonic."
     },
     "photoQuery": "Earl Grey tea leaves"
   },
@@ -1356,20 +1356,20 @@
     "color": "#2f4fa8",
     "temp": 45,
     "hours": [
-      1,
-      1
+      0.5,
+      0.5
     ],
     "regular": {
-      "ru": "12–24 часа",
-      "en": "12–24 hours"
+      "ru": "2–3 часа",
+      "en": "2–3 hours"
     },
     "ingredients": [
       {"id": "gin", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} сухого джина (London Dry)", "en": "{q} London dry gin"}},
-      {"id": "butterfly-pea-flower", "qty": [1, 1.5], "unit": "g", "text": {"ru": "{q} сушёных цветков анчана (клитории)", "en": "{q} dried butterfly pea flowers"}}
+      {"id": "butterfly-pea-flower", "qty": [0.8, 1], "unit": "g", "text": {"ru": "{q} сушёных цветков анчана (клитории)", "en": "{q} dried butterfly pea flowers"}}
     ],
     "prep": {
-      "ru": "Залейте цветки джином и оставьте при комнатной температуре: синий цвет появляется уже через час, вкус почти не меняется. Через 12–24 часа процедите. Храните в тёмной бутылке, на свету цвет блёкнет. Фокус при подаче: тоник или лимонный сок окрашивают джин в розово-фиолетовый.",
-      "en": "Cover the flowers with gin and leave at room temperature: the blue appears within an hour and the taste barely changes. Strain after 12–24 hours. Store in a dark bottle, as light fades the colour. The party trick: tonic or lemon juice turns the gin pink to violet."
+      "ru": "Залейте цветки джином и оставьте при комнатной температуре, вдали от солнца: синий цвет появляется уже через несколько минут. Процедите через 2–3 часа, как только цвет станет насыщенным: при долгом настаивании появляется горечь, а джин темнеет до фиолетового. Храните в тёмной бутылке, на свету цвет блёкнет. Фокус при подаче: тоник или лимонный сок окрашивают джин в розово-фиолетовый.",
+      "en": "Cover the flowers with gin and leave at room temperature, out of the sun: the blue appears within minutes. Strain after 2–3 hours, as soon as the colour is deep: longer steeping adds bitterness and darkens the gin to purple. Store in a dark bottle, as light fades the colour. The party trick: tonic or lemon juice turns the gin pink to violet."
     },
     "photoQuery": "butterfly pea flower"
   }
