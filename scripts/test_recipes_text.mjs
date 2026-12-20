@@ -60,7 +60,8 @@ test("every row id exists in the catalogue; exactly one base row per infusion; r
     if (isInfusion(r)) {
       assert.equal(base.length, 1, r.slug);
       assert.equal(r.ingredients[0], base[0], r.slug + " base row first");
-      assert.deepEqual([base[0].id, base[0].qty, base[0].unit], ["vodka", 500, "ml"], r.slug);
+      assert.ok(["vodka", "gin"].includes(base[0].id), r.slug + " base is vodka or gin");
+      assert.deepEqual([base[0].qty, base[0].unit], [500, "ml"], r.slug);
     } else {
       assert.equal(base.length, 0, r.slug);
     }
@@ -89,10 +90,10 @@ test("row alts name only substitutes the catalogue knows for that ingredient", (
   }
 });
 
-test("frozen-capable recipes are the eight berry and cherry ones", () => {
+test("frozen-capable recipes are the nine berry and cherry ones", () => {
   const frozen = recipes.filter(r => isInfusion(r) && r.ingredients.some(row => cat[row.id].forms?.frozen)).map(r => r.slug);
   assert.deepEqual(frozen.sort(), ["blackberry", "blackcurrant", "blueberry", "blueberry-earl-grey", "cherry",
-    "cranberry", "raspberry", "strawberry-basil"]);
+    "cranberry", "raspberry", "strawberry-basil", "strawberry-gin"]);
 });
 
 test("vegan status", () => {
@@ -102,7 +103,7 @@ test("vegan status", () => {
     assert.equal(status, canBe.includes(r.slug) ? "can-be-vegan" : "vegan", r.slug);
     if ("vegan" in r) assert.equal(r.vegan, status === "vegan", r.slug + " stored vegan flag");
   }
-  assert.equal(recipes.filter(r => !canBe.includes(r.slug)).length, 35);
+  assert.equal(recipes.filter(r => !canBe.includes(r.slug)).length, 40);
 });
 
 // Every combination of vegan substitutes for the recipe's non-vegan rows, plus none.

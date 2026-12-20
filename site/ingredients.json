@@ -397,6 +397,29 @@
     "us": "cups",
     "vegan": true
   },
+  "butterfly-pea-flower": {
+    "emoji": "🌸",
+    "gPerTsp": 0.3,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "butterfly pea flowers",
+        "other": "butterfly pea flowers"
+      },
+      "ru": {
+        "acc": "цветки анчана",
+        "gen": "цветков анчана",
+        "ins": "цветками анчана",
+        "nom": "цветки анчана"
+      }
+    },
+    "source": "estimate",
+    "svg": true,
+    "us": "spoons",
+    "vegan": true
+  },
   "cacao-nibs": {
     "emoji": "🍫",
     "gPerCup": 120,
@@ -1023,6 +1046,29 @@
     "source": "FDC 171323",
     "svg": true,
     "us": "spoons",
+    "vegan": true
+  },
+  "gin": {
+    "emoji": "🍸",
+    "gPerCup": 224,
+    "kind": "liquid",
+    "measure": "volume",
+    "mlPerG": 1.055,
+    "name": {
+      "en": {
+        "one": "gin",
+        "other": "gin"
+      },
+      "ru": {
+        "acc": "джин",
+        "gen": "джина",
+        "ins": "джином",
+        "nom": "джин"
+      }
+    },
+    "source": "OIML table (0.948 g/ml at 40%)",
+    "svg": true,
+    "us": "weight",
     "vegan": true
   },
   "ginger": {
@@ -1839,6 +1885,29 @@
     "us": "weight+cups",
     "vegan": true
   },
+  "rhubarb": {
+    "emoji": "🌱",
+    "gPerCup": 122,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "rhubarb",
+        "other": "rhubarb"
+      },
+      "ru": {
+        "acc": "ревень",
+        "gen": "ревеня",
+        "ins": "ревенём",
+        "nom": "ревень"
+      }
+    },
+    "source": "FDC 167758",
+    "svg": true,
+    "us": "weight+cups",
+    "vegan": true
+  },
   "rose-petals": {
     "emoji": "🌹",
     "gPerTsp": 0.3,
@@ -1925,6 +1994,29 @@
     "source": "FDC 173468",
     "svg": true,
     "us": "spoons",
+    "vegan": true
+  },
+  "sloe": {
+    "emoji": "🫐",
+    "gPerCup": 145,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "sloes",
+        "other": "sloes"
+      },
+      "ru": {
+        "acc": "тёрн",
+        "gen": "тёрна",
+        "ins": "тёрном",
+        "nom": "тёрн"
+      }
+    },
+    "source": "estimate",
+    "svg": true,
+    "us": "weight+cups",
     "vegan": true
   },
   "sour-cherry": {

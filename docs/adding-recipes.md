@@ -21,7 +21,7 @@ Commit and push only when the owner asks.
 1. Search in both languages and compare at least two or three sources. Good queries:
    - RU: `настойка на <ингредиент> рецепт`, `<название>ка домашняя`, `наливка из <ингредиент>`
    - EN: `<ingredient> infused vodka recipe`, `<ingredient> liqueur recipe`, `homemade <ingredient> liqueur`
-2. Normalise to the house base: **500 ml of 40% vodka**. Scale every other amount to match and use metric units
+2. Normalise to the house base: **500 ml of 40% vodka** (500 ml of London dry gin for a gin infusion). Scale every other amount to match and use metric units
    (g, ml, pieces).
 3. Pick the **traditional** (cold) infusion time from the sources, for example `7–14 days`.
 4. Pick the **sous vide** temperature and time by analogy with the existing groups. These values are
@@ -106,7 +106,7 @@ There is no `vegan` or `frozen` field on an infusion. Both are derived from the 
 | `id` | Ingredient id in `site/ingredients.json` (required). The label, plural forms, units, substitutes and icon all come from it. |
 | `qty` | A number or a range `[min, max]` for the 500 ml recipe. Fractions as decimals: `0.5`, `0.25`, `0.125`. |
 | `unit` | `g`, `ml`, `tsp`, `tbsp`, `pc` (pieces), or a named piece: `pod`, `stick`, `strip`, `leaf`, `sprig`, `pinch`. Rows measured in spoons stay spoon measures in every unit system: from 3 tsp they read as tbsp, and in the US and cups modes from 4 tbsp as cups. |
-| `role` | `"base"` on the liquor row: exactly one per infusion, the first row, `500` `ml` of `vodka`. Cold drinks have none. |
+| `role` | `"base"` on the liquor row: exactly one per infusion, the first row, `500` `ml` of `vodka` (or `gin` for the gin infusions; the jar select then reads "As written (500 ml gin)"). Cold drinks have none. |
 | `stage` | `"finish"` for syrup, caramel or anything else added **after straining** (limoncello sugar and water, cacao sugar, water and salt). Default: infused. Finish rows scale with the recipe and count toward the "finished drink fits the jar" check. |
 | `optional` | `true` for an optional row. Say so in the row's `text` too ("(по желанию)" / "(optional)"); when a substitute replaces the row's text, the page appends that marker itself. |
 | `measure` | `"taste"` for an unmeasured row: a pinch of salt (`"unit": "pinch"`), a small piece or strip of zest (`"unit": "strip"`). Taste rows never scale and take no room in the jar. |
@@ -239,7 +239,7 @@ PNG concept sheet exists. Report any skipped icons or unrun checks.
 
 ### Places that hard-code the recipe count
 
-Currently 40 recipes in total: 39 infusions and 1 cold drink. When a count changes, update all of these:
+Currently 45 recipes in total: 44 infusions and 1 cold drink. When a count changes, update all of these:
 
 - `scripts/test_catalogue.py`: `len(RECIPES) == 40`, the id range, the slug count and the `expected`
   temperature-group counts in `test_temperature_groups`
