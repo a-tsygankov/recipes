@@ -137,6 +137,8 @@ function render(v, unit, ing, form, role, system, lang, force = null) {
   const liquor = ing.kind === "liquid" && role === "base";
   const metric = () => ({main: metricPiece(v, unit, lang, liquor && unit === "ml")});
   if (unit === "tsp" || unit === "tbsp") return {main: spoonRow(v, unit, system, lang, force)};
+  // Cups (imported dishes without a catalogue density) stay cups in every system.
+  if (unit === "cup") return {main: cupPiece(v, lang, 1 / 8)};
   const step = countStep(unit, ing);
   if (step) {
     const r = roundCount(v, step);

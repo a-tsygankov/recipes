@@ -376,3 +376,25 @@ python -c "import mimetypes,runpy,sys;mimetypes.add_type('text/javascript','.js'
 
 ## Cold, alcohol-free recipes
 For cold drinks, append an object with `type: "cold"`, `vegan: true` for inherently vegan recipes (a test checks it against the status derived from the rows), `servings: 2`, `minutes`, and localized `tips` in addition to `id`, `slug`, `name`, `icon`, `color`, `ingredients`, `prep`, and `photoQuery`. Omit `temp`, `hours` and `regular`; do not add a liquor ingredient. Ingredients are rows like an infusion's, without a `"role": "base"` row. Cold drinks are excluded from temperature tables and infusion-specific tests. The serving selector scales explicit amounts from 1–4 servings. Update total counts, not infusion-only counts. Use the same openly licensed photo selection and attribution process, with no separate owner approval required. An original cold-drink illustration is permitted while the gallery is being sourced. When a photo illustrates the style rather than the exact vegan recipe, label it as a serving example.
+
+## Dishes (regular food recipes)
+Food recipes are `type: "dish"`. They show under **Food** in the catalogue's Drinks/Food switch (the switch appears once the first dish exists), get the servings layout of cold drinks, and never appear in temperature tables. `scripts/test_catalogue.py` (`check_dish`) validates them.
+
+Fields: `id`, `slug`, `type: "dish"`, `name`, `icon`, `color`, `servings` (the recipe's own yield; the selector offers 1–4 and up to twice that), `prepMinutes` and `cookMinutes` (or one `minutes`), `ingredients`, `steps` (`{ru: [...], en: [...]}`, same length; or a single `prep` paragraph), optional `tips`, `tags` (`[{ru, en}]`, the first one is the card chip), `links`, `source` and `photoQuery`. Omit `temp`, `hours` and `regular`.
+
+Ingredient rows may use a catalogue `id` (full features: unit switching, substitutes, vegan badge), or skip it for anything the catalogue does not know, which is most of an imported dish:
+
+- `{"qty": 30, "unit": "g", "text": {"ru": "{q} сливочного масла", "en": "{q} butter"}}`: weighed and measured rows (`g`, `ml`, `tsp`, `tbsp`, `pinch`) still switch units.
+- `{"qty": 2, "unit": "cup", "text": {...}}`: cups stay cups in every unit system. Prefer grams when the weight is known.
+- `{"qty": 4, "unit": "pc", "text": {"ru": "{n} {pl:зубчик|зубчика|зубчиков} чеснока", "en": "{n} garlic {pl:clove|cloves}"}}`: counted rows use `{n}` and `{pl:...}`.
+- `{"text": {"ru": "соль по вкусу", "en": "salt to taste"}}`: no `qty`, shown as written and never scaled.
+
+A dish with an id-less row gets no vegan badge, since its rows can't be checked.
+
+Every dish is bilingual like the rest of the site: translate an imported recipe into the other language, and write metric amounts where the source uses cups for something with a known weight.
+
+## Saved links and sources (any recipe)
+`links` is a list of `{"url": "https://…", "title": {"ru", "en"} or "text", "kind"?}`. The page shows each as a "Watch on Instagram / YouTube / TikTok" or "Open link" card in a **Videos & links** panel; `kind` is optional and is worked out from the host. Only `https` links are shown, and posts are linked rather than embedded (Instagram and TikTok embeds load third-party trackers and fail offline). `source` is `{"name": {"ru", "en"}, "url"?: "https://…"}` and credits where the recipe came from (a ReciMe import, a site, a person).
+
+## Importing from ReciMe
+ReciMe has no public API or bulk export (as of December 2026). Per recipe it offers a share link and a PDF export; a Chrome extension prints whole cookbooks to a page you save as PDF. Import from those PDFs or share links: transcribe the recipe as a dish, translate it, keep ReciMe's original video link (Instagram, TikTok, YouTube) in `links`, and set `source` to ReciMe. Don't scrape ReciMe's private API.

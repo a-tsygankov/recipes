@@ -7,7 +7,10 @@ SITE = pathlib.Path(__file__).resolve().parents[1] / "site"
 RECIPES = json.loads((SITE / "recipes.json").read_text(encoding="utf-8"))
 CATALOGUE = json.loads((SITE / "ingredients.json").read_text(encoding="utf-8"))
 
-INFUSIONS = [r for r in RECIPES if r.get("type") != "cold"]
+INFUSIONS = [r for r in RECIPES if r.get("type") not in ("cold", "dish")]
+DISHES = [r for r in RECIPES if r.get("type") == "dish"]
+DISH_FIXTURE = json.loads((SITE.parent / "scripts" / "fixtures" / "dish-recipe.json").read_text(encoding="utf-8"))
+LINK_KINDS = {"instagram", "youtube", "tiktok", "web"}
 COLD = [r for r in RECIPES if r.get("type") == "cold"]
 
 class CatalogueTests(unittest.TestCase):
@@ -80,6 +83,51 @@ class CatalogueTests(unittest.TestCase):
                     self.assertRegex(item["licenseUrl"], r"^https?://creativecommons\.org/")
                     self.assertRegex(item["source"], r"^https://")
         self.assertEqual(used, files, "photos/ must contain exactly the files listed in photos.json")
+
+
+    def check_dish(self, r, fixture=False):
+        self.assertEqual(r["type"], "dish")
+        self.assertRegex(r["slug"], r"^[a-z0-9-]+$")
+        self.assertRegex(r["color"], r"^#[0-9a-fA-F]{6}$")
+        self.assertTrue(r["icon"])
+        self.assertIsInstance(r["servings"], int)
+        self.assertGreater(r["servings"], 0)
+        self.assertGreater((r.get("prepMinutes") or 0) + (r.get("cookMinutes") or 0) or r.get("minutes", 0), 0)
+        self.assertNotIn("temp", r)
+        self.assertNotIn("hours", r)
+        for lang in ("ru", "en"):
+            self.assertTrue(r["name"][lang])
+            self.assertTrue(r.get("steps", {}).get(lang) or r.get("prep", {}).get(lang))
+        if r.get("steps"):
+            self.assertEqual(len(r["steps"]["ru"]), len(r["steps"]["en"]))
+        for tag in r.get("tags", []):
+            self.assertTrue(tag["ru"] and tag["en"])
+        self.assertGreaterEqual(len(r["ingredients"]), 1)
+        for row in r["ingredients"]:
+            if "id" in row:
+                self.assertIn(row["id"], CATALOGUE)
+            else:
+                # Rows without a catalogue id carry their own text in both languages.
+                self.assertTrue(row["text"]["ru"] and row["text"]["en"])
+                if "qty" in row:
+                    self.assertIn(row["unit"], ("g", "ml", "tsp", "tbsp", "cup", "pc", "pinch"))
+        for link in r.get("links", []):
+            if not fixture:
+                self.assertRegex(link["url"], r"^https://")
+            if "kind" in link:
+                self.assertIn(link["kind"], LINK_KINDS)
+        if r.get("source", {}).get("url"):
+            self.assertRegex(r["source"]["url"], r"^https://")
+
+    def test_dishes(self):
+        for r in DISHES:
+            with self.subTest(recipe=r["slug"]):
+                self.check_dish(r)
+
+    def test_dish_fixture(self):
+        # The UI test serves this dish alongside the real recipes; it must stay a valid dish.
+        self.check_dish(DISH_FIXTURE, fixture=True)
+        self.assertNotIn(DISH_FIXTURE["slug"], {r["slug"] for r in RECIPES})
 
 if __name__ == "__main__":
     unittest.main()

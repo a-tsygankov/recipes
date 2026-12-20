@@ -61,7 +61,8 @@ export function resolveRow(row, cat, choices = {}) {
   const factor = alt ? alt.factor : 1;
   return {
     id, sourceId,
-    qty: scale(row.qty, factor),
+    // A row without an amount ("salt to taste") stays without one.
+    qty: row.qty == null ? null : scale(row.qty, factor),
     unit: alt?.unit ?? row.unit,
     // A row's own `form` pins it ("frozen strawberries"); otherwise the chosen
     // form applies to the row's ingredient or to its substitute when that has it.
