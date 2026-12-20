@@ -75,15 +75,43 @@ try {
     await reg.update();
     return result;
   });
+  const banner = p => p.locator(".update-banner");
+  const appVersion = p => p.locator('script[src*="app.js"]').getAttribute("src");
+  // A fresh install takes control without offering a reload.
+  assert.equal(await banner(page).count(), 0);
   assert.equal(await update(), "redundant");
+  assert.equal(await banner(page).count(), 0);
   corrupt = false;
   assert.equal(await update(), "installed");
+  // The new release waits; the open tab offers a reload but keeps its state.
+  await banner(page).waitFor();
+  assert.equal(await banner(page).locator("span").textContent(), "A new version is available");
   assert.equal(await page.locator("#jar").inputValue(), "jar-1l");
+  await page.evaluate(() => { window.untouched = true; });
   const other = await context.newPage();
   await other.goto(url);
-  assert.match(await other.locator('script[src*="app.js"]').getAttribute("src"), /aaaaaaaaaaaa/);
-  await page.close();
+  assert.match(await appVersion(other), /aaaaaaaaaaaa/);
   assert.ok(await other.evaluate(async () => (await navigator.serviceWorker.ready).waiting));
+  await banner(other).waitFor();
+  // Dismissing hides the banner; tapping reload activates the release in this tab only.
+  await banner(other).locator(".update-close").click();
+  assert.ok(await banner(other).isHidden());
+  await banner(page).locator(".update-close").click();
+  await Promise.all([other.waitForEvent("load"), (async () => {
+    await other.evaluate(() => document.querySelector(".update-reload").click());
+  })()]);
+  await other.locator("#jar").waitFor();
+  assert.match(await appVersion(other), /bbbbbbbbbbbb/);
+  assert.equal(await banner(other).count(), 0);
+  // The other tab was not reloaded; it shows the banner again so the reader can choose.
+  await banner(page).waitFor();
+  assert.ok(await page.evaluate(() => window.untouched));
+  assert.equal(await page.locator("#jar").inputValue(), "jar-1l");
+  assert.match(await appVersion(page), /aaaaaaaaaaaa/);
+  await Promise.all([page.waitForEvent("load"), banner(page).locator(".update-reload").click()]);
+  await page.locator("#jar").waitFor();
+  assert.match(await appVersion(page), /bbbbbbbbbbbb/);
+  await page.close();
   await other.close();
   // Observe activation through the origin's cache storage from outside worker scope.
   const probe = await context.newPage();
@@ -93,8 +121,8 @@ try {
   await context.setOffline(true);
   await probe.goto(url);
   await probe.locator("#jar").waitFor();
-  assert.match(await probe.locator('script[src*="app.js"]').getAttribute("src"), /bbbbbbbbbbbb/);
-  console.log("Installability, offline deep links, failed and successful multi-tab updates passed.");
+  assert.match(await appVersion(probe), /bbbbbbbbbbbb/);
+  console.log("Installability, offline deep links, failed updates and the multi-tab reload banner passed.");
 } finally {
   await browser?.close();
   server.close();
