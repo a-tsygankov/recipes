@@ -13,6 +13,7 @@ itself is described in
 | Visitors | D1, table `visitors` | `id`, latest `name`, `key_hash`. The secret keys themselves exist only in visitors' browsers. |
 | Photo records | D1, table `photos` | One row per image, with its `r2_key`. |
 | Photo files | R2 bucket `recipes-comment-photos` | Keys look like `photos/<comment_id>/<photo_id>.webp` (`.jpg` for a JPEG upload). Photos of deleted comments are already gone. |
+| Owner's photos and links | D1, table `owner_media` | The owner's own photos (`kind = 'photo'`, with `r2_key` and `thumb_key`) and saved links (`kind = 'link'`, `url`) per recipe. Deleted items are removed, not soft-deleted. Photo files are in the same bucket under `owner/<slug>/<id>.webp` and `owner/<slug>/<id>-s.webp`. |
 
 `rate_events` is a 24-hour rate-limit log of hashed IPs. Do **not** export it.
 
@@ -33,6 +34,7 @@ Needs nothing but the URL and the token. It produces the bundle below.
    GET <api>/api/admin/export?table=visitors&after=<cursor>&limit=500
    GET <api>/api/admin/export?table=comments&after=<cursor>&limit=500
    GET <api>/api/admin/export?table=photos&after=<cursor>&limit=500
+   GET <api>/api/admin/export?table=owner_media&after=<cursor>&limit=500
    Authorization: Bearer $ADMIN_TOKEN
    → {"rows": [...], "next": "<cursor>" | null}
    ```

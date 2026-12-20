@@ -163,7 +163,7 @@ export function formatDate(iso, lang, now = new Date()) {
 class ApiError extends Error {
   constructor(status, code) { super(code || String(status)); this.status = status; this.code = code; }
 }
-async function call(fetchImpl, url, opts) {
+export async function call(fetchImpl, url, opts) {
   let res;
   // A hanging API must end in the quiet line, not a blank section (a post carries photos: more time).
   const signal = typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(opts?.method === "POST" ? 30000 : 8000) : undefined;
@@ -173,7 +173,7 @@ async function call(fetchImpl, url, opts) {
   if (!res.ok) throw new ApiError(res.status, body?.error);
   return body;
 }
-async function loadConfig(fetchImpl) {
+export async function loadConfig(fetchImpl) {
   try {
     const res = await fetchImpl("./config.json");
     return res.ok ? await res.json() : null;
@@ -209,9 +209,9 @@ async function decode(file) {
     } finally { URL.revokeObjectURL(url); }
   }
 }
-async function preparePhoto(file) {
+export async function preparePhoto(file, max = 1600, limit = MAX_PHOTO) {
   const src = await decode(file);
-  const {width, height} = fitWithin(src.naturalWidth || src.width, src.naturalHeight || src.height);
+  const {width, height} = fitWithin(src.naturalWidth || src.width, src.naturalHeight || src.height, max);
   const canvas = document.createElement("canvas");
   canvas.width = width; canvas.height = height;
   canvas.getContext("2d").drawImage(src, 0, 0, width, height);
@@ -219,13 +219,13 @@ async function preparePhoto(file) {
   // Trust the bytes, not blob.type: some engines (WebKit on Linux) label a blob with the
   // requested type while writing another format, which the Worker then rejects with 415.
   const blob = await encodeUnderLimit((type, q) => new Promise((ok) => canvas.toBlob(ok, type, q))
-    .then(async (b) => b && sniffType(new Uint8Array(await b.slice(0, 12).arrayBuffer())) === type ? b : null));
+    .then(async (b) => b && sniffType(new Uint8Array(await b.slice(0, 12).arrayBuffer())) === type ? b : null), limit);
   return {blob, width, height, url: URL.createObjectURL(blob)};
 }
 
 // --- DOM -----------------------------------------------------------------------
 // Elements are built with textContent only: comment text and names are never parsed as HTML.
-function h(tag, props = {}, ...kids) {
+export function h(tag, props = {}, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(props)) {
     if (v == null || v === false) continue;

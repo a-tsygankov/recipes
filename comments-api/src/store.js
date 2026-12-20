@@ -110,7 +110,7 @@ export async function softDelete(db, commentId, by) {
   return results.map((r) => r.r2_key);
 }
 
-const EXPORT_TABLES = new Set(["visitors", "comments", "photos"]);
+const EXPORT_TABLES = new Set(["visitors", "comments", "photos", "owner_media"]);
 
 export async function exportPage(db, table, after, limit) {
   if (!EXPORT_TABLES.has(table)) throw new Error("exportPage: table not allowed");
