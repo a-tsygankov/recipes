@@ -4,6 +4,7 @@ Bilingual static website containing 30 infusion recipes from the original conver
 
 - Catalogue: `?lang=ru` / `?lang=en`; search both languages and ingredients.
 - Recipe: `?recipe=mandarin&lang=en` (stable, shareable links).
+- Share button next to "All recipes" on each recipe page: opens the system share sheet (phones, Safari, Edge) or copies the link, and shows it to copy by hand if the clipboard is blocked. The link is the current page URL, so it keeps the language and the calculator choices (jar, headspace, units, substitutes, servings).
 - Temperature overview: `?view=temperatures&lang=en`.
 - Exact-temperature matching on each recipe page; expandable tables with individual durations.
 - Each recipe page has a photo gallery (3–5 openly licensed photos of the drink, its ingredients or serving ideas, from Openverse/Flickr and Wikimedia Commons) with author, license and source credited under every image. Photos are stored in `site/photos/` and listed in `site/photos.json`; an original illustration is the fallback.

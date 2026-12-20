@@ -55,8 +55,8 @@ for(const engine of [chromium,webkit]){
    assert.equal(await page.locator(".recipe-safety").getAttribute("open"),null);
    assert.equal(await page.locator("#sous-vide-hint").isVisible(),false);
    // Header switches are 44 px touch targets at every width.
-   const small=await page.locator(".units button,.languages button").evaluateAll(els=>els.map(e=>e.getBoundingClientRect()).filter(r=>r.width<44||r.height<44).length);
-   assert.equal(small,0,"header buttons under 44 px at "+width+"px");
+   const small=await page.locator(".units button,.languages button,#share").evaluateAll(els=>els.map(e=>e.getBoundingClientRect()).filter(r=>r.width<44||r.height<44).length);
+   assert.equal(small,0,"header or share buttons under 44 px at "+width+"px");
    if(width===375){
     // WebKit throws SecurityError after 100 history.replaceState calls in 30 s; the amounts must keep updating anyway.
     const slider=page.locator("#headspace");await slider.focus();await page.keyboard.press("Home");
@@ -306,6 +306,33 @@ for(const engine of [chromium,webkit]){
    assert.equal(await page.locator("#frozen-step").isVisible(),false);
    assert.deepEqual(errors,[]);
    await page.close();
+  }
+  // Share: the system share sheet gets the recipe link; without one the link is copied, or shown to copy by hand.
+  {
+   const page=await newPage({viewport:{width:390,height:900}});
+   await page.addInitScript(()=>{window.__shared=null;navigator.share=d=>{window.__shared=d;return Promise.resolve()}});
+   await page.goto(base+"/?recipe=blueberry&lang=en");
+   await page.locator("#jar").waitFor({state:"visible"});
+   await page.getByRole("button",{name:"Share this recipe"}).click();
+   const shared=await page.waitForFunction(()=>window.__shared).then(h=>h.jsonValue());
+   assert.match(shared.url,/[?&]recipe=blueberry/);assert.match(shared.url,/[?&]lang=en/);assert.match(shared.title,/Infusion Lab$/);
+   await page.close();
+   const copy=await newPage({viewport:{width:390,height:900}});
+   await copy.addInitScript(()=>{window.__copied=null;Object.defineProperty(navigator,"share",{value:undefined});Object.defineProperty(navigator,"clipboard",{value:{writeText:t=>{window.__copied=t;return Promise.resolve()}}})});
+   await copy.goto(base+"/?recipe=vegan-strawberry-milkshake&lang=ru");
+   await copy.locator("#servings").waitFor({state:"visible"});
+   await copy.locator("#share").click();
+   await copy.locator("#share-status").filter({hasText:"Ссылка скопирована"}).waitFor();
+   assert.match(await copy.evaluate(()=>window.__copied),/[?&]recipe=vegan-strawberry-milkshake/);
+   await copy.close();
+   const manual=await newPage({viewport:{width:320,height:900}});
+   await manual.addInitScript(()=>{Object.defineProperty(navigator,"share",{value:undefined});Object.defineProperty(navigator,"clipboard",{value:{writeText:()=>Promise.reject(new Error("denied"))}})});
+   await manual.goto(base+"/?recipe=blueberry&lang=en");
+   await manual.locator("#jar").waitFor({state:"visible"});
+   await manual.locator("#share").click();
+   assert.match(await manual.locator(".share-link").inputValue(),/[?&]recipe=blueberry/);
+   await noScroll(manual,320);
+   await manual.close();
   }
  }finally{await browser.close();await closeCommentServers()}
 }
