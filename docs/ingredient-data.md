@@ -299,7 +299,7 @@ For a long infusion, use **1 bean ≈ 1 tbsp extract**. Extract adds ≈ 35 % al
 | Dill | 86.0 % | 7.3 % | **≈6.6 : 1** | 1 cup sprigs 8.9 g | 3.1 g/tbsp |
 | Rosemary | 67.8 % | 9.3 % | **≈2.8 : 1** | 1.7 g/tbsp | 3.3 g/tbsp |
 
-Tarragon and thyme are not in the table: they use the 3 : 1 rule (tarragon, factor ⅓) and ≈ 0.25 g dried per fresh sprig (thyme, **estimate**).
+Mint and basil rows count leaves, so their factor is grams of dried herb per leaf: mint 0.15 g ÷ 5.5 ≈ **0.027 g**; basil keeps **⅑ g** per 0.5 g leaf, which matches the 1 : 3 volume rule (5–7 leaves ≈ 1 tbsp chopped ≈ 1 tsp dried). Per-fruit dried peel is a fifth of that fruit's fresh zest: lemon 1.2 g, lime 0.8 g, orange 1.4 g, grapefruit 3 g. Tarragon and thyme are not in the table: they use the 3 : 1 rule (tarragon, factor ⅓) and ≈ 0.25 g dried per fresh sprig (thyme, **estimate**).
 
 Volatile aroma losses in drying mean flavour equivalence is lower than dry matter suggests. For basil and mint, dried tastes quite different (hay/tea notes). **Recommendation:** use the 1:3 volume rule, or by weight **basil 8–10:1, mint/dill 5–6:1, rosemary 3:1** (fresh : dried).
 

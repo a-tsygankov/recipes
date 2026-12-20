@@ -75,8 +75,13 @@ test("substitute table", () => {
   assert.deepEqual(pairs("apricot"), [["dried-apricot", 1 / 3, null]]);
   assert.deepEqual(pairs("earl-grey-tea"), [["tea-bag", 0.5, "pc"]]);
   assert.deepEqual(pairs("sour-cherry"), [["sweet-cherry", 1, null]]);
+  // Per fruit: a fifth of that fruit's fresh zest weight, so a lime gives less peel than a grapefruit.
   for (const z of ["lemon-zest", "lime-zest", "orange-zest", "grapefruit-zest"])
-    assert.deepEqual(pairs(z), [["dried-citrus-peel", 0.2, null], ["dried-citrus-peel", 1.2, "g"]]);
+    assert.deepEqual(pairs(z), [["dried-citrus-peel", 0.2, null],
+      ["dried-citrus-peel", Math.round(cat[z].gPerFruit * 0.2 * 10) / 10, "g"]]);
+  // Mint is counted in leaves: the factor is grams of dried mint per leaf (fresh : dried ≈ 5.5 : 1 by weight).
+  assert.deepEqual(pairs("mint"), [["dried-herbs", 0.027, "g"]]);
+  assert.ok(Math.abs(cat.mint.gPerPiece / 0.027 - 5.5) < 0.2);
   assert.deepEqual(cat.basil.alts.map(a => a.factor), [1 / 9]);
 });
 
