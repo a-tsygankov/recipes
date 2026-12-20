@@ -1,0 +1,29 @@
+{
+  "id": 46,
+  "slug": "test-garlic-rice",
+  "type": "dish",
+  "servings": 4,
+  "prepMinutes": 10,
+  "cookMinutes": 25,
+  "tags": [{"ru": "Гарнир", "en": "Side dish"}],
+  "name": {"ru": "Чесночный рис", "en": "Garlic rice"},
+  "icon": "🍚",
+  "color": "#d9b77a",
+  "ingredients": [
+    {"qty": 2, "unit": "cup", "text": {"ru": "{q} риса", "en": "{q} rice"}},
+    {"qty": 4, "unit": "pc", "text": {"ru": "{n} {pl:зубчик|зубчика|зубчиков} чеснока", "en": "{n} garlic {pl:clove|cloves}"}},
+    {"qty": 30, "unit": "g", "text": {"ru": "{q} сливочного масла", "en": "{q} butter"}},
+    {"text": {"ru": "соль по вкусу", "en": "salt to taste"}}
+  ],
+  "steps": {
+    "ru": ["Промойте рис до прозрачной воды.", "Обжарьте чеснок в масле 1 минуту.", "Добавьте рис и воду, варите 20 минут под крышкой."],
+    "en": ["Rinse the rice until the water runs clear.", "Fry the garlic in the butter for 1 minute.", "Add the rice and water and simmer, covered, for 20 minutes."]
+  },
+  "links": [
+    {"url": "https://www.instagram.com/reel/EXAMPLE/", "title": {"ru": "Видео рецепта", "en": "Recipe video"}},
+    {"url": "https://www.youtube.com/watch?v=EXAMPLE"},
+    {"url": "javascript:alert(1)"}
+  ],
+  "source": {"name": {"ru": "ReciMe", "en": "ReciMe"}, "url": "https://recime.app/"},
+  "photoQuery": "garlic rice"
+}

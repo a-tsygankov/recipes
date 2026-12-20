@@ -1,6 +1,6 @@
 import {chromium,webkit} from "playwright";
 import assert from "node:assert/strict";
-import {mkdir} from "node:fs/promises";
+import {mkdir,readFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import {routeComments,closeCommentServers} from "./fixtures/comments-stub.mjs";
 const base=process.env.TEST_BASE_URL||"http://127.0.0.1:8000";
@@ -311,6 +311,50 @@ for(const engine of [chromium,webkit]){
    assert.equal(await page.locator("#frozen-step").isVisible(),false);
    assert.deepEqual(errors,[]);
    await page.close();
+  }
+  // Dishes: the Drinks/Food switch appears only once the catalogue has a dish; the dish page
+  // scales by servings, lists numbered steps and shows only https links.
+  {
+   const plain=await newPage({viewport:{width:390,height:900}});
+   await plain.goto(base+"/?lang=en");
+   await plain.locator("#grid .recipe-card").first().waitFor();
+   assert.equal(await plain.locator(".section-switch").count(),0);
+   await plain.close();
+   const dish=JSON.parse(await readFile(new URL("./fixtures/dish-recipe.json",import.meta.url),"utf8"));
+   for(const width of [320,768]){
+    const page=await newPage({viewport:{width,height:900}});
+    const errors=[];page.on("pageerror",e=>errors.push(e.message));
+    await page.route("**/recipes.json*",async r=>{const res=await r.fetch();const list=await res.json();await r.fulfill({response:res,body:JSON.stringify([...list,dish])})});
+    await page.goto(base+"/?lang=en");
+    await page.locator(".section-switch").waitFor();
+    await page.getByRole("button",{name:"Food",exact:true}).click();
+    assert.equal(await page.locator("#grid .recipe-card").count(),1);
+    assert.equal(await page.locator("#filter").isVisible(),false);
+    assert.equal(await page.locator("#catalog-note").isVisible(),false);
+    assert.match(page.url(),/[?&]section=food/);
+    assert.match(await page.locator("#grid .recipe-card").innerText(),/Side dish[\s\S]*35 min/);
+    await page.getByRole("button",{name:"Drinks",exact:true}).click();
+    assert.equal(await page.locator("#grid .recipe-card").count(),45);
+    await noScroll(page,width);
+    await page.goto(base+"/?recipe=test-garlic-rice&lang=en");
+    await page.locator("#servings").waitFor({state:"visible"});
+    assert.equal(await page.locator(".recipe-steps li").count(),3);
+    assert.equal(await page.locator("[data-ingredient-index='3']").innerText(),"salt to taste");
+    await page.locator("#servings").selectOption("2");
+    assert.equal(await page.locator("[data-ingredient-index='0']").innerText(),"1 cup rice");
+    assert.equal(await page.locator("[data-ingredient-index='1']").innerText(),"2 garlic cloves");
+    const links=await page.locator(".link-card").evaluateAll(a=>a.map(x=>[x.dataset.kind,x.getAttribute("href"),x.getAttribute("rel")]));
+    assert.deepEqual(links.map(l=>l[0]),["instagram","youtube"]);
+    assert.ok(links.every(l=>l[1].startsWith("https://")&&/noopener/.test(l[2])));
+    assert.match(await page.locator(".recipe-source").innerText(),/Source: ReciMe/);
+    await page.locator("#ru").click();
+    assert.equal(await page.locator("[data-ingredient-index='1']").innerText(),"2 зубчика чеснока");
+    assert.match(await page.locator(".link-card").first().innerText(),/Смотреть в Instagram/);
+    await noScroll(page,width);
+    await assertWholeLabels(page);
+    assert.deepEqual(errors,[]);
+    await page.close();
+   }
   }
   // Share: the system share sheet gets the recipe link; without one the link is copied, or shown to copy by hand.
   {

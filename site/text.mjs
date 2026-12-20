@@ -52,11 +52,17 @@ function fill(template, q, num, n, lang) {
     });
 }
 
+// A row may have no catalogue id (imported dishes: "{q} chicken thighs"); it keeps its own
+// template, its counted units read as plain numbers ({n}), and a row without qty is text only.
 export function rowLabel(resolved, row, cat, {lang = "en", system = "metric"} = {}) {
   const ing = cat[resolved.id] ?? {};
+  if (resolved.qty == null) {
+    const own = row.text?.[lang] ?? row.text?.en ?? "";
+    return own.replace(/\{[qn]\}\s*/g, "").trim();
+  }
   const full = formatAmount({qty: resolved.qty, unit: resolved.unit, ing, form: resolved.form,
     role: row.role, system, lang});
-  const countedByUnit = ing.measure === "count" && COUNT_UNITS.includes(resolved.unit);
+  const countedByUnit = (ing.measure === "count" || !cat[resolved.id]) && COUNT_UNITS.includes(resolved.unit);
   const num = countedByUnit ? full.replace(UNIT_TAIL, "") : full;
   const n = shownNumber(num);
   // A substitute may bring its own template ("{q} pitted sweet cherries"); otherwise it drops the row's.

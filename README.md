@@ -7,6 +7,7 @@ Bilingual static website containing 30 infusion recipes from the original conver
 - A link to a recipe that the visitor's cached (offline) release does not have yet loads the newest release and opens the recipe, instead of saying "Recipe not found".
 - Share button next to "All recipes" on each recipe page: opens the system share sheet (phones, Safari, Edge) or copies the link, and shows it to copy by hand if the clipboard is blocked. The link is the current page URL, so it keeps the language and the calculator choices (jar, headspace, units, substitutes, servings).
 - Temperature overview: `?view=temperatures&lang=en`.
+- Food: regular dishes (`type: "dish"`) appear under a Drinks/Food switch (`?section=food`) once the first one is added; they scale by servings and list numbered steps. Any recipe can carry saved links (Instagram, TikTok, YouTube, web pages) shown as "Watch on …" cards, and a source credit. See [docs/adding-recipes.md](docs/adding-recipes.md#dishes-regular-food-recipes).
 - Exact-temperature matching on each recipe page; expandable tables with individual durations.
 - Each recipe page has a photo gallery (3–5 openly licensed photos of the drink, its ingredients or serving ideas, from Openverse/Flickr and Wikimedia Commons) with author, license and source credited under every image. Photos are stored in `site/photos/` and listed in `site/photos.json`; an original illustration is the fallback.
 
@@ -47,7 +48,7 @@ The recipe shows preparation, a choice of infusion method, and finishing separat
 
 ## Tests
 - Data and markup (Python): `scripts/test_catalogue.py`, `scripts/test_styles.py`, `scripts/test_icons.py`.
-- Modules (Node): `node --test scripts/test_jar.mjs scripts/test_units.mjs scripts/test_ingredients.mjs scripts/test_text.mjs scripts/test_recipes_text.mjs scripts/test_fill.mjs scripts/test_prefs.mjs scripts/test_jar_view.mjs scripts/test_comments.mjs`.
+- Modules (Node): `node --test scripts/test_jar.mjs scripts/test_units.mjs scripts/test_ingredients.mjs scripts/test_text.mjs scripts/test_recipes_text.mjs scripts/test_fill.mjs scripts/test_prefs.mjs scripts/test_jar_view.mjs scripts/test_comments.mjs scripts/test_dish.mjs`.
 - Comments API (Node): `node --test comments-api/test/*.test.mjs`.
 - UI (Playwright, CI only; deploy waits for it): `scripts/test_ui.mjs` (also the comments block, against the stub `scripts/fixtures/comments-stub.mjs`) checks Chromium and WebKit at 320, 375, 390, 430, 480, 768 and 1280px (jar select, headspace including a long slider drag, jar dialog, units, 44px header buttons, substitutes, fresh/frozen, vegan badge, remembered choices, legacy links, whole words) and uploads screenshots; `scripts/test_pwa.mjs` checks the versioned Pages build at its project subpath across two deployments, including offline use.
 

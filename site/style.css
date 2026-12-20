@@ -224,3 +224,21 @@ html.admin-mode .brand::after{content:"admin";margin-left:8px;padding:2px 6px;bo
 @media (max-width:520px){.awake-btn{padding:8px 13px}.awake-btn span+span{display:none}}
 @media (max-width:700px){th,td:first-child,td:last-child{white-space:normal}th,td{padding:10px 8px}.table-thumb{width:32px;height:32px}.table-recipe{gap:10px}}@media (max-width:380px){#share>span{display:none}}
 @media (max-width:480px){.table-group{padding:14px 10px}th{letter-spacing:0}th,td{padding:10px 6px}.table-thumb{width:28px;height:28px}.table-recipe{gap:8px}}
+/* Drinks / Food switch (shown once the catalogue has dishes), saved links and dish steps. */
+.section-switch{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px;background:var(--paper)}
+.section-switch button{border:0;border-radius:9px;background:transparent;min-height:38px;min-width:44px;padding:6px 12px;font-weight:700;white-space:nowrap}
+.section-switch button[aria-pressed=true]{background:var(--green);color:white}
+.controls select[hidden]{display:none}
+.links-panel{margin:0 0 24px}
+.link-list{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.link-list li{padding:0}
+.link-card{display:flex;flex-direction:column;gap:2px;min-height:44px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit;background:#fbf7f0}
+.link-card:hover{border-color:#aa9e8b}
+.link-kind{font-weight:700;color:var(--green)}
+.link-card[data-kind=instagram] .link-kind{color:#a1356e}
+.link-card[data-kind=youtube] .link-kind{color:#b3261e}
+.link-title{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.recipe-source{margin:12px 0 0}
+.recipe-steps{padding-left:24px}
+.recipe-steps li{padding:6px 0}
+.note[hidden]{display:none}
