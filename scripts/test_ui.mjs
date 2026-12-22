@@ -8,7 +8,7 @@ await mkdir("ui-test-artifacts",{recursive:true});
 
 async function assertWholeLabels(page){
  const failures=await page.evaluate(()=>{
-   const selectors=[".ingredients-heading h2","#jar",".headspace-row label",".headspace-row output",".headspace-marks span",".jar-lines p",".recipe-heading h1",".stat strong",".stat span",".calculator-help summary",".compatible summary",".method-option h3",".recipe-page .ingredient-check span",".ingredient-icon",".units button",".languages button",".vegan-badge",".vegan-hint",".segmented button",".alt-note"];
+   const selectors=[".ingredients-heading h2","#jar",".headspace-row label",".headspace-row output",".headspace-marks span",".jar-lines p",".recipe-heading h1",".stat strong",".stat span",".calculator-help summary",".compatible summary",".method-option h3",".recipe-page .ingredient-check span",".ingredient-icon",".units button",".languages button",".vegan-badge",".vegan-hint",".segmented button",".alt-note",".bitter-hint",".bitter-legend"];
    const errors=[];
    for(const el of document.querySelectorAll(selectors.join(","))){
      if(!el.getClientRects().length)continue;
@@ -286,6 +286,28 @@ for(const engine of [chromium,webkit]){
    await page.goto(base+"/?recipe=horseradish&ml=1000&vegan=1&lang=ru");
    await page.locator("#jar").waitFor({state:"visible"});
    assert.doesNotMatch(page.url(),/[?&](ml|vegan)=/);
+   // Bitterness marker: a tap opens the hint inside the screen, Esc or a tap elsewhere closes it, a substitute has its own.
+   await page.goto(base+"/?recipe=blueberry&lang=ru");
+   await page.locator("#jar").waitFor({state:"visible"});
+   assert.equal(await page.locator("[data-row='blueberry'] .bitter-mark").isVisible(),false);
+   assert.equal(await page.locator("#bitter-legend").isVisible(),true);
+   const mark=page.locator("[data-row='lemon-zest'] .bitter-mark"),hint=page.locator("[data-row='lemon-zest'] .bitter-hint");
+   const size=await mark.boundingBox();assert.ok(size.width>=44&&size.height>=44,"bitter mark under 44 px at "+width+"px");
+   assert.equal(await hint.isVisible(),false);
+   await mark.click();
+   assert.equal(await mark.getAttribute("aria-expanded"),"true");
+   assert.match(await hint.innerText(),/Может горчить\s+Через неделю/);
+   const hb=await hint.boundingBox();assert.ok(hb.x>=0&&hb.x+hb.width<=width,"bitter hint clipped at "+width+"px");
+   await noScroll(page,width);
+   await page.keyboard.press("Escape");
+   assert.equal(await hint.isVisible(),false);
+   await mark.click();
+   await page.locator(".ingredients-heading h2").click();
+   assert.equal(await hint.isVisible(),false);
+   await page.locator("select[data-alt='lemon-zest']").selectOption("dried-citrus-peel");
+   await mark.click();
+   assert.match(await hint.innerText(),/раньше свежей цедры[\s\S]*sous vide[\s\S]*3–4 ч/);
+   await page.locator("select[data-alt='lemon-zest']").selectOption("");
    // Fresh/frozen: the frozen-berry step follows the chosen form and is remembered.
    await page.goto(base+"/?recipe=blueberry&lang=ru");
    await page.locator("#jar").waitFor({state:"visible"});

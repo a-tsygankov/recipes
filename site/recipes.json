@@ -198,7 +198,7 @@
       {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
       {"id": "pine-nut", "qty": [40, 50], "unit": "g", "text": {"ru": "{q} кедровых орехов в скорлупе", "en": "{q} in-shell Siberian pine nuts"}},
       {"id": "sugar", "qty": [10, 20], "unit": "g"},
-      {"id": "orange-zest", "qty": 1, "unit": "strip", "measure": "taste", "alts": [{"to": "dried-citrus-peel", "factor": 0.2, "unit": "g", "note": {"ru": "Сушёная цедра горчит сильнее; вместо кусочка свежей хватит щепотки сушёной (около 0,2 г).", "en": "Dried peel is more bitter; a pinch of it (about 0.2 g) replaces a small piece of fresh zest."}}], "text": {"ru": "кусочек апельсиновой цедры", "en": "small piece of orange zest"}}
+      {"id": "orange-zest", "qty": 1, "unit": "strip", "measure": "taste", "alts": [{"to": "dried-citrus-peel", "factor": 0.2, "unit": "g", "note": {"ru": "Сушёная цедра горчит сильнее; вместо кусочка свежей хватит щепотки сушёной (около 0,2 г).", "en": "Dried peel is more bitter; a pinch of it (about 0.2 g) replaces a small piece of fresh zest."}}], "text": {"ru": "кусочек апельсиновой цедры", "en": "small piece of orange zest"}, "bitter": {"ru": "Через 1–2 недели. Орехи могут настаиваться дальше, а цедру лучше вынуть.", "en": "After 1–2 weeks. The nuts can stay longer, but take the zest out."}}
     ],
     "prep": {
       "ru": "Промойте орехи горячей водой, остудите, добавьте {orange-zest:acc}, сахар и водку.",
@@ -256,7 +256,7 @@
     },
     "ingredients": [
       {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
-      {"id": "coffee-beans", "qty": [25, 30], "unit": "g"},
+      {"id": "coffee-beans", "qty": [25, 30], "unit": "g", "bitter": {"ru": "Обычно с пятого дня. Дальше пробуйте каждый день, 10 дней это предел.", "en": "Usually from day 5. Taste daily after that and stop at 10 days."}},
       {"id": "vanilla-pod", "qty": 0.5, "unit": "pod"},
       {"id": "sugar", "qty": [50, 100], "unit": "g"}
     ],
@@ -346,7 +346,7 @@
     "ingredients": [
       {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
       {"id": "apple", "qty": [2, 3], "unit": "pc"},
-      {"id": "cinnamon-stick", "qty": 1, "unit": "stick"},
+      {"id": "cinnamon-stick", "qty": 1, "unit": "stick", "bitter": {"ru": "Обычно через неделю. Яблоки оставьте, а палочку выньте, когда аромата достаточно.", "en": "Usually after a week. Leave the apples in, but take the stick out once there is enough aroma."}},
       {"id": "brown-sugar", "qty": [30, 50], "unit": "g"},
       {"id": "vanilla-pod", "qty": 0.5, "unit": "pod"}
     ],
@@ -378,7 +378,7 @@
       {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
       {"id": "plum", "qty": 300, "unit": "g", "text": {"ru": "{q} слив", "en": "{q} plums"}},
       {"id": "sugar", "qty": [50, 80], "unit": "g"},
-      {"id": "clove", "qty": 1, "unit": "pc", "optional": true, "text": {"ru": "{n} {pl:бутон|бутона|бутонов} гвоздики (опционально)", "en": "{n} {pl:clove|cloves} (optional)"}}
+      {"id": "clove", "qty": 1, "unit": "pc", "optional": true, "text": {"ru": "{n} {pl:бутон|бутона|бутонов} гвоздики (опционально)", "en": "{n} {pl:clove|cloves} (optional)"}, "bitter": {"ru": "Через 1–2 недели. Сливы могут настаиваться дальше, а гвоздику лучше вынуть.", "en": "After 1–2 weeks. The plums can stay longer, but take the clove out."}}
     ],
     "prep": {
       "ru": "Разрежьте сливы и удалите косточки. Добавьте сахар, специи и водку.",
@@ -438,7 +438,7 @@
     "ingredients": [
       {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
       {"id": "strawberry", "qty": [250, 300], "unit": "g"},
-      {"id": "basil", "qty": [5, 7], "unit": "leaf"},
+      {"id": "basil", "qty": [5, 7], "unit": "leaf", "bitter": {"ru": "Обычно через 2–3 дня. Поэтому базилик настаивают отдельно от клубники.", "en": "Usually after 2–3 days. That is why basil is infused apart from the strawberries."}},
       {"id": "sugar", "qty": [40, 60], "unit": "g"},
       {"id": "lime-zest", "qty": 1, "unit": "strip", "measure": "taste", "alts": [{"to": "dried-citrus-peel", "factor": 0.2, "unit": "g", "note": {"ru": "Сушёная цедра горчит сильнее; вместо кусочка свежей хватит щепотки сушёной (около 0,2 г).", "en": "Dried peel is more bitter; a pinch of it (about 0.2 g) replaces a small piece of fresh zest."}}], "text": {"ru": "немного цедры лайма", "en": "small amount of lime zest"}}
     ],
@@ -530,7 +530,7 @@
     },
     "ingredients": [
       {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
-      {"id": "oak-chips", "qty": [3, 5], "unit": "g", "text": {"ru": "{q} пищевой дубовой щепы средней обжарки", "en": "{q} food-grade medium-toast oak chips"}},
+      {"id": "oak-chips", "qty": [3, 5], "unit": "g", "text": {"ru": "{q} пищевой дубовой щепы средней обжарки", "en": "{q} food-grade medium-toast oak chips"}, "bitter": {"ru": "Обычно после двух недель. До шестой недели дотягивайте, только если вкус ещё мягкий: пробуйте каждые 2–3 дня.", "en": "Usually after two weeks. Go on to week six only while the taste is still soft: check every 2–3 days."}},
       {"id": "prune", "qty": 15, "unit": "g"},
       {"id": "caramelized-sugar", "qty": [5, 10], "unit": "g", "text": {"ru": "{q} карамелизированного сахара", "en": "{q} caramelized sugar"}},
       {"id": "vanilla-pod", "qty": 0.25, "unit": "pod", "measure": "taste", "text": {"ru": "кусочек ванили", "en": "small piece of vanilla"}}
@@ -597,7 +597,7 @@
       {"id": "orange-zest", "qty": 0.5, "unit": "pc", "text": {"ru": "Цедра {n} {pl:апельсина|апельсинов|апельсинов|апельсина}", "en": "Zest of {n} {pl:orange|oranges}"}},
       {"id": "lemon-zest", "qty": 0.5, "unit": "pc", "text": {"ru": "цедра {n} {pl:лимона|лимонов|лимонов|лимона}", "en": "zest of {n} {pl:lemon|lemons}"}},
       {"id": "dried-ginger", "qty": 5, "unit": "g"},
-      {"id": "cinnamon-stick", "qty": 0.5, "unit": "stick"},
+      {"id": "cinnamon-stick", "qty": 0.5, "unit": "stick", "bitter": {"ru": "Обычно через неделю. Остальные пряности могут настаиваться дальше, а корицу лучше вынуть.", "en": "Usually after a week. The other spices can stay longer, but take the cinnamon out."}},
       {"id": "star-anise", "qty": 0.5, "unit": "pc", "text": {"ru": "{n} {pl:звёздочка|звёздочки|звёздочек} пищевого бадьяна", "en": "{n} food-grade star anise"}},
       {"id": "cardamom", "qty": 2, "unit": "pc"},
       {"id": "clove", "qty": 2, "unit": "pc"},
@@ -665,7 +665,7 @@
       {"id": "apricot", "qty": 300, "unit": "g", "text": {"ru": "{q} свежих абрикосов", "en": "{q} fresh apricots"}},
       {"id": "sugar", "qty": [40, 60], "unit": "g"},
       {"id": "vanilla-pod", "qty": 0.5, "unit": "pod"},
-      {"id": "orange-zest", "qty": 0.25, "unit": "pc", "text": {"ru": "цедра {n} {pl:апельсина|апельсинов|апельсинов|апельсина}", "en": "zest of {n} {pl:orange|oranges}"}}
+      {"id": "orange-zest", "qty": 0.25, "unit": "pc", "text": {"ru": "цедра {n} {pl:апельсина|апельсинов|апельсинов|апельсина}", "en": "zest of {n} {pl:orange|oranges}"}, "bitter": {"ru": "Через 1–2 недели. Абрикосы могут настаиваться дальше, а цедру лучше вынуть.", "en": "After 1–2 weeks. The apricots can stay longer, but take the zest out."}}
     ],
     "prep": {
       "ru": "{apricot|Удалите косточки и нарежьте абрикосы}. {vanilla-pod|Добавьте ваниль}, сахар, {orange-zest:acc} и водку. Часть водки можно заменить бренди.",
@@ -726,7 +726,7 @@
     "ingredients": [
       {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
       {"id": "blueberry", "qty": 250, "unit": "g"},
-      {"id": "earl-grey-tea", "qty": [2, 3], "unit": "g", "text": {"ru": "{q} Earl Grey", "en": "{q} Earl Grey tea"}},
+      {"id": "earl-grey-tea", "qty": [2, 3], "unit": "g", "text": {"ru": "{q} Earl Grey", "en": "{q} Earl Grey tea"}, "bitter": {"ru": "Через 30 минут. Чай настаивают отдельно, 15–30 минут, а не вместе с ягодами.", "en": "After 30 minutes. The tea is infused separately for 15–30 minutes, not with the berries."}},
       {"id": "sugar", "qty": [30, 50], "unit": "g"},
       {"id": "lemon-zest", "qty": 0.25, "unit": "pc", "text": {"ru": "цедра {n} {pl:лимона|лимонов|лимонов|лимона}", "en": "zest of {n} {pl:lemon|lemons}"}}
     ],
@@ -758,7 +758,7 @@
       {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
       {"id": "pomegranate", "qty": [250, 300], "unit": "g"},
       {"id": "sugar", "qty": [40, 60], "unit": "g"},
-      {"id": "cinnamon-stick", "qty": 0.5, "unit": "stick"},
+      {"id": "cinnamon-stick", "qty": 0.5, "unit": "stick", "bitter": {"ru": "Обычно через неделю. Гранат оставьте, а палочку лучше вынуть.", "en": "Usually after a week. Leave the pomegranate in, but take the stick out."}},
       {"id": "lemon-zest", "qty": 0.25, "unit": "pc", "text": {"ru": "цедра {n} {pl:лимона|лимонов|лимонов|лимона}", "en": "zest of {n} {pl:lemon|lemons}"}}
     ],
     "prep": {
@@ -789,7 +789,7 @@
       {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
       {"id": "quince", "qty": [250, 300], "unit": "g"},
       {"id": "sugar", "qty": [50, 80], "unit": "g"},
-      {"id": "rose-petals", "qty": [1, 2], "unit": "g", "optional": true, "text": {"ru": "{q} пищевых лепестков розы (опционально)", "en": "{q} edible dried rose petals (optional)"}},
+      {"id": "rose-petals", "qty": [1, 2], "unit": "g", "optional": true, "text": {"ru": "{q} пищевых лепестков розы (опционально)", "en": "{q} edible dried rose petals (optional)"}, "bitter": {"ru": "Обычно через 2 дня. Айва настаивается месяцами, поэтому лепестки добавьте в последние два дня.", "en": "Usually after 2 days. Quince infuses for months, so add the petals for the last two days."}},
       {"id": "vanilla-pod", "qty": 0.5, "unit": "pod"}
     ],
     "prep": {
@@ -852,7 +852,7 @@
       {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
       {"id": "grapefruit-zest", "qty": 1, "unit": "pc", "text": {"ru": "Цедра {n} {pl:розового грейпфрута|розовых грейпфрутов|розовых грейпфрутов|розового грейпфрута}", "en": "Zest of {n} {pl:pink grapefruit|pink grapefruits}"}},
       {"id": "grapefruit-pulp", "qty": 100, "unit": "g", "text": {"ru": "{q} мякоти", "en": "{q} peeled pulp"}},
-      {"id": "rosemary", "qty": 1, "unit": "sprig", "text": {"ru": "{n} {pl:маленькая веточка|маленькие веточки|маленьких веточек|маленькой веточки} розмарина", "en": "{n} small rosemary {pl:sprig|sprigs}"}},
+      {"id": "rosemary", "qty": 1, "unit": "sprig", "text": {"ru": "{n} {pl:маленькая веточка|маленькие веточки|маленьких веточек|маленькой веточки} розмарина", "en": "{n} small rosemary {pl:sprig|sprigs}"}, "bitter": {"ru": "Обычно через 3–5 дней. Поэтому розмарин настаивают отдельно и добавляют по вкусу.", "en": "Usually after 3–5 days. That is why rosemary is infused separately and added to taste."}},
       {"id": "sugar", "qty": [10, 30], "unit": "g"}
     ],
     "prep": {
@@ -987,7 +987,7 @@
       {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
       {"id": "blueberry", "qty": 300, "unit": "g", "text": {"ru": "{q} черники или голубики", "en": "{q} blueberries or bilberries"}},
       {"id": "sugar", "qty": [50, 80], "unit": "g"},
-      {"id": "lemon-zest", "qty": 1, "unit": "strip", "measure": "taste", "alts": [{"to": "dried-citrus-peel", "factor": 0.2, "unit": "g", "note": {"ru": "Сушёная цедра горчит сильнее; вместо кусочка свежей хватит щепотки сушёной (около 0,2 г).", "en": "Dried peel is more bitter; a pinch of it (about 0.2 g) replaces a small piece of fresh zest."}}], "text": {"ru": "полоска лимонной цедры", "en": "strip of lemon zest"}}
+      {"id": "lemon-zest", "qty": 1, "unit": "strip", "measure": "taste", "alts": [{"to": "dried-citrus-peel", "factor": 0.2, "unit": "g", "note": {"ru": "Сушёная цедра горчит сильнее; вместо кусочка свежей хватит щепотки сушёной (около 0,2 г).", "en": "Dried peel is more bitter; a pinch of it (about 0.2 g) replaces a small piece of fresh zest."}}], "text": {"ru": "полоска лимонной цедры", "en": "strip of lemon zest"}, "bitter": {"ru": "Через неделю. Черника настаивается дольше, а цедру выньте.", "en": "After a week. The blueberries infuse longer, but take the zest out."}}
     ],
     "prep": {
       "ru": "Переберите и промойте ягоды, обсушите. Слегка разомните их: кожица плотная и без этого отдаёт цвет медленно. Добавьте сахар, {lemon-zest:acc} и водку. При обычном настаивании встряхивайте банку раз в 2–3 дня. {lemon-zest:acc} уберите через неделю, чтобы не появилась горечь.",
@@ -1045,9 +1045,9 @@
     },
     "ingredients": [
       {"id": "vodka", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} водки (40%)", "en": "{q} vodka (40% ABV)"}},
-      {"id": "anise-seed", "qty": [1, 2], "unit": "tsp"},
-      {"id": "star-anise", "qty": 2, "unit": "pc"},
-      {"id": "caraway-seed", "qty": 1, "unit": "tsp"}
+      {"id": "anise-seed", "qty": [1, 2], "unit": "tsp", "bitter": {"ru": "Обычно после двух недель. Процедите на 14–15-й день.", "en": "Usually after two weeks. Strain on day 14 or 15."}},
+      {"id": "star-anise", "qty": 2, "unit": "pc", "bitter": {"ru": "Обычно после двух недель. Процедите на 14–15-й день.", "en": "Usually after two weeks. Strain on day 14 or 15."}},
+      {"id": "caraway-seed", "qty": 1, "unit": "tsp", "bitter": {"ru": "Обычно после 10 дней. С этого срока пробуйте каждый день и процедите не позже 15-го дня.", "en": "Usually after 10 days. Taste daily from then on and strain by day 15."}}
     ],
     "prep": {
       "ru": "Слегка разотрите анис и тмин в ступке, добавьте бадьян и залейте водкой. Встряхивайте раз в 2–3 дня. Процеживая, специи не отжимайте. Сахар не нужен; охлаждённая настойка может слегка помутнеть от анисового масла, это нормально.",
@@ -1337,7 +1337,7 @@
     },
     "ingredients": [
       {"id": "gin", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} сухого джина (London Dry)", "en": "{q} London dry gin"}},
-      {"id": "earl-grey-tea", "qty": [6, 8], "unit": "g", "alts": [{"to": "tea-bag", "factor": 0.35, "note": {"ru": "Пакетик весит около 2 г, чай в нём мельче и быстрее горчит, поэтому пакетиков меньше и настаивать 30–45 минут, а не 1,5–2 часа.", "en": "A bag holds about 2 g of finer tea that turns bitter sooner, so use fewer bags and steep for 30–45 minutes, not 1½–2 hours."}, "prep": {"ru": "залейте чайные пакетики джином и настаивайте 30–45 минут", "en": "cover the tea bags with gin and steep for 30–45 minutes"}}], "text": {"ru": "{q} листового чая Earl Grey", "en": "{q} loose-leaf Earl Grey tea"}}
+      {"id": "earl-grey-tea", "qty": [6, 8], "unit": "g", "alts": [{"to": "tea-bag", "factor": 0.35, "note": {"ru": "Пакетик весит около 2 г, чай в нём мельче и быстрее горчит, поэтому пакетиков меньше и настаивать 30–45 минут, а не 1,5–2 часа.", "en": "A bag holds about 2 g of finer tea that turns bitter sooner, so use fewer bags and steep for 30–45 minutes, not 1½–2 hours."}, "prep": {"ru": "залейте чайные пакетики джином и настаивайте 30–45 минут", "en": "cover the tea bags with gin and steep for 30–45 minutes"}}], "text": {"ru": "{q} листового чая Earl Grey", "en": "{q} loose-leaf Earl Grey tea"}, "bitter": {"ru": "Через 2 часа при комнатной температуре, при sous vide через 30 минут.", "en": "After 2 hours at room temperature, or 30 minutes sous vide."}}
     ],
     "prep": {
       "ru": "{earl-grey-tea|Залейте чай джином и настаивайте 1,5–2 часа} при комнатной температуре, пробуя каждые 20–30 минут. Как только почувствуете бергамот и лёгкую терпкость, сразу процедите через сито с бумажным кофейным фильтром: если передержать, появится горечь. Сахар не нужен: это основа для мартини и джин-тоника.",

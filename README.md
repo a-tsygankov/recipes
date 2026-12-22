@@ -37,6 +37,9 @@ A header switch next to RU/EN toggles g/ml, US (fl oz for vodka, oz/lb for fruit
 ## Substitutes and fresh/frozen
 Rows with substitutes have a compact select ("as written" first, then the substitutes, e.g. agave or maple syrup or sugar for honey, bottled juice for fresh lemon juice, vanilla extract for a pod, sweet for sour cherries). A substitute converts its own row (maple syrup is 1.4 × the honey by weight; extract is measured in tablespoons), shows a short note under the row, renames it in the preparation text and recomputes the jar fill. Rows with berries or cherries that also come frozen have a fresh/frozen switch; choosing frozen adds the "Frozen berries" step to the instructions. A row whose text fixes the form (the milkshake's frozen strawberries) has no switch. Substitutes and forms: `site/subs.mjs`; labels and preparation text: `site/text.mjs`.
 
+## Bitterness marker
+Ingredients that can turn an infusion bitter (zest, tea, herbs, spices, wood, coffee, stones, cores) carry a drop mark. Hover, tap or keyboard opens a hint with when it happens and how to avoid it; a recipe can word its own timing, and a substitute shows its own hint. Data: `bitter` in `site/ingredients.json` and on recipe rows; logic: `site/bitter.mjs`; rules for new recipes: [docs/adding-recipes.md](docs/adding-recipes.md#bitterness).
+
 ## Vegan badge
 The Ingredients heading shows "Vegan" when every row is vegan as written, or "Can be vegan" with a hint naming the row to swap (honey) when every non-vegan row has a vegan substitute; after the swap the badge reads "Vegan". The status is derived from the ingredient data, not stored per recipe. Vodka and sugar count as vegan; the calculator help suggests beet sugar to those who avoid bone-char refined sugar.
 
@@ -48,7 +51,7 @@ The recipe shows preparation, a choice of infusion method, and finishing separat
 
 ## Tests
 - Data and markup (Python): `scripts/test_catalogue.py`, `scripts/test_styles.py`, `scripts/test_icons.py`.
-- Modules (Node): `node --test scripts/test_jar.mjs scripts/test_units.mjs scripts/test_ingredients.mjs scripts/test_text.mjs scripts/test_recipes_text.mjs scripts/test_fill.mjs scripts/test_prefs.mjs scripts/test_jar_view.mjs scripts/test_comments.mjs scripts/test_dish.mjs scripts/test_owner_media.mjs`.
+- Modules (Node): `node --test scripts/test_jar.mjs scripts/test_units.mjs scripts/test_ingredients.mjs scripts/test_text.mjs scripts/test_recipes_text.mjs scripts/test_fill.mjs scripts/test_prefs.mjs scripts/test_jar_view.mjs scripts/test_comments.mjs scripts/test_dish.mjs scripts/test_owner_media.mjs scripts/test_bitter.mjs`.
 - Comments API (Node): `node --test comments-api/test/*.test.mjs`.
 - UI (Playwright, CI only; deploy waits for it): `scripts/test_ui.mjs` (also the comments block, against the stub `scripts/fixtures/comments-stub.mjs`) checks Chromium and WebKit at 320, 375, 390, 430, 480, 768 and 1280px (jar select, headspace including a long slider drag, jar dialog, units, 44px header buttons, substitutes, fresh/frozen, vegan badge, remembered choices, legacy links, whole words) and uploads screenshots; `scripts/test_pwa.mjs` checks the versioned Pages build at its project subpath across two deployments, including offline use.
 
