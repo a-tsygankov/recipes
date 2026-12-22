@@ -379,3 +379,38 @@ Volatile aroma losses in drying mean flavour equivalence is lower than dry matte
 - Sucrose apparent specific volume: Pharm Sci 2018 (ps.tbzmed.ac.ir PHARM_4039)
 - True Lemon: Sam's Club, Publix, truecitrus.com listings
 - Engineering ToolBox ethanol–water densities; OIML R22 / OIV tables; Canadian Alcoholometric Laboratory Table 1996
+
+---
+
+## Bitterness
+
+When an ingredient turns an infusion bitter (`bitter` in `site/ingredients.json`). Research date: 2026-12-22. "Limit" is `bitter.days` at room temperature; "prep" means it depends on preparation, not time. Published times vary widely and mostly give how long to infuse, not when bitterness starts, so treat the limits as a prompt to taste. Every ingredient not listed is `false`.
+
+| Ingredients | Limit | Basis |
+|---|---|---|
+| `mandarin` | 7 days | Recipe 1 (5–7 days, warns about pith) |
+| `lemon-zest`, `lime-zest`, `orange-zest`, `grapefruit-zest` | 14 days | Sources: limoncello zest steeps 1 week ([ATK](https://www.americastestkitchen.com/recipes/13466-limoncello)) to 2–4 weeks ([Tasting Table](https://www.tastingtable.com/688494/limoncello-recipe)), which blames pith, not time. The two-week limit is an estimate within that range; recipe 32 removes zest after a week |
+| `dried-citrus-peel` | 7 days | Estimate: half of fresh zest |
+| `earl-grey-tea` | 2 h | Recipes 24 (15–30 min) and 44 (1.5–2 h); green tea in vodka 3–6 h, more tannin with time ([Alcohol Professor](https://alcoholprofessor.com/blog-posts/how-to-infuse-vodka)) |
+| `tea-bag` | 1 h | Substitute note of `earl-grey-tea` (30–45 min) |
+| `coffee-beans` | 5 days | Source: about 3 days, too strong by day 5 ([Art of Manliness](https://www.artofmanliness.com/culture/food-drink/how-to-make-diy-infused-vodka/)); recipe 9 runs 5–10 days |
+| `cacao-nibs` | 14 days | Mixed: a home brewer reports astringency past 4–5 days, another none after two weeks ([AHA forum](https://forum.homebrewersassociation.org/t/cacao-nibs-and-vodka/26621)). Set to recipe 27's upper limit |
+| `oak-chips` | 14 days | Source: taste every 2–3 days after the first week, over-oaking is tannic and permanent ([oak chips guide](https://aging-whiskey-with-oak-chips.pages.dev/)); two weeks is an estimate |
+| `walnut-membrane` | 5 days | Recipe 36 (3–5 days). Other recipes run 5–14 days ([drinkings.ru](https://drinkings.ru/nastoiki/na-peregorodkah-greczkogo-oreha.html)) |
+| `mint` | 4 days | Sources: herbs about 2 days ([Alcohol Professor](https://alcoholprofessor.com/blog-posts/how-to-infuse-vodka)) or 3–7 days ([Eat Healthy 365](https://eathealthy365.com/how-to-properly-infuse-vodka/)); mint and dill follow recipes 16 and 29 |
+| `basil`, `dill` | 3 days | Sources: herbs about 2 days ([Alcohol Professor](https://alcoholprofessor.com/blog-posts/how-to-infuse-vodka)) or 3–7 days ([Eat Healthy 365](https://eathealthy365.com/how-to-properly-infuse-vodka/)); mint and dill follow recipes 16 and 29 |
+| `rosemary` | 5 days | Source: about 5 days ([A Nerd Cooks](https://anerdcooks.com/rosemary-infused-vodka/)); recipe 28 (3–5 days) |
+| `tarragon` | 5 days | Recipe 37 |
+| `thyme` | 14 days | Recipe 39 (bitter past two weeks) |
+| `caraway-seed` | 10 days | Recipe 35 (7–10 days, harsh when overdone) |
+| `dried-herbs` | 3 days | Estimate: sooner than fresh herbs |
+| `rose-petals` | 2 days | Source: 36–48 h ([Wild Food UK](https://www.wildfooduk.com/wild-food-recipes/rose-petal-vodka/)); the bitter white base is general knowledge |
+| `cinnamon-stick` | 7 days | Source: 3–5 days, over-infused spices turn bitter ([The Spice House](https://www.thespicehouse.com/blogs/news/how-to-make-infused-spirits)); a week is an estimate |
+| `clove`, `star-anise`, `cardamom`, `allspice`, `coriander-seed`, `fennel-seed`, `anise-seed` | 14 days | Estimate from the recipes' 10–15 days; hard spices can take up to a month ([Eat Healthy 365](https://eathealthy365.com/how-to-properly-infuse-vodka/)), but over-infused spices turn bitter ([The Spice House](https://www.thespicehouse.com/blogs/news/how-to-make-infused-spirits)) |
+| `juniper` | 3 days | Source: 24 h plus 12–24 h with the other botanicals, bitter past about 48 h ([Cocktail Society](https://cocktail-society.com/spirits/how-to-make-gin-at-home/)); recipe 19 (2–3 days) |
+| `butterfly-pea-flower` | 3 h | Recipe 45 (2–3 h) |
+| `blackberry` | 90 days | Recipe 33 (2–3 months) |
+| `sour-cherry`, `sweet-cherry`, `plum`, `apricot`, `sloe` | prep | General knowledge: stones hold amygdalin; recipes 4, 13, 22 remove them and 41 says not to crush them. Untreated apricot stones and apple cores can taste bitter ([Meduza](https://meduza.io/cards/kak-nauchitsya-gotovit-nalivki)) |
+| `apple`, `pear`, `quince` | prep | Recipes 12, 21, 26 remove the core; see the stones row for apple cores |
+| `pomegranate`, `grapefruit-pulp` | prep | Recipes 25 and 28 remove membranes and pith |
+| `cucumber`, `pine-nut`, `caramelized-sugar` | prep | General knowledge |

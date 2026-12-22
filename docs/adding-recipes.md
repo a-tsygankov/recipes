@@ -112,6 +112,7 @@ There is no `vegan` or `frozen` field on an infusion. Both are derived from the 
 | `measure` | `"taste"` for an unmeasured row: a pinch of salt (`"unit": "pinch"`), a small piece or strip of zest (`"unit": "strip"`). Taste rows never scale and take no room in the jar. |
 | `form` | Pins the form of an ingredient with `forms` when the row's text names it, e.g. `"form": "frozen"` for the milkshake's "frozen strawberries". The page then shows no fresh/frozen switch on that row and ignores a stored or linked form choice. Leave it out to let the reader choose (rows whose ingredient has `forms.frozen` get the switch). |
 | `alts` | Substitutes offered on this row, in display order. Strings are ids from that ingredient's `alts` in the catalogue (a test fails on any other id); an object `{"to", "factor"?, "unit"?, "note"?, "prep"?, "text"?}` is a row-specific substitute: its fields override the catalogue's substitute to the same `to` (so `{"to": "sweet-cherry", "text": {…}}` keeps the catalogue's factor and note), and without one it needs `factor` and `note`. `text` (both languages) is the row's template while that substitute is chosen. Without `alts` the row offers the catalogue's whole list. |
+| `bitter` | `{"ru", "en"}`: when this ingredient turns bitter in this recipe; replaces the catalogue's `when` in the hint (see "Bitterness"). |
 | `text` | A template replacing the default label, in both languages (see below). |
 
 **Default label.** Without `text` a row reads "amount + name": `40–70 г сахара` / `40–70 g sugar`, counted
@@ -148,6 +149,40 @@ substitute, not text.
 `sweet-cherry` (черешня; Bing, Rainier). "Cherry" is ambiguous: English sources usually mean sweet cherries,
 Russian «вишня» means sour ones. Follow the source's meaning and name the kind in English ("sour cherries").
 Recipe 4 (Вишнёвка, "Sour cherry") uses `sour-cherry` and offers `sweet-cherry` as a substitute.
+
+### Bitterness
+
+Ingredients that can turn an infusion bitter carry a marker on the recipe page; hovering or tapping it opens a
+hint that says when and how to avoid it. Decide this for **every new ingredient** and check it for **every row of
+a new recipe**. `scripts/test_bitter.mjs` fails when an ingredient has no `bitter` key, or when a recipe infuses
+longer than an ingredient's limit without its own hint.
+
+1. **Ingredient** (`site/ingredients.json`). Set `"bitter": false` when it does not turn bitter (sugar, juice, most
+   berries; heat such as chili is not bitterness). Otherwise:
+
+   ```json
+   "bitter": {
+     "cause": "time",
+     "days": 14,
+     "when": {"ru": "Обычно после двух недель.", "en": "Usually after two weeks."},
+     "why": {"ru": "Горчит белый слой под цедрой. …", "en": "The white layer under the zest is bitter. …"}
+   }
+   ```
+
+   - `cause`: `"time"` when it over-extracts (zest, tea, herbs, spices, wood, coffee), `"prep"` when it depends on
+     preparation (stones, cores, membranes, burnt caramel). `"prep"` has no `days`.
+   - `days`: the limit at room temperature, in days (2 hours = `0.09`). It is not shown; the test compares it with
+     the recipe's `regular` time, so keep it in step with `when`.
+   - `when`: one short sentence with the time or the condition. `why`: what is bitter and what to do about it.
+   - Research the time like the rest of the recipe and record its basis in the "Bitterness" table of
+     `docs/ingredient-data.md`. Write "usually" («обычно») unless the recipe or a source gives a firm limit.
+2. **Recipe row** (`site/recipes.json`). Add `"bitter": {"ru", "en"}` when the recipe differs from the general time:
+   it runs longer than `days`, infuses the ingredient separately, or names its own limit. Say what to do ("take the
+   zest out after a week"), agree with `prep`, and mention sous vide if its limit differs. Without a row hint the
+   page adds the recipe's sous vide hours itself; with one it does not.
+3. **Substitutes** use their own catalogue hint, so give a new substitute its own `bitter` too.
+
+The marker shows on infusions only. Rows with `"stage": "finish"` show it only for `"prep"` causes.
 
 ### Preparation tokens
 
@@ -194,6 +229,7 @@ entry keyed by a stable lowercase kebab-case English id, following the existing 
 - Numbers for the jar and the units: `mlPerG` (solids and dissolving ingredients), `gPerCup`, `gPerTsp`,
   `gPerPiece` (counted things), `countStep` (rounding step for counted things, e.g. `0.25` for zest per fruit),
   with `source` (use `"estimate"` when unsourced). See `docs/ingredient-data.md`.
+- `bitter`: required, `false` or a hint (see "Bitterness").
 - `vegan` (`true` unless an animal product), `forms` for berries that also come frozen (`fresh` with
   `"default": true`, and `frozen`), and `alts` for substitutes (`to`, `factor`, optional `unit`, `note` in both
   languages, and `prep` in both languages: the clause that replaces the recipes' `{id|…}` preparation clauses
@@ -335,7 +371,7 @@ Run the tests that cover what you changed (the full set is small):
 
 ```sh
 python scripts/test_catalogue.py
-node --test scripts/test_recipes_text.mjs scripts/test_ingredients.mjs scripts/test_text.mjs
+node --test scripts/test_recipes_text.mjs scripts/test_ingredients.mjs scripts/test_text.mjs scripts/test_bitter.mjs
 node --input-type=module --check < site/app.js
 ```
 

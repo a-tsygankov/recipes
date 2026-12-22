@@ -1,5 +1,6 @@
 {
   "agave-syrup": {
+    "bitter": false,
     "emoji": "🍯",
     "gPerCup": 331,
     "gPerTsp": 6.9,
@@ -24,6 +25,18 @@
     "vegan": true
   },
   "allspice": {
+    "bitter": {
+      "cause": "time",
+      "days": 14,
+      "when": {
+        "ru": "Обычно после двух недель.",
+        "en": "Usually after two weeks."
+      },
+      "why": {
+        "ru": "Чем мельче помол, тем быстрее. Кладите пряности целыми или слегка раздавленными и не отжимайте.",
+        "en": "The finer the grind, the sooner. Use whole or lightly crushed spices and do not press them."
+      }
+    },
     "countStep": 1,
     "emoji": "🟤",
     "gPerPiece": 0.2,
@@ -52,6 +65,18 @@
     "vegan": true
   },
   "anise-seed": {
+    "bitter": {
+      "cause": "time",
+      "days": 14,
+      "when": {
+        "ru": "Обычно после двух недель.",
+        "en": "Usually after two weeks."
+      },
+      "why": {
+        "ru": "Чем мельче помол, тем быстрее. Кладите пряности целыми или слегка раздавленными и не отжимайте.",
+        "en": "The finer the grind, the sooner. Use whole or lightly crushed spices and do not press them."
+      }
+    },
     "emoji": "🌱",
     "gPerTsp": 2.1,
     "kind": "solid",
@@ -75,6 +100,17 @@
     "vegan": true
   },
   "apple": {
+    "bitter": {
+      "cause": "prep",
+      "when": {
+        "ru": "Если оставить сердцевину и семена.",
+        "en": "If the core and seeds are left in."
+      },
+      "why": {
+        "ru": "Горчат именно они, а не мякоть. Вырежьте их перед настаиванием.",
+        "en": "They are what turns bitter, not the flesh. Cut them out before infusing."
+      }
+    },
     "countStep": 0.5,
     "emoji": "🍎",
     "gPerCup": 125,
@@ -117,6 +153,17 @@
         "to": "dried-apricot"
       }
     ],
+    "bitter": {
+      "cause": "prep",
+      "when": {
+        "ru": "Если оставить или раздробить косточки.",
+        "en": "If the stones are left in or crushed."
+      },
+      "why": {
+        "ru": "Косточки дают горький миндальный вкус, а дроблёные ещё и выделяют синильную кислоту. Удалите их до настаивания.",
+        "en": "Stones give a bitter almond taste, and crushed ones also release cyanide. Remove them before infusing."
+      }
+    },
     "emoji": "🍑",
     "gPerCup": 155,
     "gPerPiece": 35,
@@ -156,6 +203,18 @@
         "unit": "g"
       }
     ],
+    "bitter": {
+      "cause": "time",
+      "days": 3,
+      "when": {
+        "ru": "Обычно через 2–3 дня.",
+        "en": "Usually after 2–3 days."
+      },
+      "why": {
+        "ru": "Листья отдают горечь и травянистый вкус. Пробуйте каждый день и вынимайте, как только аромат понравится.",
+        "en": "The leaves turn bitter and grassy. Taste daily and take them out as soon as you like the aroma."
+      }
+    },
     "countStep": 1,
     "emoji": "🌿",
     "gPerPiece": 0.5,
@@ -183,6 +242,7 @@
     "vegan": true
   },
   "beet-sugar": {
+    "bitter": false,
     "emoji": "🍬",
     "gPerCup": 200,
     "gPerTsp": 4.2,
@@ -207,6 +267,7 @@
     "vegan": true
   },
   "black-pepper": {
+    "bitter": false,
     "countStep": 1,
     "emoji": "⚫",
     "gPerPiece": 0.06,
@@ -235,6 +296,18 @@
     "vegan": true
   },
   "blackberry": {
+    "bitter": {
+      "cause": "time",
+      "days": 90,
+      "when": {
+        "ru": "Через 2–3 месяца.",
+        "en": "After 2–3 months."
+      },
+      "why": {
+        "ru": "Горчит плотная сердцевинка ягоды. Процедите настойку, не отжимая ягоды.",
+        "en": "The firm core of the berry turns bitter. Strain without pressing the berries."
+      }
+    },
     "emoji": "🫐",
     "forms": {
       "fresh": {
@@ -266,6 +339,7 @@
     "vegan": true
   },
   "blackcurrant": {
+    "bitter": false,
     "emoji": "🫐",
     "forms": {
       "fresh": {
@@ -297,6 +371,7 @@
     "vegan": true
   },
   "blueberry": {
+    "bitter": false,
     "emoji": "🫐",
     "forms": {
       "fresh": {
@@ -328,6 +403,7 @@
     "vegan": true
   },
   "bottled-lemon-juice": {
+    "bitter": false,
     "emoji": "🍋",
     "gPerCup": 242,
     "kind": "liquid",
@@ -351,6 +427,7 @@
     "vegan": true
   },
   "bottled-lime-juice": {
+    "bitter": false,
     "emoji": "🍋",
     "gPerCup": 242,
     "kind": "liquid",
@@ -374,6 +451,7 @@
     "vegan": true
   },
   "brown-sugar": {
+    "bitter": false,
     "emoji": "🍬",
     "gPerCup": 220,
     "gPerTsp": 4.6,
@@ -398,6 +476,18 @@
     "vegan": true
   },
   "butterfly-pea-flower": {
+    "bitter": {
+      "cause": "time",
+      "days": 0.13,
+      "when": {
+        "ru": "Через 3 часа.",
+        "en": "After 3 hours."
+      },
+      "why": {
+        "ru": "Цвет появляется за минуты, дальше выходит только горечь. Процедите, как только цвет станет насыщенным.",
+        "en": "The color comes within minutes, after that only bitterness. Strain as soon as the color is deep."
+      }
+    },
     "emoji": "🌸",
     "gPerTsp": 0.3,
     "kind": "solid",
@@ -421,6 +511,18 @@
     "vegan": true
   },
   "cacao-nibs": {
+    "bitter": {
+      "cause": "time",
+      "days": 14,
+      "when": {
+        "ru": "Обычно после двух недель.",
+        "en": "Usually after two weeks."
+      },
+      "why": {
+        "ru": "Какао-бобы и сами горьковаты, а со временем добавляют терпкость. Пробуйте со второй недели.",
+        "en": "Cacao nibs are slightly bitter to begin with and grow astringent over time. Taste from the second week."
+      }
+    },
     "emoji": "🍫",
     "gPerCup": 120,
     "kind": "solid",
@@ -462,6 +564,7 @@
         "to": "brown-sugar"
       }
     ],
+    "bitter": false,
     "emoji": "🍬",
     "gPerCup": 200,
     "gPerTsp": 4.2,
@@ -486,6 +589,17 @@
     "vegan": true
   },
   "caramelized-sugar": {
+    "bitter": {
+      "cause": "prep",
+      "when": {
+        "ru": "Если сахар пережечь.",
+        "en": "If the sugar is burnt."
+      },
+      "why": {
+        "ru": "Снимайте карамель с огня, пока она янтарная: тёмно-коричневая уже горчит.",
+        "en": "Take the caramel off the heat while it is amber: dark brown is already bitter."
+      }
+    },
     "emoji": "🍯",
     "gPerCup": 200,
     "gPerTsp": 4.2,
@@ -510,6 +624,18 @@
     "vegan": true
   },
   "caraway-seed": {
+    "bitter": {
+      "cause": "time",
+      "days": 10,
+      "when": {
+        "ru": "Обычно после 10 дней.",
+        "en": "Usually after 10 days."
+      },
+      "why": {
+        "ru": "Передержанный тмин становится резким и горьковатым. Пробуйте с пятого дня и не отжимайте семена.",
+        "en": "Over-infused caraway turns harsh and slightly bitter. Taste from day 5 and do not press the seeds."
+      }
+    },
     "emoji": "🌱",
     "gPerTsp": 2.1,
     "kind": "solid",
@@ -533,6 +659,18 @@
     "vegan": true
   },
   "cardamom": {
+    "bitter": {
+      "cause": "time",
+      "days": 14,
+      "when": {
+        "ru": "Обычно после двух недель.",
+        "en": "Usually after two weeks."
+      },
+      "why": {
+        "ru": "Чем мельче помол, тем быстрее. Кладите пряности целыми или слегка раздавленными и не отжимайте.",
+        "en": "The finer the grind, the sooner. Use whole or lightly crushed spices and do not press them."
+      }
+    },
     "countStep": 1,
     "emoji": "🫛",
     "gPerPiece": 0.3,
@@ -561,6 +699,7 @@
     "vegan": true
   },
   "celery": {
+    "bitter": false,
     "emoji": "🥬",
     "gPerCup": 101,
     "kind": "solid",
@@ -584,6 +723,7 @@
     "vegan": true
   },
   "chili": {
+    "bitter": false,
     "countStep": 0.25,
     "emoji": "🌶️",
     "gPerPiece": 5,
@@ -611,6 +751,18 @@
     "vegan": true
   },
   "cinnamon-stick": {
+    "bitter": {
+      "cause": "time",
+      "days": 7,
+      "when": {
+        "ru": "Обычно через неделю.",
+        "en": "Usually after a week."
+      },
+      "why": {
+        "ru": "Кора отдаёт танины, вкус становится терпким. Пробуйте с третьего дня и вынимайте палочку отдельно.",
+        "en": "The bark releases tannins and the taste turns astringent. Taste from day 3 and take the stick out on its own."
+      }
+    },
     "countStep": 0.5,
     "emoji": "🪵",
     "gPerPiece": 3,
@@ -639,6 +791,7 @@
     "vegan": true
   },
   "citric-acid": {
+    "bitter": false,
     "emoji": "🧂",
     "gPerTsp": 4.5,
     "kind": "dissolves",
@@ -662,6 +815,18 @@
     "vegan": true
   },
   "clove": {
+    "bitter": {
+      "cause": "time",
+      "days": 14,
+      "when": {
+        "ru": "Обычно после двух недель, при избытке раньше.",
+        "en": "Usually after two weeks, sooner if there is too much."
+      },
+      "why": {
+        "ru": "Гвоздика очень сильная: лишний бутон даёт горечь и «аптечный» привкус. Её можно вынуть раньше остального.",
+        "en": "Clove is very strong: one bud too many tastes bitter and medicinal. You can take it out before the rest."
+      }
+    },
     "countStep": 1,
     "emoji": "🟤",
     "gPerPiece": 0.1,
@@ -690,6 +855,7 @@
     "vegan": true
   },
   "coconut-cream": {
+    "bitter": false,
     "emoji": "🥥",
     "gPerCup": 240,
     "kind": "liquid",
@@ -713,6 +879,7 @@
     "vegan": true
   },
   "coconut-flakes": {
+    "bitter": false,
     "emoji": "🥥",
     "gPerCup": 53,
     "kind": "solid",
@@ -736,6 +903,18 @@
     "vegan": true
   },
   "coffee-beans": {
+    "bitter": {
+      "cause": "time",
+      "days": 5,
+      "when": {
+        "ru": "Обычно с пятого дня, при мелком помоле раньше.",
+        "en": "Usually from day 5, sooner with a fine grind."
+      },
+      "why": {
+        "ru": "Дробите зёрна крупно и пробуйте каждый день. Готово, когда кофе ярок, но ещё не терпок.",
+        "en": "Crack the beans coarsely and taste daily. Strain while the coffee is bright and not yet harsh."
+      }
+    },
     "emoji": "☕",
     "gPerCup": 85,
     "kind": "solid",
@@ -759,6 +938,7 @@
     "vegan": true
   },
   "cognac": {
+    "bitter": false,
     "emoji": "🥃",
     "gPerCup": 224,
     "kind": "liquid",
@@ -782,6 +962,18 @@
     "vegan": true
   },
   "coriander-seed": {
+    "bitter": {
+      "cause": "time",
+      "days": 14,
+      "when": {
+        "ru": "Обычно после двух недель.",
+        "en": "Usually after two weeks."
+      },
+      "why": {
+        "ru": "Чем мельче помол, тем быстрее. Кладите пряности целыми или слегка раздавленными и не отжимайте.",
+        "en": "The finer the grind, the sooner. Use whole or lightly crushed spices and do not press them."
+      }
+    },
     "emoji": "🌱",
     "gPerTsp": 1.8,
     "kind": "solid",
@@ -805,6 +997,7 @@
     "vegan": true
   },
   "cranberry": {
+    "bitter": false,
     "emoji": "🫐",
     "forms": {
       "fresh": {
@@ -836,6 +1029,17 @@
     "vegan": true
   },
   "cucumber": {
+    "bitter": {
+      "cause": "prep",
+      "when": {
+        "ru": "Если горчит сам огурец.",
+        "en": "If the cucumber itself is bitter."
+      },
+      "why": {
+        "ru": "Горечь собирается под кожицей и у плодоножки. Попробуйте огурец заранее, горький не берите.",
+        "en": "Bitterness gathers under the skin and at the stem end. Taste the cucumber first and skip a bitter one."
+      }
+    },
     "emoji": "🥒",
     "gPerCup": 104,
     "kind": "solid",
@@ -874,6 +1078,18 @@
         "unit": "g"
       }
     ],
+    "bitter": {
+      "cause": "time",
+      "days": 3,
+      "when": {
+        "ru": "Обычно после третьего дня.",
+        "en": "Usually after day 3."
+      },
+      "why": {
+        "ru": "Листья отдают горечь и травянистый вкус. Пробуйте каждый день и вынимайте, как только аромат понравится.",
+        "en": "The leaves turn bitter and grassy. Taste daily and take them out as soon as you like the aroma."
+      }
+    },
     "emoji": "🌿",
     "kind": "solid",
     "measure": "weight",
@@ -896,6 +1112,7 @@
     "vegan": true
   },
   "dried-apricot": {
+    "bitter": false,
     "emoji": "🍑",
     "gPerCup": 130,
     "gPerPiece": 3.5,
@@ -920,6 +1137,18 @@
     "vegan": true
   },
   "dried-citrus-peel": {
+    "bitter": {
+      "cause": "time",
+      "days": 7,
+      "when": {
+        "ru": "Обычно через неделю, раньше свежей цедры.",
+        "en": "Usually after a week, sooner than fresh zest."
+      },
+      "why": {
+        "ru": "На сушёной корке часто остаётся белый слой. Пробуйте с третьего дня и вынимайте корку раньше фруктов.",
+        "en": "Dried peel often keeps its white layer. Taste from day 3 and take the peel out before the fruit."
+      }
+    },
     "emoji": "🍊",
     "gPerTsp": 1,
     "kind": "solid",
@@ -943,6 +1172,7 @@
     "vegan": true
   },
   "dried-ginger": {
+    "bitter": false,
     "emoji": "🫚",
     "kind": "solid",
     "measure": "weight",
@@ -965,6 +1195,18 @@
     "vegan": true
   },
   "dried-herbs": {
+    "bitter": {
+      "cause": "time",
+      "days": 3,
+      "when": {
+        "ru": "Обычно через 2–3 дня, раньше свежих трав.",
+        "en": "Usually after 2–3 days, sooner than fresh herbs."
+      },
+      "why": {
+        "ru": "Сушёные травы отдают вкус быстрее. Пробуйте с первого дня и процеживайте через мелкое сито.",
+        "en": "Dried herbs infuse faster. Taste from day 1 and strain through a fine sieve."
+      }
+    },
     "emoji": "🌿",
     "gPerTsp": 0.7,
     "kind": "solid",
@@ -1003,6 +1245,18 @@
         "unit": "pc"
       }
     ],
+    "bitter": {
+      "cause": "time",
+      "days": 0.09,
+      "when": {
+        "ru": "Через 2 часа при комнатной температуре.",
+        "en": "After 2 hours at room temperature."
+      },
+      "why": {
+        "ru": "Чай быстро отдаёт танины. Пробуйте каждые 20–30 минут и сразу процеживайте.",
+        "en": "Tea gives up its tannins fast. Taste every 20–30 minutes and strain right away."
+      }
+    },
     "emoji": "🍵",
     "gPerTsp": 2,
     "kind": "solid",
@@ -1026,6 +1280,18 @@
     "vegan": true
   },
   "fennel-seed": {
+    "bitter": {
+      "cause": "time",
+      "days": 14,
+      "when": {
+        "ru": "Обычно после двух недель.",
+        "en": "Usually after two weeks."
+      },
+      "why": {
+        "ru": "Чем мельче помол, тем быстрее. Кладите пряности целыми или слегка раздавленными и не отжимайте.",
+        "en": "The finer the grind, the sooner. Use whole or lightly crushed spices and do not press them."
+      }
+    },
     "emoji": "🌱",
     "gPerTsp": 2,
     "kind": "solid",
@@ -1049,6 +1315,7 @@
     "vegan": true
   },
   "gin": {
+    "bitter": false,
     "emoji": "🍸",
     "gPerCup": 224,
     "kind": "liquid",
@@ -1086,6 +1353,7 @@
         "to": "dried-ginger"
       }
     ],
+    "bitter": false,
     "emoji": "🫚",
     "kind": "solid",
     "measure": "weight",
@@ -1108,6 +1376,17 @@
     "vegan": true
   },
   "grapefruit-pulp": {
+    "bitter": {
+      "cause": "prep",
+      "when": {
+        "ru": "Если оставить плёнки и белую часть.",
+        "en": "If membranes and white pith are left on."
+      },
+      "why": {
+        "ru": "В них больше всего горечи. Вырежьте чистую мякоть из плёнок.",
+        "en": "They hold most of the bitterness. Cut the clean flesh out of the membranes."
+      }
+    },
     "emoji": "🍊",
     "kind": "solid",
     "measure": "weight",
@@ -1157,6 +1436,18 @@
         "unit": "g"
       }
     ],
+    "bitter": {
+      "cause": "time",
+      "days": 14,
+      "when": {
+        "ru": "Обычно после двух недель, а с белой частью уже через несколько дней.",
+        "en": "Usually after two weeks, or within days if white pith is left on."
+      },
+      "why": {
+        "ru": "Горчит белый слой под цедрой. Снимайте только цветную часть и вынимайте её раньше фруктов.",
+        "en": "The white layer under the zest is bitter. Peel only the colored part and take it out before the fruit."
+      }
+    },
     "countStep": 0.25,
     "emoji": "🍊",
     "gPerFruit": 15,
@@ -1211,6 +1502,7 @@
         "to": "sugar"
       }
     ],
+    "bitter": false,
     "emoji": "🍯",
     "gPerCup": 339,
     "gPerTsp": 7,
@@ -1235,6 +1527,7 @@
     "vegan": false
   },
   "horseradish": {
+    "bitter": false,
     "emoji": "🌿",
     "kind": "solid",
     "measure": "weight",
@@ -1257,6 +1550,18 @@
     "vegan": true
   },
   "juniper": {
+    "bitter": {
+      "cause": "time",
+      "days": 3,
+      "when": {
+        "ru": "Обычно после 2–3 дней.",
+        "en": "Usually after 2–3 days."
+      },
+      "why": {
+        "ru": "Можжевельник отдаёт смолу и горечь, особенно раздавленный. Пробуйте уже через сутки.",
+        "en": "Juniper gives up resin and bitterness, crushed berries most of all. Start tasting after 24 hours."
+      }
+    },
     "countStep": 1,
     "emoji": "🫐",
     "gPerPiece": 0.05,
@@ -1301,6 +1606,7 @@
         "unit": "g"
       }
     ],
+    "bitter": false,
     "emoji": "🍋",
     "gPerCup": 242,
     "kind": "liquid",
@@ -1351,6 +1657,18 @@
         "unit": "g"
       }
     ],
+    "bitter": {
+      "cause": "time",
+      "days": 14,
+      "when": {
+        "ru": "Обычно после двух недель, а с белой частью уже через несколько дней.",
+        "en": "Usually after two weeks, or within days if white pith is left on."
+      },
+      "why": {
+        "ru": "Горчит белый слой под цедрой. Снимайте только цветную часть и вынимайте её раньше фруктов.",
+        "en": "The white layer under the zest is bitter. Peel only the colored part and take it out before the fruit."
+      }
+    },
     "countStep": 0.25,
     "emoji": "🍋",
     "gPerFruit": 6,
@@ -1398,6 +1716,7 @@
         "unit": "g"
       }
     ],
+    "bitter": false,
     "emoji": "🍋",
     "gPerCup": 242,
     "kind": "liquid",
@@ -1448,6 +1767,18 @@
         "unit": "g"
       }
     ],
+    "bitter": {
+      "cause": "time",
+      "days": 14,
+      "when": {
+        "ru": "Обычно после двух недель, а с белой частью уже через несколько дней.",
+        "en": "Usually after two weeks, or within days if white pith is left on."
+      },
+      "why": {
+        "ru": "Горчит белый слой под цедрой. Снимайте только цветную часть и вынимайте её раньше фруктов.",
+        "en": "The white layer under the zest is bitter. Peel only the colored part and take it out before the fruit."
+      }
+    },
     "countStep": 0.25,
     "emoji": "🍋",
     "gPerFruit": 4,
@@ -1476,6 +1807,18 @@
     "vegan": true
   },
   "mandarin": {
+    "bitter": {
+      "cause": "time",
+      "days": 7,
+      "when": {
+        "ru": "Обычно через 5–7 дней, если настаивать с кожурой.",
+        "en": "Usually after 5–7 days when infused with the peel on."
+      },
+      "why": {
+        "ru": "Горчит белая часть кожуры. Пробуйте с пятого дня и не отжимайте дольки.",
+        "en": "The white part of the peel is bitter. Taste from day 5 and do not press the wedges."
+      }
+    },
     "countStep": 0.5,
     "emoji": "🍊",
     "gPerPiece": 88,
@@ -1503,6 +1846,7 @@
     "vegan": true
   },
   "mango": {
+    "bitter": false,
     "emoji": "🥭",
     "gPerCup": 165,
     "kind": "solid",
@@ -1526,6 +1870,7 @@
     "vegan": true
   },
   "maple-syrup": {
+    "bitter": false,
     "emoji": "🍁",
     "gPerCup": 315,
     "gPerTsp": 6.7,
@@ -1565,6 +1910,18 @@
         "unit": "g"
       }
     ],
+    "bitter": {
+      "cause": "time",
+      "days": 4,
+      "when": {
+        "ru": "Обычно через 3–4 дня.",
+        "en": "Usually after 3–4 days."
+      },
+      "why": {
+        "ru": "Листья отдают горечь и травянистый вкус. Пробуйте каждый день и вынимайте, как только аромат понравится.",
+        "en": "The leaves turn bitter and grassy. Taste daily and take them out as soon as you like the aroma."
+      }
+    },
     "countStep": 1,
     "emoji": "🌿",
     "gPerPiece": 0.15,
@@ -1592,6 +1949,18 @@
     "vegan": true
   },
   "oak-chips": {
+    "bitter": {
+      "cause": "time",
+      "days": 14,
+      "when": {
+        "ru": "Обычно после двух недель, при избытке щепы раньше.",
+        "en": "Usually after two weeks, sooner with too many chips."
+      },
+      "why": {
+        "ru": "Дуб отдаёт танины: вкус становится терпким и древесным, и убрать это уже нельзя. После первой недели пробуйте каждые 2–3 дня.",
+        "en": "Oak releases tannins: the taste turns astringent and woody, and that cannot be undone. After the first week taste every 2–3 days."
+      }
+    },
     "emoji": "🪵",
     "gPerTsp": 1,
     "kind": "solid",
@@ -1642,6 +2011,18 @@
         "unit": "g"
       }
     ],
+    "bitter": {
+      "cause": "time",
+      "days": 14,
+      "when": {
+        "ru": "Обычно после двух недель, а с белой частью уже через несколько дней.",
+        "en": "Usually after two weeks, or within days if white pith is left on."
+      },
+      "why": {
+        "ru": "Горчит белый слой под цедрой. Снимайте только цветную часть и вынимайте её раньше фруктов.",
+        "en": "The white layer under the zest is bitter. Peel only the colored part and take it out before the fruit."
+      }
+    },
     "countStep": 0.25,
     "emoji": "🍊",
     "gPerFruit": 7,
@@ -1670,6 +2051,17 @@
     "vegan": true
   },
   "pear": {
+    "bitter": {
+      "cause": "prep",
+      "when": {
+        "ru": "Если оставить сердцевину и семена.",
+        "en": "If the core and seeds are left in."
+      },
+      "why": {
+        "ru": "Горчат именно они, а не мякоть. Вырежьте их перед настаиванием.",
+        "en": "They are what turns bitter, not the flesh. Cut them out before infusing."
+      }
+    },
     "emoji": "🍐",
     "gPerCup": 140,
     "kind": "solid",
@@ -1693,6 +2085,17 @@
     "vegan": true
   },
   "pine-nut": {
+    "bitter": {
+      "cause": "prep",
+      "when": {
+        "ru": "Если орехи прогорклые или скорлупы слишком много.",
+        "en": "If the nuts are rancid or there is too much shell."
+      },
+      "why": {
+        "ru": "Скорлупа отдаёт танины, старые орехи горчат сами. Попробуйте ядро и промойте орехи горячей водой.",
+        "en": "Shells release tannins, and old nuts are bitter themselves. Taste a kernel and rinse the nuts in hot water."
+      }
+    },
     "emoji": "🌰",
     "gPerCup": 135,
     "kind": "solid",
@@ -1716,6 +2119,7 @@
     "vegan": true
   },
   "pineapple": {
+    "bitter": false,
     "emoji": "🍍",
     "gPerCup": 165,
     "kind": "solid",
@@ -1739,6 +2143,7 @@
     "vegan": true
   },
   "plant-creamer": {
+    "bitter": false,
     "emoji": "🥛",
     "gPerCup": 240,
     "kind": "liquid",
@@ -1762,6 +2167,17 @@
     "vegan": true
   },
   "plum": {
+    "bitter": {
+      "cause": "prep",
+      "when": {
+        "ru": "Если оставить или раздробить косточки.",
+        "en": "If the stones are left in or crushed."
+      },
+      "why": {
+        "ru": "Косточки дают горький миндальный вкус, а дроблёные ещё и выделяют синильную кислоту. Удалите их до настаивания.",
+        "en": "Stones give a bitter almond taste, and crushed ones also release cyanide. Remove them before infusing."
+      }
+    },
     "emoji": "🍑",
     "gPerCup": 165,
     "kind": "solid",
@@ -1785,6 +2201,17 @@
     "vegan": true
   },
   "pomegranate": {
+    "bitter": {
+      "cause": "prep",
+      "when": {
+        "ru": "Если попадут белые перегородки или сильно раздавить зёрна.",
+        "en": "If white membranes get in or the seeds are crushed hard."
+      },
+      "why": {
+        "ru": "Горечь дают перегородки и косточки внутри зёрен. Переберите зёрна и разминайте их слегка.",
+        "en": "The membranes and the pips inside the arils are bitter. Sort the arils and crush them only lightly."
+      }
+    },
     "emoji": "🍎",
     "gPerCup": 174,
     "kind": "solid",
@@ -1808,6 +2235,7 @@
     "vegan": true
   },
   "prune": {
+    "bitter": false,
     "emoji": "🍇",
     "gPerCup": 174,
     "gPerPiece": 9.5,
@@ -1832,6 +2260,17 @@
     "vegan": true
   },
   "quince": {
+    "bitter": {
+      "cause": "prep",
+      "when": {
+        "ru": "Если оставить сердцевину и семена.",
+        "en": "If the core and seeds are left in."
+      },
+      "why": {
+        "ru": "Горчат именно они, а не мякоть. Вырежьте их перед настаиванием.",
+        "en": "They are what turns bitter, not the flesh. Cut them out before infusing."
+      }
+    },
     "emoji": "🍐",
     "gPerPiece": 92,
     "kind": "solid",
@@ -1855,6 +2294,7 @@
     "vegan": true
   },
   "raspberry": {
+    "bitter": false,
     "emoji": "🍓",
     "forms": {
       "fresh": {
@@ -1886,6 +2326,7 @@
     "vegan": true
   },
   "rhubarb": {
+    "bitter": false,
     "emoji": "🌱",
     "gPerCup": 122,
     "kind": "solid",
@@ -1909,6 +2350,18 @@
     "vegan": true
   },
   "rose-petals": {
+    "bitter": {
+      "cause": "time",
+      "days": 2,
+      "when": {
+        "ru": "Обычно через 2 дня.",
+        "en": "Usually after 2 days."
+      },
+      "why": {
+        "ru": "Аромат выходит быстро, дальше лепестки дают терпкость. Срезайте белое основание лепестков: оно горчит.",
+        "en": "The scent comes out fast, then the petals turn astringent. Trim the white base of each petal, which is bitter."
+      }
+    },
     "emoji": "🌹",
     "gPerTsp": 0.3,
     "kind": "solid",
@@ -1947,6 +2400,18 @@
         "unit": "g"
       }
     ],
+    "bitter": {
+      "cause": "time",
+      "days": 5,
+      "when": {
+        "ru": "Обычно через 3–5 дней.",
+        "en": "Usually after 3–5 days."
+      },
+      "why": {
+        "ru": "Розмарин сильный: сначала перебивает остальное, потом горчит смолой. Пробуйте каждый день.",
+        "en": "Rosemary is strong: first it takes over, then it turns resinous and bitter. Taste daily."
+      }
+    },
     "countStep": 0.5,
     "emoji": "🌿",
     "gPerPiece": 1.5,
@@ -1974,6 +2439,7 @@
     "vegan": true
   },
   "salt": {
+    "bitter": false,
     "emoji": "🧂",
     "gPerTsp": 6,
     "kind": "dissolves",
@@ -1997,6 +2463,17 @@
     "vegan": true
   },
   "sloe": {
+    "bitter": {
+      "cause": "prep",
+      "when": {
+        "ru": "Если раздавить косточки.",
+        "en": "If the stones are crushed."
+      },
+      "why": {
+        "ru": "Тёрн настаивают целым. Дроблёные косточки дают горький миндальный вкус и выделяют синильную кислоту, поэтому ягоды только накалывайте.",
+        "en": "Sloes are infused whole. Crushed stones taste of bitter almond and release cyanide, so only prick the berries."
+      }
+    },
     "emoji": "🫐",
     "gPerCup": 145,
     "kind": "solid",
@@ -2034,6 +2511,17 @@
         "to": "sweet-cherry"
       }
     ],
+    "bitter": {
+      "cause": "prep",
+      "when": {
+        "ru": "Если оставить или раздробить косточки.",
+        "en": "If the stones are left in or crushed."
+      },
+      "why": {
+        "ru": "Косточки дают горький миндальный вкус, а дроблёные ещё и выделяют синильную кислоту. Удалите их до настаивания.",
+        "en": "Stones give a bitter almond taste, and crushed ones also release cyanide. Remove them before infusing."
+      }
+    },
     "emoji": "🍒",
     "forms": {
       "fresh": {
@@ -2065,6 +2553,18 @@
     "vegan": true
   },
   "star-anise": {
+    "bitter": {
+      "cause": "time",
+      "days": 14,
+      "when": {
+        "ru": "Обычно после двух недель.",
+        "en": "Usually after two weeks."
+      },
+      "why": {
+        "ru": "Чем мельче помол, тем быстрее. Кладите пряности целыми или слегка раздавленными и не отжимайте.",
+        "en": "The finer the grind, the sooner. Use whole or lightly crushed spices and do not press them."
+      }
+    },
     "countStep": 0.5,
     "emoji": "⭐",
     "gPerPiece": 1.5,
@@ -2092,6 +2592,7 @@
     "vegan": true
   },
   "strawberry": {
+    "bitter": false,
     "emoji": "🍓",
     "forms": {
       "fresh": {
@@ -2149,6 +2650,7 @@
         "to": "beet-sugar"
       }
     ],
+    "bitter": false,
     "emoji": "🍬",
     "gPerCup": 200,
     "gPerTsp": 4.2,
@@ -2173,6 +2675,17 @@
     "vegan": true
   },
   "sweet-cherry": {
+    "bitter": {
+      "cause": "prep",
+      "when": {
+        "ru": "Если оставить или раздробить косточки.",
+        "en": "If the stones are left in or crushed."
+      },
+      "why": {
+        "ru": "Косточки дают горький миндальный вкус, а дроблёные ещё и выделяют синильную кислоту. Удалите их до настаивания.",
+        "en": "Stones give a bitter almond taste, and crushed ones also release cyanide. Remove them before infusing."
+      }
+    },
     "emoji": "🍒",
     "forms": {
       "fresh": {
@@ -2219,6 +2732,18 @@
         "unit": "g"
       }
     ],
+    "bitter": {
+      "cause": "time",
+      "days": 5,
+      "when": {
+        "ru": "Обычно после пятого дня.",
+        "en": "Usually after day 5."
+      },
+      "why": {
+        "ru": "Тархун начинает горчить, когда настойка буреет. Пробуйте со второго дня и процедите, пока цвет зелёный.",
+        "en": "Tarragon turns bitter as the infusion browns. Taste from day 2 and strain while it is still green."
+      }
+    },
     "emoji": "🌿",
     "kind": "solid",
     "measure": "weight",
@@ -2241,6 +2766,18 @@
     "vegan": true
   },
   "tea-bag": {
+    "bitter": {
+      "cause": "time",
+      "days": 0.04,
+      "when": {
+        "ru": "Уже через 30–45 минут.",
+        "en": "After just 30–45 minutes."
+      },
+      "why": {
+        "ru": "В пакетиках мелкий чай, он горчит быстрее листового. Пробуйте каждые 10 минут и не отжимайте пакетик.",
+        "en": "Bags hold fine tea, which turns bitter sooner than leaf tea. Taste every 10 minutes and do not squeeze the bag."
+      }
+    },
     "countStep": 1,
     "emoji": "🍵",
     "gPerPiece": 2,
@@ -2283,6 +2820,18 @@
         "unit": "g"
       }
     ],
+    "bitter": {
+      "cause": "time",
+      "days": 14,
+      "when": {
+        "ru": "После двух недель.",
+        "en": "After two weeks."
+      },
+      "why": {
+        "ru": "Чабрец отдаёт горечь вместе с ароматом. Пробуйте со второй недели и вовремя вынимайте веточки.",
+        "en": "Thyme gives up bitterness along with its aroma. Taste from the second week and take the sprigs out in time."
+      }
+    },
     "countStep": 1,
     "emoji": "🌿",
     "gPerPiece": 0.5,
@@ -2310,6 +2859,7 @@
     "vegan": true
   },
   "vanilla-extract": {
+    "bitter": false,
     "emoji": "🌿",
     "kind": "liquid",
     "measure": "volume",
@@ -2332,6 +2882,7 @@
     "vegan": true
   },
   "vanilla-paste": {
+    "bitter": false,
     "emoji": "🌿",
     "gPerTsp": 6,
     "kind": "dissolves",
@@ -2383,6 +2934,7 @@
         "unit": "tbsp"
       }
     ],
+    "bitter": false,
     "countStep": 0.25,
     "emoji": "🌿",
     "gPerPiece": 4,
@@ -2410,6 +2962,7 @@
     "vegan": true
   },
   "vegan-ice-cream": {
+    "bitter": false,
     "emoji": "🍨",
     "kind": "solid",
     "measure": "weight",
@@ -2432,6 +2985,7 @@
     "vegan": true
   },
   "vodka": {
+    "bitter": false,
     "emoji": "🥃",
     "gPerCup": 224,
     "kind": "liquid",
@@ -2455,6 +3009,18 @@
     "vegan": true
   },
   "walnut-membrane": {
+    "bitter": {
+      "cause": "time",
+      "days": 5,
+      "when": {
+        "ru": "Обычно после пятого дня.",
+        "en": "Usually after day 5."
+      },
+      "why": {
+        "ru": "В перегородках много танинов. Ошпарьте их перед настаиванием и пробуйте с третьего дня.",
+        "en": "The membranes are rich in tannins. Scald them first and taste from day 3."
+      }
+    },
     "emoji": "🌰",
     "kind": "solid",
     "measure": "weight",
@@ -2477,6 +3043,7 @@
     "vegan": true
   },
   "water": {
+    "bitter": false,
     "emoji": "💧",
     "gPerCup": 236.6,
     "kind": "liquid",
@@ -2500,6 +3067,7 @@
     "vegan": true
   },
   "xanthan-gum": {
+    "bitter": false,
     "emoji": "🧂",
     "gPerTsp": 3,
     "kind": "solid",

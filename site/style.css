@@ -86,6 +86,18 @@
 .panel .ingredient-check{display:flex;align-items:center;gap:10px;min-height:44px;padding:7px 0;cursor:pointer;flex:1 1 auto;min-width:0}
 .panel .ingredient-check input{width:19px;height:19px;flex:none;margin:0;accent-color:var(--green)}
 .panel .ingredient-check span{overflow-wrap:normal;word-break:normal;hyphens:none;min-width:0}
+/* Bitterness marker: a 44 px button after the row's text and the hint it opens over the rows below. */
+.ingredient-main{position:relative;display:flex;align-items:center;gap:2px;flex:1 1 auto;min-width:0;max-width:100%}
+.panel .ingredient-main .ingredient-check{flex:0 1 auto}
+.bitter-mark{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--accent)}
+.bitter-mark:hover,.bitter-mark[aria-expanded=true]{background:#eee5d6}
+.bitter-mark:focus-visible{outline-offset:-3px}
+.bitter-hint{position:absolute;top:100%;left:0;z-index:4;width:max-content;max-width:min(100%,360px);padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;box-shadow:0 8px 24px #0003;font-size:14px}
+.bitter-hint strong{color:var(--accent)}
+.bitter-hint p{margin:4px 0 0}
+.bitter-legend{display:flex;align-items:flex-start;gap:6px;margin:12px 0 0;font-size:13px;color:var(--muted)}
+.bitter-legend svg{flex:none;width:18px;height:18px;color:var(--accent)}
+@media print{.bitter-mark,.bitter-hint,.bitter-legend{display:none}}
 .ingredient-icon{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:none;font-size:17px;line-height:1}
 img.ingredient-icon{object-fit:contain}
 .prep-flow{display:grid;gap:12px}

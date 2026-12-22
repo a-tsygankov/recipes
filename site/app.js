@@ -1,6 +1,7 @@
 import {SYSTEMS,formatAmount,formatBottles,formatNumber} from "./units.mjs";
 import {resolveRow,rowAlternatives,veganStatus} from "./subs.mjs";
 import {rowLabel,prepText} from "./text.mjs";
+import {bitterHint} from "./bitter.mjs";
 import {computeBatch,bottleSplit} from "./fill.mjs";
 import {loadPrefs,savePrefs,prefsToSearch} from "./prefs.mjs";
 import {customJar,depthForHeadspace} from "./jar.mjs";
@@ -100,6 +101,35 @@ function recipeSafety(){
   return '<details class="recipe-safety"><summary>'+t("safetyShort")+'</summary><p><strong>'+t("safetyTitle")+'</strong></p><p>'+t("safety")+'</p></details>';
 }
 
+Object.assign(strings.ru,{bitter:"Может горчить",bitterLegend:"может дать горечь. Нажмите на значок, чтобы узнать, когда.",bitterHeat:"При sous vide горечь появляется быстрее, не превышайте время из рецепта: {h}."});
+Object.assign(strings.en,{bitter:"Can turn bitter",bitterLegend:"can turn bitter. Tap the mark to see when.",bitterHeat:"Sous vide brings bitterness out faster, so stay within the recipe time: {h}."});
+// Bitterness marker: a button after the row's text that opens a small hint (hover, tap or keyboard).
+const bitterIcon='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c4 4.6 6.5 8 6.5 11.7a6.5 6.5 0 0 1-13 0C5.5 10.5 8 7.1 12 2.5z"/><path d="M12 9.5v4.5M12 17.2v.1"/></svg>';
+const bitterHtml=i=>'<button type="button" class="bitter-mark" aria-expanded="false" aria-controls="bitter-'+i+'" hidden>'+bitterIcon+'</button><div class="bitter-hint" id="bitter-'+i+'" hidden><strong></strong><p></p><p></p><p></p></div>';
+const bitterLegend=()=>'<p class="bitter-legend" id="bitter-legend" hidden>'+bitterIcon+'<span>'+t("bitterLegend")+'</span></p>';
+function closeBitter(except){root.querySelectorAll('.bitter-mark[aria-expanded="true"]').forEach(b=>{if(b!==except)showBitter(b,false)})}
+function showBitter(b,on){b.setAttribute("aria-expanded",String(on));if(!on)delete b.dataset.pinned;document.getElementById(b.getAttribute("aria-controls")).hidden=!on}
+function refreshBitter(r,li,row,x){
+  const b=li.querySelector(".bitter-mark"),h=isInfusion(r)?bitterHint(row,x,cat):null;
+  b.hidden=!h;if(!h){showBitter(b,false);return false}
+  b.setAttribute("aria-label",t("bitter")+": "+ingName(x.id,"nom"));
+  const box=li.querySelector(".bitter-hint"),[when,why,heat]=box.querySelectorAll("p");
+  box.querySelector("strong").textContent=t("bitter");when.textContent=h.when[lang];why.textContent=h.why[lang];
+  heat.hidden=h.cause!=="time"||h.ownTiming;heat.textContent=heat.hidden?"":t("bitterHeat").replace("{h}",hours(r));
+  return true;
+}
+function wireBitter(list){
+  // Hover opens the hint for a mouse; a click or tap pins it until the next one, Esc or a click elsewhere.
+  list.querySelectorAll(".bitter-mark").forEach(b=>{
+    const main=b.parentElement;
+    b.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&b.getAttribute("aria-expanded")!=="true"){closeBitter(b);showBitter(b,true)}});
+    main.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&!b.dataset.pinned)showBitter(b,false)});
+    b.addEventListener("click",()=>{const on=!b.dataset.pinned;closeBitter(b);showBitter(b,on);if(on)b.dataset.pinned="1"});
+  });
+}
+document.addEventListener("click",e=>{if(!e.target.closest?.(".bitter-mark,.bitter-hint"))closeBitter()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeBitter()});
+
 // Ingredient rows: icon of the resolved ingredient (SVG, emoji as fallback) and the rendered amount.
 const emojiIcon=id=>'<span class="ingredient-icon" aria-hidden="true">'+esc(cat[id]?.emoji||"•")+'</span>';
 const iconHtml=id=>cat[id]?.svg?'<img class="ingredient-icon" src="./icons/ingredients/'+esc(id)+'.svg" alt="" width="20" height="20">':emojiIcon(id);
@@ -119,9 +149,9 @@ function rowControls(row,i){
   +(forms?'<div class="segmented" role="radiogroup" data-form="'+esc(row.id)+'" data-index="'+i+'" aria-label="'+esc(t("formFor")+ingName(row.id,"nom"))+'">'+["fresh","frozen"].map(f=>'<button type="button" role="radio" data-value="'+f+'">'+t(f==="fresh"?"formFresh":"formFrozen")+'</button>').join("")+'</div>':'')
   +'</div>';
 }
-function rowsHtml(r,rows){return r.ingredients.map((row,i)=>'<li class="ingredient-row" data-row="'+esc(row.id)+'" data-index="'+i+'"><label class="ingredient-check"><input type="checkbox"> '+iconHtml(rows[i].id)+'<span class="ingredient-text" data-ingredient-index="'+i+'">'+esc(rowText(rows,r,i))+'</span></label>'+rowControls(row,i)+'<p class="alt-note" hidden></p></li>').join("")}
+function rowsHtml(r,rows){return r.ingredients.map((row,i)=>'<li class="ingredient-row" data-row="'+esc(row.id)+'" data-index="'+i+'"><div class="ingredient-main"><label class="ingredient-check"><input type="checkbox"> '+iconHtml(rows[i].id)+'<span class="ingredient-text" data-ingredient-index="'+i+'">'+esc(rowText(rows,r,i))+'</span></label>'+bitterHtml(i)+'</div>'+rowControls(row,i)+'<p class="alt-note" hidden></p></li>').join("")}
 // Updates rows in place (text, icon, controls, note) so focus and ticked boxes survive.
-function refreshRows(r,rows){root.querySelectorAll("li.ingredient-row[data-index]").forEach(li=>{
+function refreshRows(r,rows){let bitter=false;root.querySelectorAll("li.ingredient-row[data-index]").forEach(li=>{
   const i=Number(li.dataset.index),x=rows[i],row=r.ingredients[i];
   li.querySelector("[data-ingredient-index]").textContent=rowText(rows,r,i);
   const icon=li.querySelector(".ingredient-icon");
@@ -131,9 +161,11 @@ function refreshRows(r,rows){root.querySelectorAll("li.ingredient-row[data-index
   const seg=li.querySelector(".segmented");
   if(seg){seg.hidden=!formable(row,x.id);seg.querySelectorAll("button").forEach(b=>{const on=b.dataset.value===x.form;b.setAttribute("aria-checked",String(on));b.tabIndex=on?0:-1})}
   const note=li.querySelector(".alt-note"),txt=x.note?.[lang]||"";note.textContent=txt;note.hidden=!txt;
-})}
+  if(refreshBitter(r,li,row,x))bitter=true;
+});const legend=$("#bitter-legend");if(legend)legend.hidden=!bitter}
 function wireRows(r){
   const list=root.querySelector(".ingredients-panel ul");
+  wireBitter(list);
   const progress=document.createElement("div");
   progress.className="ingredient-progress";
   progress.hidden=!experimentalMotion();
@@ -324,7 +356,7 @@ function detail(r){
   if(isCold(r)||isDish(r))return coldDetail(r);
   const peers=recipes.filter(x=>x.temp===r.temp&&x.slug!==r.slug);
   const batch=computeBatch({recipe:r,cat,jar:jarOf(),headspace:prefs.headspace/100,choices:prefs.choices});
-  root.innerHTML='<div class="recipe-page"><div class="breadcrumb"><a href="'+catUrl()+'">'+t("back")+'</a>'+awakeHtml()+shareHtml()+'</div><article><section class="detail"><header class="recipe-heading"><p class="eyebrow">'+t("recipeNo")+' / '+String(r.id).padStart(2,"0")+'</p><h1>'+esc(r.name[lang])+'</h1></header>'+gallery(r)+'<div class="stats"><div class="stat"><span>'+t("sv")+'</span><strong>'+temp(r)+'</strong></div><div class="stat"><span>'+t("duration")+'</span><strong>'+hours(r)+'</strong></div><div class="stat" style="grid-column:1/-1"><span>'+t("traditional")+'</span><strong>'+esc(r.regular[lang])+'</strong></div></div></section>'+recipeSafety()+'<div class="sections"><section class="panel ingredients-panel"><div class="ingredients-heading"><h2>'+t("ingredients")+'</h2>'+veganHtml+'</div>'+jarPanel(r)+'<ul>'+rowsHtml(r,batch.rows)+'</ul></section><section class="panel"><h2>'+t("instructions")+'</h2><div class="prep-flow"><div><strong>'+t("prepLabel")+'</strong><p class="prep-step" id="recipe-prep">'+esc(prepText(r,cat,prefs.choices,lang))+'</p></div><div id="frozen-step" hidden><strong>'+t("frozenLabel")+'</strong><p class="prep-step">'+t("frozenStep")+'</p></div><div><strong>'+t("methodChoice")+'</strong><div class="method-options"><div class="method-option"><h3>'+t("traditional")+'</h3><p>'+t("coldStep")+'</p><strong>'+esc(r.regular[lang])+'</strong></div><div class="method-option"><h3>'+t("sv")+'</h3><p>'+t("warmStep")+'</p><strong>'+temp(r)+' · '+hours(r)+'</strong></div></div></div><div><strong>'+t("finishLabel")+'</strong><p class="prep-step">'+t("finish")+'</p></div></div></section></div>'+'<div id="links-slot">'+linksHtml(r)+'</div>'+'<details class="compatible"><summary>'+t("compatible")+' · '+temp(r)+' ('+peers.length+')</summary>'+(peers.length?table(peers):'<p class="small">'+t("noMatches")+'</p>')+'</details></article>'+jarDialog()+'</div>';
+  root.innerHTML='<div class="recipe-page"><div class="breadcrumb"><a href="'+catUrl()+'">'+t("back")+'</a>'+awakeHtml()+shareHtml()+'</div><article><section class="detail"><header class="recipe-heading"><p class="eyebrow">'+t("recipeNo")+' / '+String(r.id).padStart(2,"0")+'</p><h1>'+esc(r.name[lang])+'</h1></header>'+gallery(r)+'<div class="stats"><div class="stat"><span>'+t("sv")+'</span><strong>'+temp(r)+'</strong></div><div class="stat"><span>'+t("duration")+'</span><strong>'+hours(r)+'</strong></div><div class="stat" style="grid-column:1/-1"><span>'+t("traditional")+'</span><strong>'+esc(r.regular[lang])+'</strong></div></div></section>'+recipeSafety()+'<div class="sections"><section class="panel ingredients-panel"><div class="ingredients-heading"><h2>'+t("ingredients")+'</h2>'+veganHtml+'</div>'+jarPanel(r)+'<ul>'+rowsHtml(r,batch.rows)+'</ul>'+bitterLegend()+'</section><section class="panel"><h2>'+t("instructions")+'</h2><div class="prep-flow"><div><strong>'+t("prepLabel")+'</strong><p class="prep-step" id="recipe-prep">'+esc(prepText(r,cat,prefs.choices,lang))+'</p></div><div id="frozen-step" hidden><strong>'+t("frozenLabel")+'</strong><p class="prep-step">'+t("frozenStep")+'</p></div><div><strong>'+t("methodChoice")+'</strong><div class="method-options"><div class="method-option"><h3>'+t("traditional")+'</h3><p>'+t("coldStep")+'</p><strong>'+esc(r.regular[lang])+'</strong></div><div class="method-option"><h3>'+t("sv")+'</h3><p>'+t("warmStep")+'</p><strong>'+temp(r)+' · '+hours(r)+'</strong></div></div></div><div><strong>'+t("finishLabel")+'</strong><p class="prep-step">'+t("finish")+'</p></div></div></section></div>'+'<div id="links-slot">'+linksHtml(r)+'</div>'+'<details class="compatible"><summary>'+t("compatible")+' · '+temp(r)+' ('+peers.length+')</summary>'+(peers.length?table(peers):'<p class="small">'+t("noMatches")+'</p>')+'</details></article>'+jarDialog()+'</div>';
   wireImages();wireGallery(r);wireIcons();wireRows(r);wireShare(r);wireAwake();wirePanel(r);document.title=r.name[lang]+" · Infusion Lab";comments(r);ownerMedia(r);
 }
 // Cold drinks and dishes: the same rows scaled by servings (k = servings / base servings), no jar.

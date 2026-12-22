@@ -1,6 +1,7 @@
 # Agent notes
 
 - Adding or editing recipes, or finding and adding photos: follow [docs/adding-recipes.md](docs/adding-recipes.md).
+- Every new ingredient needs a bitterness decision (`bitter` in `site/ingredients.json`), and a recipe row needs its own hint when it differs from the general time: see "Bitterness" in that guide.
 - Static site in `site/` with no build step; tests live in `scripts/` (see the guide's "Verify" section).
 - Recipe comments live in `comments-api/` (Cloudflare Worker) and `site/comments.mjs`; design in [the spec](docs/superpowers/specs/2026-12-09-recipe-comments-design.md), moving the data to another host in [docs/comments-export.md](docs/comments-export.md).
 - Commit and push only when the owner asks. Pushing to `main` deploys to GitHub Pages.
