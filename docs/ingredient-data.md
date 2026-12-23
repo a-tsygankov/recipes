@@ -409,8 +409,11 @@ When an ingredient turns an infusion bitter (`bitter` in `site/ingredients.json`
 | `clove`, `star-anise`, `cardamom`, `allspice`, `coriander-seed`, `fennel-seed`, `anise-seed` | 14 days | Estimate from the recipes' 10–15 days; hard spices can take up to a month ([Eat Healthy 365](https://eathealthy365.com/how-to-properly-infuse-vodka/)), but over-infused spices turn bitter ([The Spice House](https://www.thespicehouse.com/blogs/news/how-to-make-infused-spirits)) |
 | `juniper` | 3 days | Source: 24 h plus 12–24 h with the other botanicals, bitter past about 48 h ([Cocktail Society](https://cocktail-society.com/spirits/how-to-make-gin-at-home/)); recipe 19 (2–3 days) |
 | `butterfly-pea-flower` | 3 h | Recipe 45 (2–3 h) |
+| `blood-orange` | 10 days | Source: slices for about two weeks ([Riverford Wicked Leeks](https://wickedleeks.riverford.co.uk/lifestyle/make-your-own-blood-orange-gin)); the pith turns it bitter sooner, so recipe 47 runs 7–10 days and tastes from day 5 |
+| `elderflower` | 5 days | Source: about a week until pale yellow ([Discover Wildlife](https://www.discoverwildlife.com/garden-advice/how-to/make-things/how-to-make-elderflower-gin)); green stems are bitter (general knowledge), recipe 49 runs 2–5 days |
+| `hibiscus` | 2 days | Source: 2–3 days ([Taste](https://taste.co.za/recipes/hibiscus-perfumed-gin)); acid and tannin keep building, recipe 50 runs 1–2 days |
 | `blackberry` | 90 days | Recipe 33 (2–3 months) |
-| `sour-cherry`, `sweet-cherry`, `plum`, `apricot`, `sloe` | prep | General knowledge: stones hold amygdalin; recipes 4, 13, 22 remove them and 41 says not to crush them. Untreated apricot stones and apple cores can taste bitter ([Meduza](https://meduza.io/cards/kak-nauchitsya-gotovit-nalivki)) |
+| `sour-cherry`, `sweet-cherry`, `plum`, `apricot`, `sloe`, `damson` | prep | General knowledge: stones hold amygdalin; recipes 4, 13, 22 remove them and 41 and 46 say not to crush them. Untreated apricot stones and apple cores can taste bitter ([Meduza](https://meduza.io/cards/kak-nauchitsya-gotovit-nalivki)) |
 | `apple`, `pear`, `quince` | prep | Recipes 12, 21, 26 remove the core; see the stones row for apple cores |
 | `pomegranate`, `grapefruit-pulp` | prep | Recipes 25 and 28 remove membranes and pith |
 | `cucumber`, `pine-nut`, `caramelized-sugar` | prep | General knowledge |

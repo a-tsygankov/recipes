@@ -370,6 +370,45 @@
     "us": "weight+cups",
     "vegan": true
   },
+  "blood-orange": {
+    "bitter": {
+      "cause": "time",
+      "days": 10,
+      "when": {
+        "ru": "Обычно через 10 дней, если настаивать кружками с кожурой.",
+        "en": "Usually after 10 days when infused as slices with the peel on."
+      },
+      "why": {
+        "ru": "Горчит белая часть кожуры. Пробуйте с пятого дня и не отжимайте кружки при процеживании.",
+        "en": "The white part of the peel is bitter. Taste from day 5 and don't press the slices when straining."
+      }
+    },
+    "countStep": 0.5,
+    "emoji": "🍊",
+    "gPerPiece": 140,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "blood orange",
+        "other": "blood oranges"
+      },
+      "ru": {
+        "acc": "красный апельсин",
+        "few": "красных апельсина",
+        "gen": "красного апельсина",
+        "ins": "красным апельсином",
+        "many": "красных апельсинов",
+        "nom": "красный апельсин",
+        "one": "красный апельсин"
+      }
+    },
+    "source": "FDC 169097 (orange, 140 g)",
+    "svg": true,
+    "us": "count",
+    "vegan": true
+  },
   "blueberry": {
     "bitter": false,
     "emoji": "🫐",
@@ -1062,6 +1101,40 @@
     "us": "weight+cups",
     "vegan": true
   },
+  "damson": {
+    "bitter": {
+      "cause": "prep",
+      "when": {
+        "ru": "Если раздавить косточки.",
+        "en": "If the stones are crushed."
+      },
+      "why": {
+        "ru": "Тернослив настаивают целым. Дроблёные косточки дают горький миндальный вкус и выделяют синильную кислоту, поэтому сливы только накалывайте.",
+        "en": "Damsons are infused whole. Crushed stones taste of bitter almond and release cyanide, so only prick the fruit."
+      }
+    },
+    "emoji": "🟣",
+    "gPerCup": 165,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.95,
+    "name": {
+      "en": {
+        "one": "damsons",
+        "other": "damsons"
+      },
+      "ru": {
+        "acc": "тернослив",
+        "gen": "тернослива",
+        "ins": "терносливом",
+        "nom": "тернослив"
+      }
+    },
+    "source": "estimate (as plum, FDC 169949)",
+    "svg": true,
+    "us": "weight+cups",
+    "vegan": true
+  },
   "dill": {
     "alts": [
       {
@@ -1279,6 +1352,45 @@
     "us": "spoons",
     "vegan": true
   },
+  "elderflower": {
+    "bitter": {
+      "cause": "time",
+      "days": 5,
+      "when": {
+        "ru": "Обычно после 5 дней, а с зелёными стеблями уже через сутки.",
+        "en": "Usually after 5 days, or within a day if green stems are left in."
+      },
+      "why": {
+        "ru": "Горчат зелёные стебли, а передержанные цветки дают неприятный «кошачий» запах. Оставляйте только цветки и процеживайте, как только джин станет душистым.",
+        "en": "The green stems are bitter, and over-steeped flowers turn musty. Use the flowers only and strain as soon as the gin smells floral."
+      }
+    },
+    "countStep": 1,
+    "emoji": "🌼",
+    "gPerPiece": 8,
+    "kind": "solid",
+    "measure": "count",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "elderflower head",
+        "other": "elderflower heads"
+      },
+      "ru": {
+        "acc": "соцветие бузины",
+        "few": "соцветия бузины",
+        "gen": "соцветия бузины",
+        "ins": "соцветием бузины",
+        "many": "соцветий бузины",
+        "nom": "соцветие бузины",
+        "one": "соцветие бузины"
+      }
+    },
+    "source": "estimate",
+    "svg": true,
+    "us": "count",
+    "vegan": true
+  },
   "fennel-seed": {
     "bitter": {
       "cause": "time",
@@ -1473,6 +1585,41 @@
     "source": "estimate",
     "svg": true,
     "us": "count",
+    "vegan": true
+  },
+  "hibiscus": {
+    "bitter": {
+      "cause": "time",
+      "days": 2,
+      "when": {
+        "ru": "Обычно через 2 дня.",
+        "en": "Usually after 2 days."
+      },
+      "why": {
+        "ru": "Цвет выходит за час, дальше каркаде отдаёт кислоту и танины. Пробуйте через 12 часов.",
+        "en": "The colour comes out within an hour; after that hibiscus gives up acid and tannin. Taste after 12 hours."
+      }
+    },
+    "emoji": "🌺",
+    "gPerTsp": 1.2,
+    "kind": "solid",
+    "measure": "weight",
+    "mlPerG": 0.9,
+    "name": {
+      "en": {
+        "one": "dried hibiscus",
+        "other": "dried hibiscus"
+      },
+      "ru": {
+        "acc": "каркаде",
+        "gen": "каркаде",
+        "ins": "каркаде",
+        "nom": "каркаде"
+      }
+    },
+    "source": "estimate",
+    "svg": true,
+    "us": "spoons",
     "vegan": true
   },
   "honey": {
