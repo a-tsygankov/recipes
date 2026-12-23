@@ -346,7 +346,8 @@ for(const engine of [chromium,webkit]){
    for(const width of [320,768]){
     const page=await newPage({viewport:{width,height:900}});
     const errors=[];page.on("pageerror",e=>errors.push(e.message));
-    await page.route("**/recipes.json*",async r=>{const res=await r.fetch();const list=await res.json();await r.fulfill({response:res,body:JSON.stringify([...list,dish])})});
+    let drinks=0;
+    await page.route("**/recipes.json*",async r=>{const res=await r.fetch();const list=await res.json();drinks=list.length;await r.fulfill({response:res,body:JSON.stringify([...list,dish])})});
     await page.goto(base+"/?lang=en");
     await page.locator(".section-switch").waitFor();
     await page.getByRole("button",{name:"Food",exact:true}).click();
@@ -356,7 +357,8 @@ for(const engine of [chromium,webkit]){
     assert.match(page.url(),/[?&]section=food/);
     assert.match(await page.locator("#grid .recipe-card").innerText(),/Side dish[\s\S]*35 min/);
     await page.getByRole("button",{name:"Drinks",exact:true}).click();
-    assert.equal(await page.locator("#grid .recipe-card").count(),45);
+    assert.ok(drinks>40,"recipes.json was not loaded");
+    assert.equal(await page.locator("#grid .recipe-card").count(),drinks);
     await noScroll(page,width);
     await page.goto(base+"/?recipe=test-garlic-rice&lang=en");
     await page.locator("#servings").waitFor({state:"visible"});
