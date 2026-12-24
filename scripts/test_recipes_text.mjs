@@ -93,7 +93,7 @@ test("row alts name only substitutes the catalogue knows for that ingredient", (
 test("frozen-capable recipes are the nine berry and cherry ones", () => {
   const frozen = recipes.filter(r => isInfusion(r) && r.ingredients.some(row => cat[row.id].forms?.frozen)).map(r => r.slug);
   assert.deepEqual(frozen.sort(), ["blackberry", "blackcurrant", "blueberry", "blueberry-earl-grey", "cherry",
-    "cranberry", "raspberry", "strawberry-basil", "strawberry-gin"]);
+    "cranberry", "cranberry-orange-gin", "raspberry", "strawberry-basil", "strawberry-gin"]);
 });
 
 test("vegan status", () => {
@@ -103,7 +103,7 @@ test("vegan status", () => {
     assert.equal(status, canBe.includes(r.slug) ? "can-be-vegan" : "vegan", r.slug);
     if ("vegan" in r) assert.equal(r.vegan, status === "vegan", r.slug + " stored vegan flag");
   }
-  assert.equal(recipes.filter(r => !canBe.includes(r.slug)).length, 40);
+  assert.equal(recipes.filter(r => !canBe.includes(r.slug)).length, 45);
 });
 
 // Every combination of vegan substitutes for the recipe's non-vegan rows, plus none.

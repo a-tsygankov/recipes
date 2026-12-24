@@ -275,7 +275,7 @@ PNG concept sheet exists. Report any skipped icons or unrun checks.
 
 ### Places that hard-code the recipe count
 
-Currently 45 recipes in total: 44 infusions and 1 cold drink. When a count changes, update all of these:
+Currently 50 recipes in total: 49 infusions and 1 cold drink. When a count changes, update all of these:
 
 - `scripts/test_catalogue.py`: `len(RECIPES) == 40`, the id range, the slug count and the `expected`
   temperature-group counts in `test_temperature_groups`

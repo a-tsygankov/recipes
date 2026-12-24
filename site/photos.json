@@ -2396,5 +2396,290 @@
    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Bean_%26_Bottle_-_Sarah_Stierch_-_May_2019.jpg"
   }
+ ],
+ "damson-gin": [
+  {
+   "file": "./photos/damson-gin/1.jpg",
+   "thumb": "./photos/damson-gin/1-s.jpg",
+   "w": 901,
+   "h": 1200,
+   "kind": "drink",
+   "artist": "Balabanovic",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Damsons_steeping_in_gin_in_a_jar.jpg"
+  },
+  {
+   "file": "./photos/damson-gin/2.jpg",
+   "thumb": "./photos/damson-gin/2-s.jpg",
+   "w": 1200,
+   "h": 1200,
+   "kind": "drink",
+   "artist": "paddy patterson",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Damson_gin.jpg"
+  },
+  {
+   "file": "./photos/damson-gin/3.jpg",
+   "thumb": "./photos/damson-gin/3-s.jpg",
+   "w": 1200,
+   "h": 909,
+   "kind": "ingredient",
+   "artist": "ModWilson",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:RipeDamsons.JPG"
+  },
+  {
+   "file": "./photos/damson-gin/4.jpg",
+   "thumb": "./photos/damson-gin/4-s.jpg",
+   "w": 1200,
+   "h": 801,
+   "kind": "ingredient",
+   "artist": "Jonathan Billinger",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Damson_plum_fruit.jpg"
+  },
+  {
+   "file": "./photos/damson-gin/5.jpg",
+   "thumb": "./photos/damson-gin/5-s.jpg",
+   "w": 1200,
+   "h": 902,
+   "kind": "ingredient",
+   "artist": "AnemoneProjectors (talk)",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Damson_%28Prunus_domestica_subsp._insititia%29_%2819884486631%29.jpg"
+  }
+ ],
+ "blood-orange-gin": [
+  {
+   "file": "./photos/blood-orange-gin/1.jpg",
+   "thumb": "./photos/blood-orange-gin/1-s.jpg",
+   "w": 1200,
+   "h": 899,
+   "kind": "ingredient",
+   "artist": "Brianna Lehman",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Backlit_slice_of_a_blood_orange%2C_January_2010.jpg"
+  },
+  {
+   "file": "./photos/blood-orange-gin/2.jpg",
+   "thumb": "./photos/blood-orange-gin/2-s.jpg",
+   "w": 900,
+   "h": 1200,
+   "kind": "drink",
+   "artist": "JIP",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:TW_Kempton_Blood_Orange_Gin_Liqueur.jpg"
+  },
+  {
+   "file": "./photos/blood-orange-gin/3.jpg",
+   "thumb": "./photos/blood-orange-gin/3-s.jpg",
+   "w": 1200,
+   "h": 800,
+   "kind": "ingredient",
+   "artist": "rajucreddy",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Citrus_Elegance_Blood_Orange_Slices_in_Wooden_Nest_by_Raju_C_Reddy.jpg"
+  },
+  {
+   "file": "./photos/blood-orange-gin/4.jpg",
+   "thumb": "./photos/blood-orange-gin/4-s.jpg",
+   "w": 960,
+   "h": 638,
+   "kind": "ingredient",
+   "artist": "Rhododendrites",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Two_blood_oranges.jpg"
+  },
+  {
+   "file": "./photos/blood-orange-gin/5.jpg",
+   "thumb": "./photos/blood-orange-gin/5-s.jpg",
+   "w": 1200,
+   "h": 900,
+   "kind": "serving",
+   "artist": "Missvain",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Blood_Orange_Spritz_-_Sarah_Stierch.jpg"
+  }
+ ],
+ "cranberry-orange-gin": [
+  {
+   "file": "./photos/cranberry-orange-gin/1.jpg",
+   "thumb": "./photos/cranberry-orange-gin/1-s.jpg",
+   "w": 900,
+   "h": 1200,
+   "kind": "drink",
+   "artist": "JIP",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Red_Spritz.jpg"
+  },
+  {
+   "file": "./photos/cranberry-orange-gin/2.jpg",
+   "thumb": "./photos/cranberry-orange-gin/2-s.jpg",
+   "w": 1200,
+   "h": 900,
+   "kind": "ingredient",
+   "artist": "Mary Mark Ockerbloom",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Making_cranberry_sauce_-_grated_orange_rind.jpg"
+  },
+  {
+   "file": "./photos/cranberry-orange-gin/3.jpg",
+   "thumb": "./photos/cranberry-orange-gin/3-s.jpg",
+   "w": 1200,
+   "h": 900,
+   "kind": "serving",
+   "artist": "John Phelan",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Cape_Codder%2C_Tommy_Doyles_Irish_Pub%2C_Hyannis_MA.jpg"
+  },
+  {
+   "file": "./photos/cranberry-orange-gin/4.jpg",
+   "thumb": "./photos/cranberry-orange-gin/4-s.jpg",
+   "w": 1200,
+   "h": 808,
+   "kind": "ingredient",
+   "artist": "Keith Weller, USDA-ARS",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Cranberrys_beim_Ernten.jpeg"
+  },
+  {
+   "file": "./photos/cranberry-orange-gin/5.jpg",
+   "thumb": "./photos/cranberry-orange-gin/5-s.jpg",
+   "w": 960,
+   "h": 640,
+   "kind": "serving",
+   "artist": "Wendy from Minneapolis, MN",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Cocktail_with_vodka.jpg"
+  }
+ ],
+ "elderflower-gin": [
+  {
+   "file": "./photos/elderflower-gin/1.jpg",
+   "thumb": "./photos/elderflower-gin/1-s.jpg",
+   "w": 900,
+   "h": 1200,
+   "kind": "drink",
+   "artist": "JCBrand",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Elder_flower_liqueur_.jpg"
+  },
+  {
+   "file": "./photos/elderflower-gin/2.jpg",
+   "thumb": "./photos/elderflower-gin/2-s.jpg",
+   "w": 1200,
+   "h": 676,
+   "kind": "ingredient",
+   "artist": "Jonathan Billinger",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Elder_flowers%2C_Sambucus_nigra_-_geograph.org.uk_-_5006459.jpg"
+  },
+  {
+   "file": "./photos/elderflower-gin/3.jpg",
+   "thumb": "./photos/elderflower-gin/3-s.jpg",
+   "w": 675,
+   "h": 1200,
+   "kind": "drink",
+   "artist": "Jørgen Løken (Løken)",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Elderflower_Sour.jpg"
+  },
+  {
+   "file": "./photos/elderflower-gin/4.jpg",
+   "thumb": "./photos/elderflower-gin/4-s.jpg",
+   "w": 1200,
+   "h": 857,
+   "kind": "ingredient",
+   "artist": "Krzysztof Ziarnek, Kenraiz",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sambucus_nigra_kz18.jpg"
+  },
+  {
+   "file": "./photos/elderflower-gin/5.jpg",
+   "thumb": "./photos/elderflower-gin/5-s.jpg",
+   "w": 900,
+   "h": 1200,
+   "kind": "ingredient",
+   "artist": "Carma Mira",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Bunga_Elderflower.jpg"
+  }
+ ],
+ "hibiscus-gin": [
+  {
+   "file": "./photos/hibiscus-gin/1.jpg",
+   "thumb": "./photos/hibiscus-gin/1-s.jpg",
+   "w": 1200,
+   "h": 1135,
+   "kind": "drink",
+   "artist": "MRG90",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chai_torsh_-_Hibiscus_tea.png"
+  },
+  {
+   "file": "./photos/hibiscus-gin/2.jpg",
+   "thumb": "./photos/hibiscus-gin/2-s.jpg",
+   "w": 500,
+   "h": 285,
+   "kind": "ingredient",
+   "artist": "Emily Allen from Minneapolis, USA",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Dried_Hibiscus_flowers.jpg"
+  },
+  {
+   "file": "./photos/hibiscus-gin/3.jpg",
+   "thumb": "./photos/hibiscus-gin/3-s.jpg",
+   "w": 1200,
+   "h": 900,
+   "kind": "ingredient",
+   "artist": "Earl Benton",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Hibiscus_Sabdariffa_calyxes.jpg"
+  },
+  {
+   "file": "./photos/hibiscus-gin/4.jpg",
+   "thumb": "./photos/hibiscus-gin/4-s.jpg",
+   "w": 1200,
+   "h": 1136,
+   "kind": "ingredient",
+   "artist": "Jugemu",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Dried_hibiscus_flowers.jpg"
+  },
+  {
+   "file": "./photos/hibiscus-gin/5.jpg",
+   "thumb": "./photos/hibiscus-gin/5-s.jpg",
+   "w": 894,
+   "h": 1200,
+   "kind": "serving",
+   "artist": "claralieu",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:A_glass_of_hibiscus_tea_01.jpg"
+  }
  ]
 }

@@ -1372,5 +1372,153 @@
       "en": "Cover the flowers with gin and leave at room temperature, out of the sun: the blue appears within minutes. Strain after 2–3 hours, as soon as the colour is deep: longer steeping adds bitterness and darkens the gin to purple. Store in a dark bottle, as light fades the colour. The party trick: tonic or lemon juice turns the gin pink to violet."
     },
     "photoQuery": "butterfly pea flower"
+  },
+  {
+    "id": 46,
+    "slug": "damson-gin",
+    "name": {
+      "ru": "Джин на терносливе",
+      "en": "Damson gin"
+    },
+    "icon": "🟣",
+    "color": "#4b2a52",
+    "temp": 55,
+    "hours": [
+      4,
+      5
+    ],
+    "regular": {
+      "ru": "2–3 месяца",
+      "en": "2–3 months"
+    },
+    "ingredients": [
+      {"id": "gin", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} сухого джина (London Dry)", "en": "{q} London dry gin"}},
+      {"id": "damson", "qty": 250, "unit": "g"},
+      {"id": "sugar", "qty": [100, 125], "unit": "g"}
+    ],
+    "prep": {
+      "ru": "Вымойте тернослив и наколите каждую сливу вилкой; косточки не вынимайте и не давите. Сложите в банку, засыпьте сахаром и залейте джином. Первую неделю встряхивайте каждый день, пока не растворится сахар, потом раз в неделю. Готовый джин можно сразу пить, но с выдержкой он становится мягче.",
+      "en": "Wash the damsons and prick each one with a fork; leave the stones in and don't crush them. Put them in the jar, add sugar and pour over the gin. Shake daily for the first week until the sugar dissolves, then once a week. It is ready to drink once strained but mellows with age."
+    },
+    "photoQuery": "damson plums"
+  },
+  {
+    "id": 47,
+    "slug": "blood-orange-gin",
+    "name": {
+      "ru": "Джин с красным апельсином",
+      "en": "Blood orange gin"
+    },
+    "icon": "🍊",
+    "color": "#b8352b",
+    "temp": 50,
+    "hours": [
+      2,
+      3
+    ],
+    "regular": {
+      "ru": "7–10 дней",
+      "en": "7–10 days"
+    },
+    "ingredients": [
+      {"id": "gin", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} сухого джина (London Dry)", "en": "{q} London dry gin"}},
+      {"id": "blood-orange", "qty": [3, 4], "unit": "pc", "text": {"ru": "{n} {pl:красный апельсин|красных апельсина|красных апельсинов|красного апельсина}", "en": "{n} blood {pl:orange|oranges}"}},
+      {"id": "sugar", "qty": [35, 50], "unit": "g"}
+    ],
+    "prep": {
+      "ru": "Вымойте апельсины горячей водой, нарежьте кружками толщиной 5 мм и уберите косточки. Растворите сахар в джине, добавьте апельсины. Перемешивайте раз в день и пробуйте с пятого дня. Сезон красных апельсинов — с января по март.",
+      "en": "Scrub the oranges in hot water, cut them into 5 mm slices and remove the pips. Stir the sugar into the gin and add the slices. Stir once a day and taste from day 5. Blood oranges are in season from January to March."
+    },
+    "photoQuery": "blood oranges"
+  },
+  {
+    "id": 48,
+    "slug": "cranberry-orange-gin",
+    "name": {
+      "ru": "Клюквенный джин с апельсином",
+      "en": "Cranberry and orange gin"
+    },
+    "icon": "🔴",
+    "color": "#a3243b",
+    "temp": 55,
+    "hours": [
+      3,
+      4
+    ],
+    "regular": {
+      "ru": "3 недели",
+      "en": "3 weeks"
+    },
+    "ingredients": [
+      {"id": "gin", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} сухого джина (London Dry)", "en": "{q} London dry gin"}},
+      {"id": "cranberry", "qty": 200, "unit": "g"},
+      {"id": "orange-zest", "qty": 1, "unit": "pc", "alts": [{"to": "dried-citrus-peel", "factor": 1.4, "unit": "g", "note": {"ru": "Если цедра указана на фрукт: около 1,4 г сушёной цедры на один плод.", "en": "When the zest is given per fruit: about 1.4 g dried peel per fruit."}, "prep": {"ru": "через неделю выньте сушёную цедру", "en": "take the dried peel out after a week"}}], "text": {"ru": "цедра {n} {pl:апельсина|апельсинов|апельсинов|апельсина} без белой части", "en": "zest of {n} {pl:orange|oranges}, no white pith"}, "bitter": {"ru": "Через две недели выньте цедру, иначе джин начнёт горчить. При sous vide цедру не вынимают: время короткое.", "en": "Take the zest out after two weeks or the gin turns bitter. For sous vide leave it in: the time is short."}},
+      {"id": "cinnamon-stick", "qty": 1, "unit": "pc", "optional": true, "text": {"ru": "{n} {pl:палочка|палочки|палочек|палочки} корицы (по желанию)", "en": "{n} cinnamon {pl:stick|sticks} (optional)"}, "bitter": {"ru": "Добавляйте корицу только на последние 5–7 дней: дольше она даёт терпкость.", "en": "Add the cinnamon for the last 5–7 days only: longer turns it astringent."}},
+      {"id": "sugar", "qty": [60, 90], "unit": "g"}
+    ],
+    "prep": {
+      "ru": "Разрежьте каждую ягоду пополам или наколите. Сложите клюкву в банку с сахаром и {orange-zest:ins}, залейте джином. Встряхивайте раз в 2–3 дня. {orange-zest|Через две недели выньте цедру}; корицу, если хотите рождественский вариант, положите на последнюю неделю.",
+      "en": "Halve or prick each cranberry. Put them in the jar with the sugar and {orange-zest:one}, and pour over the gin. Shake every 2–3 days. {orange-zest|Take the zest out after two weeks}; for a Christmas version add the cinnamon for the last week."
+    },
+    "photoQuery": "cranberries"
+  },
+  {
+    "id": 49,
+    "slug": "elderflower-gin",
+    "name": {
+      "ru": "Джин с цветками бузины",
+      "en": "Elderflower gin"
+    },
+    "icon": "🌼",
+    "color": "#d8c46a",
+    "temp": 45,
+    "hours": [
+      1,
+      2
+    ],
+    "regular": {
+      "ru": "2–5 дней",
+      "en": "2–5 days"
+    },
+    "ingredients": [
+      {"id": "gin", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} сухого джина (London Dry)", "en": "{q} London dry gin"}},
+      {"id": "elderflower", "qty": [4, 6], "unit": "pc", "text": {"ru": "{n} {pl:соцветие|соцветия|соцветий|соцветия} бузины чёрной", "en": "{n} elderflower {pl:head|heads}"}},
+      {"id": "sugar", "qty": [15, 25], "unit": "g"},
+      {"id": "lemon-zest", "qty": 1, "unit": "strip", "measure": "taste", "alts": [{"to": "dried-citrus-peel", "factor": 0.2, "unit": "g", "note": {"ru": "Сушёная цедра горчит сильнее; вместо кусочка свежей хватит щепотки сушёной (около 0,2 г).", "en": "Dried peel is more bitter; a pinch of it (about 0.2 g) replaces a small piece of fresh zest."}}], "text": {"ru": "полоска лимонной цедры", "en": "strip of lemon zest"}}
+    ],
+    "prep": {
+      "ru": "Собирайте только чёрную бузину (Sambucus nigra), в сухой солнечный день и вдали от дорог. Стряхните насекомых, не мойте. Срежьте цветки с зелёных стеблей вилкой или ножницами: стебли и листья горчат и ядовиты. Залейте цветки джином, добавьте сахар и {lemon-zest:acc}. Пробуйте каждый день и процедите через марлю, как только джин станет светло-жёлтым и душистым.",
+      "en": "Pick only black elder (Sambucus nigra), on a dry sunny day and away from roads. Shake off insects; don't wash the flowers. Strip the flowers from the green stems with a fork or scissors: stems and leaves are bitter and toxic. Cover the flowers with gin, add sugar and {lemon-zest:one}. Taste daily and strain through muslin as soon as the gin turns pale yellow and fragrant."
+    },
+    "photoQuery": "elderflower"
+  },
+  {
+    "id": 50,
+    "slug": "hibiscus-gin",
+    "name": {
+      "ru": "Джин с каркаде",
+      "en": "Hibiscus gin"
+    },
+    "icon": "🌺",
+    "color": "#9c1f4a",
+    "temp": 50,
+    "hours": [
+      0.5,
+      1
+    ],
+    "regular": {
+      "ru": "1–2 дня",
+      "en": "1–2 days"
+    },
+    "ingredients": [
+      {"id": "gin", "qty": 500, "unit": "ml", "role": "base", "text": {"ru": "{q} сухого джина (London Dry)", "en": "{q} London dry gin"}},
+      {"id": "hibiscus", "qty": [5, 7], "unit": "g", "text": {"ru": "{q} сушёного каркаде (цветков гибискуса)", "en": "{q} dried hibiscus flowers"}},
+      {"id": "sugar", "qty": [20, 40], "unit": "g"}
+    ],
+    "prep": {
+      "ru": "Залейте каркаде джином, добавьте сахар и перемешайте. Рубиновый цвет появляется за час, кислинка и терпкость растут дальше: пробуйте через 12 часов и процедите через сито, как только понравится. Хорош с тоником и долькой апельсина.",
+      "en": "Cover the hibiscus with gin, add sugar and stir. The ruby colour comes within an hour, while tartness and astringency keep building: taste after 12 hours and strain as soon as you like it. Good with tonic and an orange slice."
+    },
+    "photoQuery": "dried hibiscus flowers"
   }
 ]
